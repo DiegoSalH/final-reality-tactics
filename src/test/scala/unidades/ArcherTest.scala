@@ -1,5 +1,6 @@
 package cl.uchile.dcc
-import unidades.Archer
+package unidades
+
 import munit.FunSuite
 
 class ArcherTest extends munit.FunSuite {

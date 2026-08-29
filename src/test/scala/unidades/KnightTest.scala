@@ -1,5 +1,6 @@
 package cl.uchile.dcc
-import unidades.Knight
+package unidades
+
 import munit.FunSuite
 
 
