@@ -1,6 +1,22 @@
 package cl.uchile.dcc
 package items.weapons
 
-class BowTest {
+import munit.FunSuite
+import units.Archer
 
+class BowTest extends munit.FunSuite {
+  var bow: Bow = _
+  var archer: Archer = _
+
+  override def beforeEach(context: BeforeEach): Unit = {
+    archer = new Archer("Arquero", hp = 100, defense = 20, weight = 20)
+    bow = new Bow("Arco", attack = 15, weight = 12, owner = archer)
+  }
+
+  test("A bow should have name, attack, weight and an owner") {
+    assertEquals(bow.name, "Arco")
+    assertEquals(bow.attack, 15)
+    assertEquals(bow.weight, 12)
+    assertEquals(bow.owner, archer)
+  }
 }
