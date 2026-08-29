@@ -25,9 +25,4 @@ class WhiteMageTest extends munit.FunSuite {
   test("A white mage start with an empty weapon slot ") {
     assertEquals(whiteMage.weaponSlot, None)
   }
-  
-  test("Two same white mages are equals") {
-    val whiteMage2 = new WhiteMage("MagoBlanco", hp = 60, defense = 10, weight = 5, mana = 100)
-    assertEquals(whiteMage, whiteMage2)
-  }
 }

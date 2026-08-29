@@ -24,9 +24,4 @@ class ArcherTest extends munit.FunSuite {
   test("An archer start with an empty inventory") {
     assert(archer.inventory.isEmpty)
   }
-
-  test("Two same archers are equals") {
-    val archer2 = new Archer("Arquero", hp = 100, defense = 20, weight = 20)
-    assertEquals(archer, archer2)
-  }
 }

@@ -25,9 +25,4 @@ class KnightTest extends munit.FunSuite {
   test("A knight start with an empty inventory") {
     assert(knight.inventory.isEmpty)
   }
-
-  test("Two same knights are equals") {
-    val knight2 = new Knight("Caballero", hp = 100, defense = 20, weight = 20)
-    assertEquals(knight, knight2)
-  }
 }

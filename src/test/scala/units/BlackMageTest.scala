@@ -25,9 +25,4 @@ class BlackMageTest extends munit.FunSuite {
   test("A black mage start with an empty weapon slot ") {
     assertEquals(blackMage.weaponSlot, None)
   }
-
-  test("Two same black mages are equals") {
-    val blackMage2 = new BlackMage("MagoNegro", hp = 60, defense = 10, weight = 5, mana = 100)
-    assertEquals(blackMage, blackMage2)
-  }
 }

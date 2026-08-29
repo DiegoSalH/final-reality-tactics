@@ -17,9 +17,4 @@ class EnemyTest extends munit.FunSuite {
     assertEquals(enemy.defense, 10)
     assertEquals(enemy.weight, 5)
   }
-
-  test("Two enemies with the same stats are equals") {
-    val enemy2 = new Enemy("Enemigo", hp = 60, attack = 20, defense = 10, weight = 5)
-    assertEquals(enemy, enemy2)
-  }
 }

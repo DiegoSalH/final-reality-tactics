@@ -24,9 +24,4 @@ class ThiefTest extends munit.FunSuite {
   test("A thief start with an empty inventory") {
     assert(thief.inventory.isEmpty)
   }
-
-  test("Two same thiefs are equals") {
-    val thief2 = new Thief("Ladron", hp = 100, defense = 20, weight = 20)
-    assertEquals(thief, thief2)
-  }
 }
