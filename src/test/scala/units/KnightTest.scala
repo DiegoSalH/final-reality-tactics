@@ -1,5 +1,5 @@
 package cl.uchile.dcc
-package unidades
+package units
 
 import munit.FunSuite
 
