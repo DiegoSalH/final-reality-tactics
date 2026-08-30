@@ -10,12 +10,12 @@ class SwordTest extends munit.FunSuite {
 
   override def beforeEach(context: BeforeEach): Unit = {
     knight = new Knight("Caballero", hp = 100, defense = 20, weight = 20)
-    sword = new Sword("Espada", attack = 30, weight = 10, owner = knight)
+    sword = new Sword("Espada", damage = 30, weight = 10, owner = knight)
   }
 
-  test("A sword should have name, attack, weight and an owner") {
+  test("A sword should have name, damage, weight and an owner") {
     assertEquals(sword.name, "Espada")
-    assertEquals(sword.attack, 30)
+    assertEquals(sword.damage, 30)
     assertEquals(sword.weight, 10)
     assertEquals(sword.owner, knight)
   }
