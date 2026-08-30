@@ -10,14 +10,14 @@ class WandTest extends munit.FunSuite {
 
   override def beforeEach(context: BeforeEach): Unit = {
     blackMage = new BlackMage("MagoNegro", hp = 60, defense = 10, weight = 5, mana = 100)
-    wand = new Wand("Varita", damage = 3, weight = 10, owner = blackMage, magicDamage = 20)
+    wand = new Wand("Varita", damage = 3, weight = 10, owner = Some(blackMage), magicDamage = 20)
   }
 
   test("A wand should have name, damage, weight, owner and magic damage") {
     assertEquals(wand.name, "Varita")
     assertEquals(wand.damage, 3)
     assertEquals(wand.weight, 10)
-    assertEquals(wand.owner, blackMage)
+    assertEquals(wand.owner, Some(blackMage))
     assertEquals(wand.magicDamage, 20)
   }
   
