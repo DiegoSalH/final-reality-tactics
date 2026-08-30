@@ -6,7 +6,7 @@ import munit.FunSuite
 class ArcherTest extends munit.FunSuite {
   var archer: Archer = _
 
-  override def beforeEach(context: BeforeEach): Unit = {
+  override def beforeEach(context: BeforeEach): GameUnit = {
     archer = new Archer("Arquero", hp = 100, defense = 20, weight = 20)
   }
 

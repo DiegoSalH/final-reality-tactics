@@ -6,7 +6,7 @@ import munit.FunSuite
 class BlackMageTest extends munit.FunSuite {
   var blackMage: BlackMage = _
 
-  override def beforeEach(context: BeforeEach): Unit = {
+  override def beforeEach(context: BeforeEach): GameUnit = {
     blackMage = new BlackMage("MagoNegro", hp = 60, defense = 10, weight = 5, mana = 100)
   }
 

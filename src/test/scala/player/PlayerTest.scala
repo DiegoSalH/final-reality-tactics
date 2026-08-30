@@ -1,16 +1,16 @@
 package cl.uchile.dcc
 package player
 
-import units.Unit
+import units.GameUnit
 import munit.FunSuite
 import scala.collection.mutable.ArrayBuffer
 
 class PlayerTest extends munit.FunSuite {
   var player: Player = _
-  var unitsList: ArrayBuffer[Unit] = _
+  var unitsList: ArrayBuffer[GameUnit] = _
 
-  override def beforeEach(context: BeforeEach): Unit = {
-    unitsList = ArrayBuffer[Unit]()
+  override def beforeEach(context: BeforeEach): GameUnit = {
+    unitsList = ArrayBuffer[GameUnit]()
     player = new Player(unitsList)
   }
 
