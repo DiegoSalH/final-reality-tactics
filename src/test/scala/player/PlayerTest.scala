@@ -15,7 +15,7 @@ class PlayerTest extends munit.FunSuite {
   }
 
   test("A player has a list of units") {
-    assertEquals(player.units, unitsList)
+    assertEquals(player.unitList, unitsList)
   }
 
   test("A player knows if it is defeated") {
