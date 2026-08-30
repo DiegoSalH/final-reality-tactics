@@ -1,6 +1,6 @@
 package cl.uchile.dcc
 package units
 
-trait MagicUser {
+trait MagicUser extends Character{
   def mana: Int
 }
