@@ -2,8 +2,8 @@ package cl.uchile.dcc
 package player
 
 import scala.collection.mutable.ArrayBuffer
-import units.Character
+import units.Unit
 
-class Player(val unitList: ArrayBuffer[Character]) {
+class Player(val unitList: ArrayBuffer[Unit]) {
   def isDefeated: Boolean = unitList.isEmpty
 }

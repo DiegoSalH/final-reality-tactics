@@ -1,6 +1,6 @@
 package cl.uchile.dcc
 package items.weapons
 
-import units.Character
+import units.Unit
 
-class Bow(name: String, damage: Int, weight: Int, owner:Option[Character]) extends AbstractWeapon(name, damage, weight, owner)
+class Bow(name: String, damage: Int, weight: Int, owner:Option[Unit]) extends AbstractWeapon(name, damage, weight, owner)
