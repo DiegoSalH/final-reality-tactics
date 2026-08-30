@@ -6,7 +6,7 @@ import munit.FunSuite
 class ThiefTest extends munit.FunSuite {
   var thief: Thief = _
 
-  override def beforeEach(context: BeforeEach): GameUnit = {
+  override def beforeEach(context: BeforeEach): Unit = {
     thief = new Thief("Ladron", hp = 100, defense = 20, weight = 20)
   }
 

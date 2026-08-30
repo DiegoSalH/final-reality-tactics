@@ -6,7 +6,7 @@ import munit.FunSuite
 class EnemyTest extends munit.FunSuite {
   var enemy: Enemy = _
 
-  override def beforeEach(context: BeforeEach): GameUnit = {
+  override def beforeEach(context: BeforeEach): Unit = {
     enemy = new Enemy("Enemigo", hp = 60, attack = 20, defense = 10, weight = 5)
   }
 

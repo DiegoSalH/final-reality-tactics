@@ -9,7 +9,7 @@ class PlayerTest extends munit.FunSuite {
   var player: Player = _
   var unitsList: ArrayBuffer[GameUnit] = _
 
-  override def beforeEach(context: BeforeEach): GameUnit = {
+  override def beforeEach(context: BeforeEach): Unit = {
     unitsList = ArrayBuffer[GameUnit]()
     player = new Player(unitsList)
   }

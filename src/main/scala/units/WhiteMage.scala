@@ -1,4 +1,13 @@
 package cl.uchile.dcc
 package units
 
-class WhiteMage(name: String, hp: Int, defense: Int, weight: Int, mana: Int) extends AbstractMagicUser(name, hp, defense, weight, mana)
+import items.weapons.Weapon
+import scala.collection.mutable.ArrayBuffer
+
+class WhiteMage(name: String,
+                hp: Int,
+                defense: Int,
+                weight: Int,
+                mana: Int,
+                weaponSlot: Option[Weapon] = None,
+                inventory: ArrayBuffer[Any] = ArrayBuffer[Any]()) extends AbstractMagicUser(name, hp, defense, weight, mana, weaponSlot, inventory)

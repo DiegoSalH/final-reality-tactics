@@ -7,7 +7,7 @@ import munit.FunSuite
 class KnightTest extends munit.FunSuite {
   var knight: Knight = _
 
-  override def beforeEach(context: BeforeEach): GameUnit = {
+  override def beforeEach(context: BeforeEach): Unit = {
     knight = new Knight("Caballero", hp = 100, defense = 20, weight = 20)
   }
 
