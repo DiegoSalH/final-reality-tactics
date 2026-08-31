@@ -1,5 +1,7 @@
 package cl.uchile.dcc
 package items.potions
 
-abstract class AbstractPotion(val name: String) extends Potion
+import items.AbstractItem
+
+abstract class AbstractPotion(name: String) extends AbstractItem(name) with Potion
 

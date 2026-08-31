@@ -1,6 +1,6 @@
 package cl.uchile.dcc
 package items.potions
 
-trait Potion {
-  def name: String
-}
+import items.Item
+
+trait Potion extends Item
