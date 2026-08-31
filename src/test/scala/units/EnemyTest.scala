@@ -3,7 +3,7 @@ package units
 
 import munit.FunSuite
 
-class EnemyTest extends munit.FunSuite {
+class EnemyTest extends FunSuite {
   var enemy: Enemy = _
 
   override def beforeEach(context: BeforeEach): Unit = {

@@ -4,7 +4,7 @@ package items.weapons
 import munit.FunSuite
 import units.Knight
 
-class DaggerTest extends munit.FunSuite {
+class DaggerTest extends FunSuite {
   var dagger: Dagger = _
   var knight: Knight = _
 

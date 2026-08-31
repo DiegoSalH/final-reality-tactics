@@ -4,7 +4,7 @@ package units
 import munit.FunSuite
 
 
-class KnightTest extends munit.FunSuite {
+class KnightTest extends FunSuite {
   var knight: Knight = _
 
   override def beforeEach(context: BeforeEach): Unit = {

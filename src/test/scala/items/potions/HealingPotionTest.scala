@@ -3,7 +3,7 @@ package items.potions
 
 import munit.FunSuite
 
-class HealingPotionTest extends munit.FunSuite {
+class HealingPotionTest extends FunSuite {
   var potion: HealingPotion = _
 
   override def beforeEach(context: BeforeEach): Unit = {

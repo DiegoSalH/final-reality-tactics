@@ -5,7 +5,7 @@ import units.GameUnit
 import munit.FunSuite
 import scala.collection.mutable.ArrayBuffer
 
-class PlayerTest extends munit.FunSuite {
+class PlayerTest extends FunSuite {
   var player: Player = _
   var unitsList: ArrayBuffer[GameUnit] = _
 

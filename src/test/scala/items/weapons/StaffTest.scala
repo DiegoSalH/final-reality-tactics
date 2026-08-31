@@ -4,7 +4,7 @@ package items.weapons
 import munit.FunSuite
 import units.WhiteMage
 
-class StaffTest extends munit.FunSuite {
+class StaffTest extends FunSuite {
   var staff: Staff = _
   var whiteMage: WhiteMage = _
 
