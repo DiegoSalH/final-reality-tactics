@@ -3,6 +3,7 @@ package units
 
 import items.weapons.Weapon
 import scala.collection.mutable.ArrayBuffer
+import items.Item
 
 abstract class AbstractMagicUser(name: String,
                                  hp: Int,
@@ -10,4 +11,4 @@ abstract class AbstractMagicUser(name: String,
                                  weight: Int,
                                  val mana: Int,
                                  weaponSlot: Option[Weapon] = None,
-                                 inventory: ArrayBuffer[Any] = ArrayBuffer[Any]()) extends AbstractCharacter(name, hp, defense, weight, weaponSlot, inventory) with MagicUser
+                                 inventory: ArrayBuffer[Item] = ArrayBuffer[Item]()) extends AbstractCharacter(name, hp, defense, weight, weaponSlot, inventory) with MagicUser

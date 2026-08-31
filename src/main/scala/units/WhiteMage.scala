@@ -3,6 +3,7 @@ package units
 
 import items.weapons.Weapon
 import scala.collection.mutable.ArrayBuffer
+import items.Item
 
 class WhiteMage(name: String,
                 hp: Int,
@@ -10,4 +11,4 @@ class WhiteMage(name: String,
                 weight: Int,
                 mana: Int,
                 weaponSlot: Option[Weapon] = None,
-                inventory: ArrayBuffer[Any] = ArrayBuffer[Any]()) extends AbstractMagicUser(name, hp, defense, weight, mana, weaponSlot, inventory)
+                inventory: ArrayBuffer[Item] = ArrayBuffer[Item]()) extends AbstractMagicUser(name, hp, defense, weight, mana, weaponSlot, inventory)
