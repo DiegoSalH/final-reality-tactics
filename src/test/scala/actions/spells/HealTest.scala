@@ -1,5 +1,5 @@
 package cl.uchile.dcc
-package actions
+package actions.spells
 
 import munit.FunSuite
 
