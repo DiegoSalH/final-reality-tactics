@@ -1,11 +1,10 @@
 package cl.uchile.dcc
-package actions
+package actions.spells
 
-import actions.spells.Meteorite
 import munit.FunSuite
 
 class MeteoriteTest extends FunSuite {
-  var meteoriteAction: MeteoriteTest = _
+  var meteoriteAction: Meteorite = _
 
   override def beforeEach(context: BeforeEach): Unit = {
     meteoriteAction = new Meteorite("Meteorite fall")
