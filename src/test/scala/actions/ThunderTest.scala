@@ -3,11 +3,11 @@ package actions
 
 import munit.FunSuite
 
-class Thunder extends FunSuite{
-  var thunderAction: Thunder = _
+class ThunderTest extends FunSuite{
+  var thunderAction: ThunderTest = _
 
   override def beforeEach(context: BeforeEach): Unit = {
-    thunderAction = new Thunder("Thunder strike")
+    thunderAction = new ThunderTest("Thunder strike")
   }
 
   test("A thunder action has a name") {

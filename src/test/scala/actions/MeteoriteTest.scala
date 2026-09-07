@@ -3,11 +3,11 @@ package actions
 
 import munit.FunSuite
 
-class Meteorite extends FunSuite {
-  var meteoriteAction: Meteorite = _
+class MeteoriteTest extends FunSuite {
+  var meteoriteAction: MeteoriteTest = _
 
   override def beforeEach(context: BeforeEach): Unit = {
-    meteoriteAction = new Meteorite("Meteorite fall")
+    meteoriteAction = new MeteoriteTest("Meteorite fall")
   }
 
   test("A meteorite action has a name") {
