@@ -2,15 +2,15 @@ package cl.uchile.dcc
 package actions
 
 import munit.FunSuite
-import items.Item
+import items.weapons.Weapon
 import scala.collection.mutable.ArrayBuffer
 
 class EquipWeapon extends FunSuite{
   var equipAction: EquipWeapon = _
-  var itemsList: ArrayBuffer[Item] = _
+  var itemsList: ArrayBuffer[Weapon] = _
 
   override def beforeEach(context: BeforeEach): Unit = {
-    itemsList = ArrayBuffer[Item]()
+    itemsList = ArrayBuffer[Weapon]()
     equipAction = new EquipWeapon("Equip sword", itemsList)
   }
 
