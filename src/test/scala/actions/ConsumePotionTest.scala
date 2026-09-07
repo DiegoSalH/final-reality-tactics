@@ -15,7 +15,7 @@ class ConsumePotionTest extends FunSuite {
   }
 
   test("A consume potion action has a name and an item list") {
-    assertEquals(consumeAction.name, "drink health potion")
+    assertEquals(consumeAction.name, "Drink health potion")
     assertEquals(consumeAction.items, itemsList)
   }
 }
