@@ -1,6 +1,7 @@
 package cl.uchile.dcc
 package actions
 
+import actions.spells.Meteorite
 import munit.FunSuite
 
 class MeteoriteTest extends FunSuite {
