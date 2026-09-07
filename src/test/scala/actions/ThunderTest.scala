@@ -7,7 +7,7 @@ class ThunderTest extends FunSuite{
   var thunderAction: ThunderTest = _
 
   override def beforeEach(context: BeforeEach): Unit = {
-    thunderAction = new ThunderTest("Thunder strike")
+    thunderAction = new Thunder("Thunder strike")
   }
 
   test("A thunder action has a name") {

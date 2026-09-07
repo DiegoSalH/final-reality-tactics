@@ -7,7 +7,7 @@ class MeteoriteTest extends FunSuite {
   var meteoriteAction: MeteoriteTest = _
 
   override def beforeEach(context: BeforeEach): Unit = {
-    meteoriteAction = new MeteoriteTest("Meteorite fall")
+    meteoriteAction = new Meteorite("Meteorite fall")
   }
 
   test("A meteorite action has a name") {

@@ -5,7 +5,7 @@ import munit.FunSuite
 import items.weapons.Weapon
 import scala.collection.mutable.ArrayBuffer
 
-class EquipWeapon extends FunSuite{
+class EquipWeaponTest extends FunSuite{
   var equipAction: EquipWeapon = _
   var itemsList: ArrayBuffer[Weapon] = _
 
