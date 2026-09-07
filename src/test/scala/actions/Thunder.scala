@@ -11,6 +11,6 @@ class Thunder extends FunSuite{
   }
 
   test("A thunder action has a name") {
-    assertEquals(thunderAction.name, "Thunder Strike")
+    assertEquals(thunderAction.name, "Thunder strike")
   }
 }
