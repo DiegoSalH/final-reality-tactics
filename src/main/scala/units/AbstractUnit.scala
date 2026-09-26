@@ -10,18 +10,22 @@ abstract class AbstractUnit(val name: String,
   def hp: Int = _hp
 
   def receiveDamage(amount: Int): Unit = {
-    if (_hp - amount < 0) {
-      _hp = 0
-    } else {
-      _hp -= amount
+    if (amount >= 0) {
+      if (_hp - amount < 0) {
+        _hp = 0
+      } else {
+        _hp -= amount
+      }
     }
   }
 
   def heal(amount: Int): Unit = {
-    if (_hp + amount > maxHp) {
-      _hp = maxHp
-    } else {
-      _hp += amount
+    if (amount >= 0) {
+      if (_hp + amount > maxHp) {
+        _hp = maxHp
+      } else {
+        _hp += amount
+      }
     }
   }
 
