@@ -9,7 +9,7 @@ class DaggerTest extends FunSuite {
   var knight: Knight = _
 
   override def beforeEach(context: BeforeEach): Unit = {
-    knight = new Knight("Caballero", hp = 100, defense = 20, weight = 20)
+    knight = new Knight("Caballero", maxHp = 100, defense = 20, weight = 20)
     dagger = new Dagger("Daga", damage = 20, weight = 5, owner = Some(knight))
   }
 

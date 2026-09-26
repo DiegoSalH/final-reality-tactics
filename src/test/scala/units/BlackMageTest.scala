@@ -7,7 +7,7 @@ class BlackMageTest extends FunSuite {
   var blackMage: BlackMage = _
 
   override def beforeEach(context: BeforeEach): Unit = {
-    blackMage = new BlackMage("MagoNegro", hp = 60, defense = 10, weight = 5, mana = 100)
+    blackMage = new BlackMage("MagoNegro", maxHp = 60, defense = 10, weight = 5, mana = 100)
   }
 
   test("A black mage should have mana aside of standard stats") {

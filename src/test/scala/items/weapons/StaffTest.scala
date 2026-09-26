@@ -9,7 +9,7 @@ class StaffTest extends FunSuite {
   var whiteMage: WhiteMage = _
 
   override def beforeEach(context: BeforeEach): Unit = {
-    whiteMage = new WhiteMage("MagoBlanco", hp = 60, defense = 10, weight = 5, mana = 100)
+    whiteMage = new WhiteMage("MagoBlanco", maxHp = 60, defense = 10, weight = 5, mana = 100)
     staff = new Staff("Baston", damage = 5, weight = 10, owner = Some(whiteMage), magicDamage = 30)
   }
 

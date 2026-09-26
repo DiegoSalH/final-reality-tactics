@@ -7,7 +7,7 @@ class ThiefTest extends FunSuite {
   var thief: Thief = _
 
   override def beforeEach(context: BeforeEach): Unit = {
-    thief = new Thief("Ladron", hp = 100, defense = 20, weight = 20)
+    thief = new Thief("Ladron", maxHp = 100, defense = 20, weight = 20)
   }
 
   test("Checking thief") {

@@ -6,9 +6,9 @@ import items.weapons.Weapon
 import items.Item
 
 class Knight(name: String,
-             hp: Int,
+             maxHp: Int,
              defense: Int,
              weight: Int,
              weaponSlot: Option[Weapon] = None,
              inventory: ArrayBuffer[Item] = ArrayBuffer[Item]()
-            ) extends AbstractCharacter(name, hp, defense, weight, weaponSlot, inventory)
+            ) extends AbstractCharacter(name, maxHp, defense, weight, weaponSlot, inventory)

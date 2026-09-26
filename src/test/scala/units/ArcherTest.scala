@@ -7,7 +7,7 @@ class ArcherTest extends FunSuite {
   var archer: Archer = _
 
   override def beforeEach(context: BeforeEach): Unit = {
-    archer = new Archer("Arquero", hp = 100, defense = 20, weight = 20)
+    archer = new Archer("Arquero", maxHp = 100, defense = 20, weight = 20)
   }
 
   test("Checking archer") {

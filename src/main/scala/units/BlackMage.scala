@@ -6,9 +6,9 @@ import scala.collection.mutable.ArrayBuffer
 import items.Item
 
 class BlackMage(name: String,
-                hp: Int,
+                maxHp: Int,
                 defense: Int,
                 weight: Int,
                 mana: Int,
                 weaponSlot: Option[Weapon] = None,
-                inventory: ArrayBuffer[Item] = ArrayBuffer[Item]()) extends AbstractMagicUser(name, hp, defense, weight, mana, weaponSlot, inventory)
+                inventory: ArrayBuffer[Item] = ArrayBuffer[Item]()) extends AbstractMagicUser(name, maxHp, defense, weight, mana, weaponSlot, inventory)

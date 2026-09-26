@@ -7,8 +7,8 @@ import items.weapons.Weapon
 
 abstract class AbstractCharacter(
                                   name: String,
-                                  hp: Int, defense: Int,
+                                  maxHp: Int, defense: Int,
                                   weight: Int,
                                   var weaponSlot: Option[Weapon] = None,
                                   val inventory: ArrayBuffer[Item] = ArrayBuffer[Item]()
-                                ) extends AbstractUnit(name, hp, defense, weight) with Character
+                                ) extends AbstractUnit(name, maxHp, defense, weight) with Character

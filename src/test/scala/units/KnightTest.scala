@@ -8,7 +8,7 @@ class KnightTest extends FunSuite {
   var knight: Knight = _
 
   override def beforeEach(context: BeforeEach): Unit = {
-    knight = new Knight("Caballero", hp = 100, defense = 20, weight = 20)
+    knight = new Knight("Caballero", maxHp = 100, defense = 20, weight = 20)
   }
 
   test("Checking knight") {
