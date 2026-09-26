@@ -22,14 +22,14 @@ class PanelTest extends FunSuite{
   }
 
   test("A panel has a list of units") {
-    assertEquals(panel.units, unitsList)
+    assert(panel.units.isEmpty)
 
     //Idea para despues: crear algo como una implementacion para añadir una unidad a un panel y testar que efectivamente
     // se añada al panel
   }
 
   test("A panel has a list of adjacent panels") {
-    assertEquals(panel.neighbors, neighborsList)
+    assert(panel.neighbors.isEmpty)
 
     //Idea para despues: Crear implementacion que me deje recorrer de vecino en vecino, algo asi como
     // listas indexadas quizas, para poder revisar si una unidad puede llegar de A a B

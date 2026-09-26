@@ -5,10 +5,17 @@ import units.GameUnit
 import scala.collection.mutable.ArrayBuffer
 
 class Panel(val x: Int, val y: Int) {
-  val units: ArrayBuffer[GameUnit] = ArrayBuffer[GameUnit]()
-  val neighbors: ArrayBuffer[Panel] = ArrayBuffer[Panel]()
+
+  private val _units: ArrayBuffer[GameUnit] = ArrayBuffer[GameUnit]()
+
+  private val _neighbors: ArrayBuffer[Panel] = ArrayBuffer[Panel]()
+
+  def units: List[GameUnit] = _units.toList
+
+  def neighbors : List[Panel] = _neighbors.toList
 
   def addUnit(unit: GameUnit): Unit = {
-    units += unit
+    _units += unit
   }
+
 }
