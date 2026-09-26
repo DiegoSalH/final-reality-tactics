@@ -32,6 +32,4 @@ abstract class AbstractUnit(val name: String,
   def defense: Int = _defense
   // El setter de defensa es un poco complicado, porque no existe algo como una "defensa maxima" asi como con la vida (lo vere despues)
 
-  }
-
 }
