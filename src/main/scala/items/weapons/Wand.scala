@@ -1,6 +1,6 @@
 package cl.uchile.dcc
 package items.weapons
 
-import units.GameUnit
+import units.Character
 
-class Wand(name: String, damage: Int, weight: Int, owner:Option[GameUnit], magicDamage: Int) extends AbstractMagicWeapon(name, damage, weight, owner, magicDamage)
+class Wand(name: String, damage: Int, weight: Int, owner:Option[Character], magicDamage: Int) extends AbstractMagicWeapon(name, damage, weight, owner, magicDamage)

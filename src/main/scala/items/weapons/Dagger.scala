@@ -1,6 +1,6 @@
 package cl.uchile.dcc
 package items.weapons
 
-import units.GameUnit
+import units.Character
 
-class Dagger(name: String, damage: Int, weight: Int, owner:Option[GameUnit]) extends AbstractWeapon(name, damage, weight, owner)
+class Dagger(name: String, damage: Int, weight: Int, owner:Option[Character]) extends AbstractWeapon(name, damage, weight, owner)
