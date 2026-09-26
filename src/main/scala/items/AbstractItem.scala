@@ -1,4 +1,4 @@
 package cl.uchile.dcc
 package items
 
-class AbstractItem(val name: String) extends Item
+abstract class AbstractItem(val name: String) extends Item
