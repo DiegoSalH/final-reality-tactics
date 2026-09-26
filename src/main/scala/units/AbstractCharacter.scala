@@ -9,6 +9,8 @@ abstract class AbstractCharacter(
                                   name: String,
                                   maxHp: Int, defense: Int,
                                   weight: Int,
-                                  var weaponSlot: Option[Weapon] = None,
-                                  val inventory: ArrayBuffer[Item] = ArrayBuffer[Item]()
-                                ) extends AbstractUnit(name, maxHp, defense, weight) with Character
+                                  var weaponSlot: Option[Weapon] = None
+                                ) extends AbstractUnit(name, maxHp, defense, weight) with Character {
+  private val _inventory: ArrayBuffer[Item] = ArrayBuffer[Item]()
+  def inventory: List[Item] = _inventory.toList 
+}
