@@ -18,4 +18,20 @@ class Panel(val x: Int, val y: Int) {
     _units += unit
   }
 
+  private def isAdjacent(other: Panel): Boolean = {
+    val xDistance = math.abs(x - other.x)
+    val yDistance = math.abs(y - other.y)
+    xDistance+ yDistance == 1
+  }
+
+  def addNeighbor(other: Panel): Unit = {
+    if (isAdjacent(other)) {
+      if (!_neighbors.contains(other)) {
+        _neighbors += other
+      }
+      if (!other._neighbors.contains(this)) {
+        other._neighbors += this
+      }
+    }
+  }
 }
