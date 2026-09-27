@@ -1,9 +1,22 @@
 package cl.uchile.dcc
 package units
 
+/**
+ *  Represent a unit that can participate in the game
+ *
+ *  A game unit has a name, health points, defense points and weight.
+ */
 trait GameUnit {
+
+  /** Returns the name of this unit */
   def name: String
+
+  /** Returns the current health points of this unit */
   def hp: Int
+
+  /** Returns the current defense points of this unit */
   def defense: Int
+
+  /** Returns the weight of this unit */
   def weight: Int
 }
