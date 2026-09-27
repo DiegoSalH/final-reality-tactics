@@ -4,16 +4,32 @@ package map
 import units.GameUnit
 import scala.collection.mutable.ArrayBuffer
 
+/**
+ * Represents a panel in the game map
+ *
+ * A panel is identified by its coordinates and stores the units currently located in it
+ * It also keeps track of the adjacent panels to which units may move
+ *
+ * @param x the x coordinate of the panel
+ * @param y the y coordinate of the panel
+ */
 class Panel(val x: Int, val y: Int) {
 
   private val _units: ArrayBuffer[GameUnit] = ArrayBuffer[GameUnit]()
 
   private val _neighbors: ArrayBuffer[Panel] = ArrayBuffer[Panel]()
 
+  /** Returns an immutable list of the units currently located on this panel */
   def units: List[GameUnit] = _units.toList
 
+  /** Returns an immutable list of the panels adjacent to this panel */
   def neighbors : List[Panel] = _neighbors.toList
 
+  /**
+   * Adds a unit to this panel
+   *
+   * @param unit the unit to add
+   */
   def addUnit(unit: GameUnit): Unit = {
     _units += unit
   }
@@ -24,6 +40,14 @@ class Panel(val x: Int, val y: Int) {
     xDistance+ yDistance == 1
   }
 
+  /**
+   * Adds an adjacent panel as a neighbor of this panel
+   *
+   * The neighbor relationship is bidirectional, so this panel is also registered as a neighbor
+   * of the given panel
+   *
+   * @param other the panel to connect to this panel
+   */
   def addNeighbor(other: Panel): Unit = {
     if (isAdjacent(other)) {
       if (!_neighbors.contains(other)) {

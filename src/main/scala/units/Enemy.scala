@@ -1,6 +1,18 @@
 package cl.uchile.dcc
 package units
 
+/**
+ * Represents an enemy unit in the game
+ *
+ * Unlike characters, an enemy has its own attack points and does not use
+ * weapons or an inventory
+ *
+ * @param name the name of the enemy
+ * @param maxHp the maximum health points of the enemy
+ * @param defense the initial defense of the enemy
+ * @param weight the weight of the enemy
+ * @param attack the attack points of the enemy
+ */
 class Enemy(name: String,
             maxHp: Int,
             defense: Int,

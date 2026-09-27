@@ -3,6 +3,19 @@ package units
 
 import items.weapons.Weapon
 
+/**
+ * Represents a black mage character in the game
+ *
+ * A black mage is a magical character with mana that can hold a
+ * weapon and carry items in its inventory
+ *
+ * @param name the name of the black mage
+ * @param maxHp the maximum health points of the black mage
+ * @param defense the initial defense points of the black mage
+ * @param weight the weight of the black mage
+ * @param mana the mana points of the black mage
+ * @param weaponSlot the weapon initially equipped by the black mage, if there's any
+ */
 class BlackMage(name: String,
                 maxHp: Int,
                 defense: Int,

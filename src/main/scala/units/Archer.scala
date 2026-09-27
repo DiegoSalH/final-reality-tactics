@@ -3,6 +3,18 @@ package units
 
 import items.weapons.Weapon
 
+/**
+ * Represents an archer character in the game
+ *
+ * An archer is a non-magical character that can hold a weapon
+ * and carry items in its inventory
+ *
+ * @param name the name of the archer
+ * @param maxHp the maximum health points of the archer
+ * @param defense the initial defense points of the archer
+ * @param weight the weight of the archer
+ * @param weaponSlot the weapon initially equipped by the archer, if there's any
+ */
 class Archer(name: String,
              maxHp: Int,
              defense: Int,

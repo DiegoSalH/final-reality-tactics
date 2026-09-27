@@ -3,6 +3,19 @@ package units
 
 import items.weapons.Weapon
 
+/**
+ * Represents a white mage character in the game
+ *
+ * A white mage is a magical character with mana that can hold a
+ * weapon and carry items in its inventory
+ *
+ * @param name the name of the white mage
+ * @param maxHp the maximum health points of the white mage
+ * @param defense the initial defense points of the white mage
+ * @param weight the weight of the white mage
+ * @param mana the mana points of the white mage
+ * @param weaponSlot the weapon initially equipped by the white mage, if there's any
+ */
 class WhiteMage(name: String,
                 maxHp: Int,
                 defense: Int,
