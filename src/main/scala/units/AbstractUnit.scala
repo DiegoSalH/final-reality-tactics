@@ -1,6 +1,16 @@
 package cl.uchile.dcc
 package units
 
+/**
+ * Base class for all units in the game
+ *
+ * It provides that common behavior shared by characters and enemies
+ *
+ * @param name the name of the unit
+ * @param maxHp the maximum health points of the unit
+ * @param _defense the initial defense points of the unit
+ * @param weight the weight of the unit
+ */
 abstract class AbstractUnit(val name: String,
                             val maxHp: Int,
                             private var _defense: Int,
@@ -9,6 +19,13 @@ abstract class AbstractUnit(val name: String,
 
   def hp: Int = _hp
 
+  /**
+   * Reduces the current health points of this unit
+   *
+   * Health points cannot fall below zero
+   *
+   * @param amount the amount of health points to remove
+   */
   def receiveDamage(amount: Int): Unit = {
     if (amount >= 0) {
       if (_hp - amount < 0) {
@@ -19,6 +36,13 @@ abstract class AbstractUnit(val name: String,
     }
   }
 
+  /**
+   * Restores health points to this unit
+   *
+   * Health points cannot exceed the maximum health points of the unit
+   *
+   * @param amount the amount of health points to restore
+   */
   def heal(amount: Int): Unit = {
     if (amount >= 0) {
       if (_hp + amount > maxHp) {
@@ -30,6 +54,4 @@ abstract class AbstractUnit(val name: String,
   }
 
   def defense: Int = _defense
-  // El setter de defensa es un poco complicado, porque no existe algo como una "defensa maxima" asi como con la vida (lo vere despues)
-
 }

@@ -3,6 +3,19 @@ package units
 
 import items.weapons.Weapon
 
+/**
+ * Base class for characters capable of using magic
+ *
+ * A magical character has all properties of a regular character and additionally
+ * has mana points
+ *
+ * @param name the name of the character
+ * @param maxHp the maximum health points of the character
+ * @param defense the initial defense points of the character
+ * @param weight the weight of the character
+ * @param mana the mana points of the character
+ * @param weaponSlot the weapon initially equipped by the character, if there's any
+ */
 abstract class AbstractMagicUser(name: String,
                                  maxHp: Int,
                                  defense: Int,

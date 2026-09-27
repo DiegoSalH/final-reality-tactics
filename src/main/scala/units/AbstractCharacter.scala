@@ -5,6 +5,18 @@ import scala.collection.mutable.ArrayBuffer
 import items.Item
 import items.weapons.Weapon
 
+/**
+ * Base class for all playable characters in the game
+ *
+ * A character extends the basic properties of a game unit by providing a weapon slot
+ * and an inventory of items
+ *
+ * @param name the name of the character
+ * @param maxHp the maximum health points of the character
+ * @param defense the initial defense points of the character
+ * @param weight the weight of the character
+ * @param weaponSlot the weapon initially equipped by the character, if there's any
+ */
 abstract class AbstractCharacter(
                                   name: String,
                                   maxHp: Int, defense: Int,
