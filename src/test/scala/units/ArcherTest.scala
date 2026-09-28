@@ -24,4 +24,35 @@ class ArcherTest extends FunSuite {
   test("An archer start with an empty inventory") {
     assert(archer.inventory.isEmpty)
   }
+
+  test("A archer receives damage") {
+    archer.receiveDamage(30)
+    assertEquals(archer.hp, 70)
+  }
+
+  test("Health cannot go below zero") {
+    archer.receiveDamage(150)
+    assertEquals(archer.hp, 0)
+  }
+
+  test("A archer can recover health") {
+    archer.receiveDamage(50)
+    archer.heal(20)
+    assertEquals(archer.hp, 70)
+  }
+
+  test("Health cannot exceed maximum health") {
+    archer.receiveDamage(20)
+    archer.heal(100)
+    assertEquals(archer.hp, archer.maxHp)
+  }
+
+  test("Negative damage and healing are ignored") {
+    archer.receiveDamage(-20)
+    assertEquals(archer.hp, 100)
+
+    archer.receiveDamage(40)
+    archer.heal(-20)
+    assertEquals(archer.hp, 60)
+  }
 }

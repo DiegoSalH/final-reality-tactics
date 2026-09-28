@@ -24,4 +24,35 @@ class ThiefTest extends FunSuite {
   test("A thief start with an empty inventory") {
     assert(thief.inventory.isEmpty)
   }
+
+  test("A thief receives damage") {
+    thief.receiveDamage(30)
+    assertEquals(thief.hp, 70)
+  }
+
+  test("Health cannot go below zero") {
+    thief.receiveDamage(150)
+    assertEquals(thief.hp, 0)
+  }
+
+  test("A thief can recover health") {
+    thief.receiveDamage(50)
+    thief.heal(20)
+    assertEquals(thief.hp, 70)
+  }
+
+  test("Health cannot exceed maximum health") {
+    thief.receiveDamage(20)
+    thief.heal(100)
+    assertEquals(thief.hp, thief.maxHp)
+  }
+
+  test("Negative damage and healing are ignored") {
+    thief.receiveDamage(-20)
+    assertEquals(thief.hp, 100)
+
+    thief.receiveDamage(40)
+    thief.heal(-20)
+    assertEquals(thief.hp, 60)
+  }
 }

@@ -25,4 +25,35 @@ class WhiteMageTest extends FunSuite {
   test("A white mage start with an empty weapon slot ") {
     assertEquals(whiteMage.weaponSlot, None)
   }
+
+  test("A white mage receives damage") {
+    whiteMage.receiveDamage(30)
+    assertEquals(whiteMage.hp, 30)
+  }
+
+  test("Health cannot go below zero") {
+    whiteMage.receiveDamage(150)
+    assertEquals(whiteMage.hp, 0)
+  }
+
+  test("A white mage can recover health") {
+    whiteMage.receiveDamage(50)
+    whiteMage.heal(20)
+    assertEquals(whiteMage.hp, 30)
+  }
+
+  test("Health cannot exceed maximum health") {
+    whiteMage.receiveDamage(20)
+    whiteMage.heal(100)
+    assertEquals(whiteMage.hp, whiteMage.maxHp)
+  }
+
+  test("Negative damage and healing are ignored") {
+    whiteMage.receiveDamage(-20)
+    assertEquals(whiteMage.hp, 60)
+
+    whiteMage.receiveDamage(40)
+    whiteMage.heal(-20)
+    assertEquals(whiteMage.hp, 20)
+  }
 }
