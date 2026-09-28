@@ -19,4 +19,7 @@ trait GameUnit {
 
   /** Returns the weight of this unit */
   def weight: Int
+
+  /** Returns the maximum value of the action bar for this unit */
+  def actionBarMax: Double
 }

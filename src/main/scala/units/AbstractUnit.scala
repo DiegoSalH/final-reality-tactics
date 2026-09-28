@@ -54,4 +54,6 @@ abstract class AbstractUnit(val name: String,
   }
 
   def defense: Int = _defense
+
+  def actionBarMax: Double = weight.toDouble
 }

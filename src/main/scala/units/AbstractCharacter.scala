@@ -24,5 +24,9 @@ abstract class AbstractCharacter(
                                   var weaponSlot: Option[Weapon] = None
                                 ) extends AbstractUnit(name, maxHp, defense, weight) with Character {
   private val _inventory: ArrayBuffer[Item] = ArrayBuffer[Item]()
-  def inventory: List[Item] = _inventory.toList 
+  def inventory: List[Item] = _inventory.toList
+
+  override def actionBarMax: Double = {
+    weight + weaponSlot.map(_.weight * 0.5).getOrElse(0.0)
+  }
 }
