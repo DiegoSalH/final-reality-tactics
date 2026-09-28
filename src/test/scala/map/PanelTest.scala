@@ -1,7 +1,7 @@
 package cl.uchile.dcc
 package map
 
-import units.{Enemy, GameUnit}
+import units.Enemy
 
 import munit.FunSuite
 
