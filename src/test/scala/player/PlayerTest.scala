@@ -1,35 +1,36 @@
 package cl.uchile.dcc
 package player
 
-import units.GameUnit, units.Enemy
+import units.Enemy
 import munit.FunSuite
-import scala.collection.mutable.ArrayBuffer
 
 class PlayerTest extends FunSuite {
   var player: Player = _
-  var unitsList: ArrayBuffer[GameUnit] = _
+  var enemy: Enemy = _
+  var playerWithUnits: Player = _
 
   override def beforeEach(context: BeforeEach): Unit = {
-    unitsList = ArrayBuffer[GameUnit]()
-    player = new Player(unitsList)
-  }
-
-  test("A player has a list of units") {
-    assertEquals(player.unitList, unitsList)
-  }
-
-  test("A player with no units is defeated") {
-    assert(player.isDefeated)
-  }
-  test("A player with units is not defeated") {
-    unitsList += new Enemy(
+    player = new Player()
+    enemy = new Enemy(
       "Enemy",
       maxHp = 100,
       defense = 10,
       weight = 10,
       attack = 20
     )
-    assert(!player.isDefeated)
+    playerWithUnits = new Player(List(enemy))
+  }
+
+  test("A player start with the given units") {
+    assertEquals(playerWithUnits.unitList, List(enemy))
+  }
+
+  test("A player with no units is defeated") {
+    assert(player.isDefeated)
+  }
+
+  test("A player with units is not defeated") {
+    assert(!playerWithUnits.isDefeated)
   }
     
 }
