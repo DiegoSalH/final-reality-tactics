@@ -1,17 +1,17 @@
 package cl.uchile.dcc
 package map
 
-import units.GameUnit
+import units.{Enemy, GameUnit}
+
 import munit.FunSuite
+
 import scala.collection.mutable.ArrayBuffer
 
 class PanelTest extends FunSuite{
   var panel: Panel = _
-  var unitsList: ArrayBuffer[GameUnit] = _
   var neighborsList: ArrayBuffer[Panel] = _
 
   override def beforeEach(context: BeforeEach): Unit = {
-    unitsList = ArrayBuffer[GameUnit]()
     neighborsList = ArrayBuffer[Panel]()
     panel = new Panel(3,4)
   }
@@ -23,16 +23,42 @@ class PanelTest extends FunSuite{
 
   test("A panel has a list of units") {
     assert(panel.units.isEmpty)
-
-    //Idea para despues: crear algo como una implementacion para añadir una unidad a un panel y testar que efectivamente
-    // se añada al panel
   }
 
   test("A panel has a list of adjacent panels") {
     assert(panel.neighbors.isEmpty)
+  }
 
-    //Idea para despues: Crear implementacion que me deje recorrer de vecino en vecino, algo asi como
-    // listas indexadas quizas, para poder revisar si una unidad puede llegar de A a B
-    // de momento voy a dejar una lista que deberia contener los vecinos "en teoria"
+  test("A panel can add a unit") {
+    val enemy = new Enemy(
+      "Enemy",
+      maxHp = 100,
+      defense = 10,
+      weight = 10,
+      attack = 20
+    )
+
+    panel.addUnit(enemy)
+    assertEquals(panel.units, List(enemy))
+  }
+
+  test("Adjacent panels become neighbors") {
+    val otherPanel = new Panel(4,4)
+    panel.addNeighbor(otherPanel)
+    assert(panel.neighbors.contains(otherPanel))
+    assert(otherPanel.neighbors.contains(panel))
+  }
+
+  test("Non adjacent panels aren't added as neighbors") {
+    val otherPanel = new Panel(10,10)
+    panel.addNeighbor(otherPanel)
+    assert(!panel.neighbors.contains(otherPanel))
+  }
+
+  test("A neighbor is not added twice") {
+    val otherPanel = new Panel(4,4)
+    panel.addNeighbor(otherPanel)
+    panel.addNeighbor(otherPanel)
+    assertEquals(panel.neighbors.count(_==otherPanel), 1)
   }
 }
