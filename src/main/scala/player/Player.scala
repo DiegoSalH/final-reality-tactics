@@ -20,5 +20,5 @@ class Player(initialUnits: List[GameUnit] = List.empty) {
   def unitList: List[GameUnit] = _unitList.toList
 
   /** Returns whether this player has no remaining units  */
-  def isDefeated: Boolean = unitList.isEmpty
+  def isDefeated: Boolean = _unitList.isEmpty
 }
