@@ -1,6 +1,7 @@
 package cl.uchile.dcc
 package units
 
+import items.weapons.Dagger
 import munit.FunSuite
 
 class ThiefTest extends FunSuite {
@@ -54,5 +55,21 @@ class ThiefTest extends FunSuite {
     thief.receiveDamage(40)
     thief.heal(-20)
     assertEquals(thief.hp, 60)
+  }
+
+  test("A thief without a weapon has its weight as action bar maximum") {
+    assertEquals(thief.actionBarMax, 20.0)
+  }
+
+  test("A thief with a weapon considers the weapon weight in its action bar maximum") {
+    val dagger = new Dagger(
+      "Dagger",
+      damage = 30,
+      weight = 5,
+      owner = Some(thief)
+    )
+
+    thief.weaponSlot = Some(dagger)
+    assertEquals(thief.actionBarMax, 22.5)
   }
 }

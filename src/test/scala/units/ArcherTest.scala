@@ -1,6 +1,7 @@
 package cl.uchile.dcc
 package units
 
+import items.weapons.Bow
 import munit.FunSuite
 
 class ArcherTest extends FunSuite {
@@ -54,5 +55,21 @@ class ArcherTest extends FunSuite {
     archer.receiveDamage(40)
     archer.heal(-20)
     assertEquals(archer.hp, 60)
+  }
+
+  test("A archer without a weapon has its weight as action bar maximum") {
+    assertEquals(archer.actionBarMax, 20.0)
+  }
+
+  test("A archer with a weapon considers the weapon weight in its action bar maximum") {
+    val bow = new Bow(
+      "Bow",
+      damage = 30,
+      weight = 15,
+      owner = Some(archer)
+    )
+
+    archer.weaponSlot = Some(bow)
+    assertEquals(archer.actionBarMax, 27.5)
   }
 }

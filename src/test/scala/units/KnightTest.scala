@@ -2,7 +2,7 @@ package cl.uchile.dcc
 package units
 
 import munit.FunSuite
-
+import items.weapons.Sword
 
 class KnightTest extends FunSuite {
   var knight: Knight = _
@@ -55,5 +55,21 @@ class KnightTest extends FunSuite {
     knight.receiveDamage(40)
     knight.heal(-20)
     assertEquals(knight.hp, 60)
+  }
+
+  test("A knight without a weapon has its weight as action bar maximum") {
+    assertEquals(knight.actionBarMax, 20.0)
+  }
+
+  test("A knight with a weapon considers the weapon weight in its action bar maximum") {
+    val sword = new Sword(
+      "Sword",
+      damage = 30,
+      weight = 10,
+      owner = Some(knight) //quizas considerar que un arma pueda no tener un dueño quizas no sea la mejor de las ideas xd
+    )
+
+    knight.weaponSlot = Some(sword)
+    assertEquals(knight.actionBarMax, 25.0)
   }
 }

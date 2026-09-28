@@ -48,4 +48,8 @@ class EnemyTest extends FunSuite {
     enemy.heal(-20)
     assertEquals(enemy.hp, 20)
   }
+
+  test("An enemy action bar maximum is equal to its weight") {
+    assertEquals(enemy.actionBarMax, 5.0)
+  }
 }

@@ -1,6 +1,7 @@
 package cl.uchile.dcc
 package units
 
+import items.weapons.Staff
 import munit.FunSuite
 
 class WhiteMageTest extends FunSuite {
@@ -55,5 +56,22 @@ class WhiteMageTest extends FunSuite {
     whiteMage.receiveDamage(40)
     whiteMage.heal(-20)
     assertEquals(whiteMage.hp, 20)
+  }
+
+  test("A white mage without a weapon has its weight as action bar maximum") {
+    assertEquals(whiteMage.actionBarMax, 5.0)
+  }
+
+  test("A white mage with a weapon considers the weapon weight in its action bar maximum") {
+    val staff = new Staff(
+      "Staff",
+      damage = 5,
+      weight = 10,
+      owner = Some(whiteMage),
+      magicDamage = 30
+    )
+
+    whiteMage.weaponSlot = Some(staff)
+    assertEquals(whiteMage.actionBarMax, 10.0)
   }
 }
