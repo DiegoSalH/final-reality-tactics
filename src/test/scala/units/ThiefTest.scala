@@ -6,9 +6,16 @@ import munit.FunSuite
 
 class ThiefTest extends FunSuite {
   var thief: Thief = _
+  var dagger: Dagger = _
 
   override def beforeEach(context: BeforeEach): Unit = {
     thief = new Thief("Ladron", maxHp = 100, defense = 20, weight = 20)
+    dagger = new Dagger(
+      "Dagger",
+      damage = 30,
+      weight = 5,
+      owner = Some(thief)
+    )
   }
 
   test("Checking thief") {
@@ -61,14 +68,18 @@ class ThiefTest extends FunSuite {
     assertEquals(thief.actionBarMax, 20.0)
   }
 
-  test("A thief with a weapon considers the weapon weight in its action bar maximum") {
-    val dagger = new Dagger(
-      "Dagger",
-      damage = 30,
-      weight = 5,
-      owner = Some(thief)
-    )
+  test("A thief can equip a weapon") {
+    thief.equipWeapon(dagger)
+    assertEquals(thief.weaponSlot, Some(dagger))
+  }
 
+  test("A archer can unequip a weapon") {
+    thief.equipWeapon(dagger)
+    thief.unequipWeapon()
+    assertEquals(thief.weaponSlot, None)
+  }
+
+  test("A thief with a weapon considers the weapon weight in its action bar maximum") {
     thief.equipWeapon(dagger)
     assertEquals(thief.actionBarMax, 22.5)
   }

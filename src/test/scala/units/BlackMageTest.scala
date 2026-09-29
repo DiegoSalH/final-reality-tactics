@@ -6,9 +6,17 @@ import munit.FunSuite
 
 class BlackMageTest extends FunSuite {
   var blackMage: BlackMage = _
+  var staff: Staff = _
 
   override def beforeEach(context: BeforeEach): Unit = {
     blackMage = new BlackMage("MagoNegro", maxHp = 60, defense = 10, weight = 5, maxMana = 100)
+    staff = new Staff(
+      "Staff",
+      damage = 5,
+      weight = 10,
+      owner = Some(blackMage),
+      magicDamage = 30
+    )
   }
 
   test("A black mage should have mana aside of standard stats") {
@@ -63,15 +71,18 @@ class BlackMageTest extends FunSuite {
     assertEquals(blackMage.actionBarMax, 5.0)
   }
 
-  test("A black mage with a weapon considers the weapon weight in its action bar maximum") {
-    val staff = new Staff(
-      "Staff",
-      damage = 5,
-      weight = 10,
-      owner = Some(blackMage),
-      magicDamage = 30
-    )
+  test("A black mage  can equip a weapon") {
+    blackMage.equipWeapon(staff)
+    assertEquals(blackMage.weaponSlot, Some(staff))
+  }
 
+  test("A black mage  can unequip a weapon") {
+    blackMage.equipWeapon(staff)
+    blackMage.unequipWeapon()
+    assertEquals(blackMage.weaponSlot, None)
+  }
+
+  test("A black mage with a weapon considers the weapon weight in its action bar maximum") {
     blackMage.equipWeapon(staff)
     assertEquals(blackMage.actionBarMax, 10.0)
   }

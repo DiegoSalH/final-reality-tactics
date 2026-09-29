@@ -6,9 +6,16 @@ import items.weapons.Sword
 
 class KnightTest extends FunSuite {
   var knight: Knight = _
+  var sword: Sword = _
 
   override def beforeEach(context: BeforeEach): Unit = {
     knight = new Knight("Caballero", maxHp = 100, defense = 20, weight = 20)
+    sword = new Sword(
+      "Sword",
+      damage = 30,
+      weight = 10,
+      owner = Some(knight)
+    )
   }
 
   test("Checking knight") {
@@ -61,15 +68,21 @@ class KnightTest extends FunSuite {
     assertEquals(knight.actionBarMax, 20.0)
   }
 
-  test("A knight with a weapon considers the weapon weight in its action bar maximum") {
-    val sword = new Sword(
-      "Sword",
-      damage = 30,
-      weight = 10,
-      owner = Some(knight) //quizas considerar que un arma pueda no tener un dueño quizas no sea la mejor de las ideas xd
-    )
+  test("A knight can equip a weapon") {
+    knight.equipWeapon(sword)
+    assertEquals(knight.weaponSlot, Some(sword))
+  }
 
+  test("A knight can unequip a weapon") {
+    knight.equipWeapon(sword)
+    knight.unequipWeapon()
+    assertEquals(knight.weaponSlot, None)
+  }
+
+  test("A knight with a weapon considers the weapon weight in its action bar maximum") {
     knight.equipWeapon(sword)
     assertEquals(knight.actionBarMax, 25.0)
   }
+
+
 }
