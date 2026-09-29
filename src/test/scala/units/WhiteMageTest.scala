@@ -17,6 +17,7 @@ class WhiteMageTest extends FunSuite {
     assertEquals(whiteMage.defense, 10)
     assertEquals(whiteMage.weight, 5)
     assertEquals(whiteMage.maxMana, 100)
+    assertEquals(whiteMage.mana, 100)
   }
 
   test("A white mage starts with empty inventory") {

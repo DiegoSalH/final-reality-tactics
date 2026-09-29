@@ -17,6 +17,7 @@ class BlackMageTest extends FunSuite {
     assertEquals(blackMage.defense, 10)
     assertEquals(blackMage.weight, 5)
     assertEquals(blackMage.maxMana, 100)
+    assertEquals(blackMage.mana, 100)
   }
 
   test("A black mage starts with empty inventory") {
