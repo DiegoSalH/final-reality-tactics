@@ -15,18 +15,28 @@ import items.weapons.Weapon
  * @param maxHp the maximum health points of the character
  * @param defense the initial defense points of the character
  * @param weight the weight of the character
- * @param weaponSlot the weapon initially equipped by the character, if there's any
+ * @param initialWeaponSlot the weapon initially equipped by the character, if there's any
  */
 abstract class AbstractCharacter(
                                   name: String,
                                   maxHp: Int, defense: Int,
                                   weight: Int,
-                                  var weaponSlot: Option[Weapon] = None
+                                  initialWeaponSlot: Option[Weapon] = None
                                 ) extends AbstractUnit(name, maxHp, defense, weight) with Character {
   private val _inventory: ArrayBuffer[Item] = ArrayBuffer[Item]()
   def inventory: List[Item] = _inventory.toList
 
   override def actionBarMax: Double = {
     weight + weaponSlot.map(_.weight * 0.5).getOrElse(0.0)
+  }
+
+  private var _weaponSlot: Option[Weapon] = initialWeaponSlot
+  def weaponSlot: Option[Weapon] = _weaponSlot
+
+  def equipWeapon(weapon: Weapon): Unit = {
+    _weaponSlot = Some(weapon)
+  }
+  def unequipWeapon(): Unit = {
+    _weaponSlot = None
   }
 }

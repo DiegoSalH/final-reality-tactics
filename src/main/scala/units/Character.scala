@@ -15,6 +15,12 @@ trait Character extends GameUnit {
   /** Return the weapon currently equipped by this character, if it has any */
   def weaponSlot: Option[Weapon]
 
+  /** Equips the given weapon */
+  def equipWeapon(weapon: Weapon): Unit
+
+  /** Removes the equipped weapon */
+  def unequipWeapon(): Unit
+
   /** Return an immutable list containing the items in this character inventory */
   def inventory: List[Item]
 }
