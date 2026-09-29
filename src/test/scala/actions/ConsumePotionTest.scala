@@ -7,10 +7,10 @@ import scala.collection.mutable.ArrayBuffer
 
 class ConsumePotionTest extends FunSuite {
   var consumeAction: ConsumePotion = _
-  var itemsList: ArrayBuffer[Potion] = _
+  var itemsList: List[Potion] = _
 
   override def beforeEach(context: BeforeEach): Unit = {
-    itemsList = ArrayBuffer[Potion]()
+    itemsList = List[Potion]()
     consumeAction = new ConsumePotion("Drink health potion", itemsList)
   }
 
