@@ -13,7 +13,7 @@ import items.weapons.Weapon
  * @param maxHp the maximum health points of the black mage
  * @param defense the initial defense points of the black mage
  * @param weight the weight of the black mage
- * @param mana the mana points of the black mage
+ * @param maxMana the mana points of the black mage
  * @param weaponSlot the weapon initially equipped by the black mage, if there's any
  */
 class BlackMage(name: String,
