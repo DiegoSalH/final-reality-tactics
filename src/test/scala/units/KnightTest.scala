@@ -69,7 +69,7 @@ class KnightTest extends FunSuite {
       owner = Some(knight) //quizas considerar que un arma pueda no tener un dueño quizas no sea la mejor de las ideas xd
     )
 
-    knight.weaponSlot = Some(sword)
+    knight.equipWeapon(sword)
     assertEquals(knight.actionBarMax, 25.0)
   }
 }

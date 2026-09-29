@@ -69,7 +69,7 @@ class ArcherTest extends FunSuite {
       owner = Some(archer)
     )
 
-    archer.weaponSlot = Some(bow)
+    archer.equipWeapon(bow)
     assertEquals(archer.actionBarMax, 27.5)
   }
 }

@@ -72,7 +72,7 @@ class BlackMageTest extends FunSuite {
       magicDamage = 30
     )
 
-    blackMage.weaponSlot = Some(staff)
+    blackMage.equipWeapon(staff)
     assertEquals(blackMage.actionBarMax, 10.0)
   }
 }

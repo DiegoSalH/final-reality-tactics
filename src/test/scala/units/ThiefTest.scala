@@ -69,7 +69,7 @@ class ThiefTest extends FunSuite {
       owner = Some(thief)
     )
 
-    thief.weaponSlot = Some(dagger)
+    thief.equipWeapon(dagger)
     assertEquals(thief.actionBarMax, 22.5)
   }
 }
