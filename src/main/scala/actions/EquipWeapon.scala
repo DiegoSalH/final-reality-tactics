@@ -2,7 +2,6 @@ package cl.uchile.dcc
 package actions
 
 import items.weapons.Weapon
-import scala.collection.mutable.ArrayBuffer
 
 /**
  * Represents an action for equipping a weapon
@@ -12,4 +11,4 @@ import scala.collection.mutable.ArrayBuffer
  * @param name the name of the action
  * @param items the weapons available to this action
  */
-class EquipWeapon(val name: String, val items: ArrayBuffer[Weapon]) extends Action
+class EquipWeapon(val name: String, val items: List[Weapon]) extends Action

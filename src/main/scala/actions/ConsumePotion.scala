@@ -2,7 +2,6 @@ package cl.uchile.dcc
 package actions
 
 import items.potions.Potion
-import scala.collection.mutable.ArrayBuffer
 
 /**
  * Represents an action for consuming a potion
@@ -12,4 +11,4 @@ import scala.collection.mutable.ArrayBuffer
  * @param name the name of the action
  * @param items the potions available to this action
  */
-class ConsumePotion(val name: String, val items: ArrayBuffer[Potion]) extends Action
+class ConsumePotion(val name: String, val items: List[Potion]) extends Action
