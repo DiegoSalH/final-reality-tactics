@@ -26,6 +26,23 @@ class ArcherTest extends FunSuite {
     assertEquals(archer.weight, 20)
   }
 
+  test("A archer is created with its given attributes") {
+    val testArcher = new Archer(
+      "TestArcher",
+      maxHp = 120,
+      defense = 50,
+      weight = 20,
+    )
+
+    assertEquals(testArcher.name, "TestArcher")
+    assertEquals(testArcher.maxHp, 120)
+    assertEquals(testArcher.hp, 120)
+    assertEquals(testArcher.defense, 50)
+    assertEquals(testArcher.weight, 20)
+    assertEquals(testArcher.weaponSlot, None)
+    assert(testArcher.inventory.isEmpty)
+  }
+
   test("An archer start with an empty weapon slot") {
     assertEquals(archer.weaponSlot, None)
   }

@@ -28,6 +28,26 @@ class BlackMageTest extends FunSuite {
     assertEquals(blackMage.mana, 100)
   }
 
+  test("A black mage is created with its given attributes") {
+    val blackMageTest = new BlackMage(
+      "TestBlackMage",
+      maxHp = 70,
+      defense = 10,
+      weight = 10,
+      maxMana = 150
+    )
+
+    assertEquals(blackMageTest.name, "TestBlackMage")
+    assertEquals(blackMageTest.maxHp, 70)
+    assertEquals(blackMageTest.hp, 70)
+    assertEquals(blackMageTest.defense, 10)
+    assertEquals(blackMageTest.weight, 10)
+    assertEquals(blackMageTest.maxMana, 150)
+    assertEquals(blackMageTest.mana, 150)
+    assertEquals(blackMageTest.weaponSlot, None)
+    assert(blackMageTest.inventory.isEmpty)
+  }
+
   test("A black mage starts with empty inventory") {
     assert(blackMage.inventory.isEmpty)
   }

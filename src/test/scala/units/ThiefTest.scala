@@ -25,6 +25,23 @@ class ThiefTest extends FunSuite {
     assertEquals(thief.weight, 20)
   }
 
+  test("A thief is created with its given attributes") {
+    val testThief = new Thief(
+      "TestThief",
+      maxHp = 120,
+      defense = 50,
+      weight = 20,
+    )
+
+    assertEquals(testThief.name, "TestThief")
+    assertEquals(testThief.maxHp, 120)
+    assertEquals(testThief.hp, 120)
+    assertEquals(testThief.defense, 50)
+    assertEquals(testThief.weight, 20)
+    assertEquals(testThief.weaponSlot, None)
+    assert(testThief.inventory.isEmpty)
+  }
+
   test("A thief start with an empty weapon slot") {
     assertEquals(thief.weaponSlot, None)
   }

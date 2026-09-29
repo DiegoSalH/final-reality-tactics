@@ -21,8 +21,26 @@ class KnightTest extends FunSuite {
   test("Checking knight") {
     assertEquals(knight.name, "Caballero")
     assertEquals(knight.hp, 100)
+    assertEquals(knight.maxHp, 100)
     assertEquals(knight.defense, 20)
     assertEquals(knight.weight, 20)
+  }
+
+  test("A knight is created with its given attributes") {
+    val testKnight = new Knight(
+      "TestKnight",
+      maxHp = 120,
+      defense = 50,
+      weight = 20,
+    )
+
+    assertEquals(testKnight.name, "TestKnight")
+    assertEquals(testKnight.maxHp, 120)
+    assertEquals(testKnight.hp, 120)
+    assertEquals(testKnight.defense, 50)
+    assertEquals(testKnight.weight, 20)
+    assertEquals(testKnight.weaponSlot, None)
+    assert(testKnight.inventory.isEmpty)
   }
 
   test("A knight start with an empty weapon slot") {
