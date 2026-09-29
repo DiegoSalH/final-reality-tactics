@@ -13,7 +13,7 @@ import items.weapons.Weapon
  * @param maxHp the maximum health points of the character
  * @param defense the initial defense points of the character
  * @param weight the weight of the character
- * @param mana the mana points of the character
+ * @param maxMana the max mana points of the character
  * @param weaponSlot the weapon initially equipped by the character, if there's any
  */
 abstract class AbstractMagicUser(name: String,
