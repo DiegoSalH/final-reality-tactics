@@ -33,9 +33,16 @@ abstract class AbstractCharacter(
   private var _weaponSlot: Option[Weapon] = initialWeaponSlot
   def weaponSlot: Option[Weapon] = _weaponSlot
 
+  /**
+   * Equipped the provided weapon in the weaponSlot
+   *
+   * @param weapon the weapon that is going to be equipped
+   */
   def equipWeapon(weapon: Weapon): Unit = {
     _weaponSlot = Some(weapon)
   }
+
+  /** Unequip the weapon currently in the weaponSlot */
   def unequipWeapon(): Unit = {
     _weaponSlot = None
   }
