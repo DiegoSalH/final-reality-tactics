@@ -3,4 +3,5 @@ package actions
 
 trait Source {
   def name: String
+  def actions: List[Action]
 }
