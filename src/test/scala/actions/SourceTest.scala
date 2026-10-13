@@ -20,4 +20,9 @@ class SourceTest extends FunSuite {
     val source: Source = knight
     assertEquals(source, knight)
   }
+
+  test("A source has a name") {
+    val source: Source = knight
+    assertEquals(source.name, "Knight")
+  }
 }
