@@ -25,4 +25,9 @@ class SourceTest extends FunSuite {
     val source: Source = knight
     assertEquals(source.name, "Knight")
   }
+
+  test("A source has a list of available actions") {
+    val source: Source = knight
+    assert(source.actions.isEmpty)
+  }
 }
