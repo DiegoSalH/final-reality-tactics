@@ -21,6 +21,10 @@ abstract class AbstractUnit(val name: String,
 
   private var _actions: List[Action] = Nil
 
+  def findActions(name: String): Option[Action] = {
+    actions.find(action => action.name == name)
+  }
+
   def actions: List[Action] = _actions
 
   def hp: Int = _hp
