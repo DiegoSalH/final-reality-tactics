@@ -1,6 +1,8 @@
 package cl.uchile.dcc
 package units
 
+import actions.Action
+
 /**
  * Base class for all units in the game
  *
@@ -16,6 +18,10 @@ abstract class AbstractUnit(val name: String,
                             private var _defense: Int,
                             val weight: Int) extends GameUnit {
   private var _hp: Int = maxHp
+
+  private var _actions: List[Action] = Nil
+
+  def actions: List[Action] = _actions
 
   def hp: Int = _hp
 
