@@ -41,4 +41,24 @@ class SourceTest extends FunSuite {
     knight.addAction(attack)
     assertEquals(knight.findAction("Attack"), Some(attack))
   }
+
+  test("A source can execute an attack on a target") {
+    val attack = new Attack("Attack")
+    knight.addAction(attack)
+
+    class testTarget extends Target {
+
+      var receivedAttack: Boolean = false
+
+      override def receiveAttack(source: Source, action: Attack): Boolean = {
+        receivedAttack = true
+        true
+      }
+    }
+
+    val target: Target = new testTarget()
+    val result = knight.doAction(attack, target)
+    assert(result)
+    assert(target.receivedAttack)
+  }
 }
