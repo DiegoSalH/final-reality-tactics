@@ -1,6 +1,8 @@
 package cl.uchile.dcc
 package units
 
+import actions.Target
+
 /**
  * Represents an enemy unit in the game
  *
@@ -17,4 +19,9 @@ class Enemy(name: String,
             maxHp: Int,
             defense: Int,
             weight: Int,
-            val attack: Int) extends AbstractUnit(name, maxHp, defense, weight)
+            val attack: Int) extends AbstractUnit(name, maxHp, defense, weight) {
+
+  override def attack(target: Target): Boolean = {
+    target.receiveAttack(this.attack)
+  }
+}
