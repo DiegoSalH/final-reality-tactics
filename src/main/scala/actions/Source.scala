@@ -6,4 +6,5 @@ trait Source {
   def actions: List[Action]
   def findAction(name: String): Option[Action]
   def doAction(action: Action, target: Target): Boolean
+  def attack(target: Target): Boolean = false
 }

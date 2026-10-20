@@ -9,6 +9,6 @@ package actions
 class Attack(val name: String) extends Action {
 
   override def execute(source: Source, target: Target): Boolean = {
-    target.receiveAttack(source, this)
+    source.attack(target)
   }
 }
