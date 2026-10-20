@@ -5,4 +5,5 @@ trait Source {
   def name: String
   def actions: List[Action]
   def findAction(name: String): Option[Action]
+  def doAction(action: Action, target: Target): Boolean
 }
