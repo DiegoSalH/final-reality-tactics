@@ -52,4 +52,11 @@ class EnemyTest extends FunSuite {
   test("An enemy action bar maximum is equal to its weight") {
     assertEquals(enemy.actionBarMax, 5.0)
   }
+
+  test("An enemy can receive an attack") {
+    val result = enemy.receiveAttack(20)
+
+    assert(result)
+    assertEquals(enemy.hp, 40)
+  }
 }
