@@ -1,7 +1,7 @@
 package cl.uchile.dcc
 package units
 
-import actions.Action
+import actions.{Action, Target}
 
 /**
  * Base class for all units in the game
@@ -28,6 +28,14 @@ abstract class AbstractUnit(val name: String,
 
   def addAction(action: Action): Unit = {
     _actions = action :: _actions
+  }
+
+  def doAction(action: Action, target: Target): Boolean = {
+    if (actions.contains(action)) {
+      action.execute(this, target)
+    } else {
+      false
+    }
   }
 
   def hp: Int = _hp
