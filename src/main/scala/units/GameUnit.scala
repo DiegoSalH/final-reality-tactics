@@ -1,14 +1,14 @@
 package cl.uchile.dcc
 package units
 
-import actions.Source
+import actions.{Source, Target}
 
 /**
  *  Represent a unit that can participate in the game
  *
  *  A game unit has a name, health points, defense points and weight.
  */
-trait GameUnit extends Source {
+trait GameUnit extends Source with Target{
 
   /** Returns the name of this unit */
   def name: String
