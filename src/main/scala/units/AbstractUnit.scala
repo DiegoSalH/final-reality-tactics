@@ -38,6 +38,11 @@ abstract class AbstractUnit(val name: String,
     }
   }
 
+  override def receiveAttack(damage: Int): Boolean = {
+    receiveDamage(damage)
+    true
+  }
+
   def hp: Int = _hp
 
   /**
