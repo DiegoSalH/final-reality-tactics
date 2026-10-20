@@ -4,6 +4,8 @@ package actions
 import munit.FunSuite
 import units.Knight
 
+import items.weapons.Sword
+
 class SourceTest extends FunSuite {
   var knight: Knight = _
 
@@ -46,6 +48,14 @@ class SourceTest extends FunSuite {
     val attack = new Attack("Attack")
     knight.addAction(attack)
 
+    val sword = new Sword(
+      "Sword",
+      damage = 30,
+      weight = 10,
+      owner = Some(knight)
+    )
+
+    knight.equipWeapon(sword)
     class TestTarget extends Target {
       var receivedAttack: Boolean = false
 
