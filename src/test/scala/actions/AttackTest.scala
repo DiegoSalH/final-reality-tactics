@@ -49,4 +49,26 @@ class AttackTest extends FunSuite {
     assert(result)
     assertEquals(enemy.hp, 70)
   }
+
+  test("An enemy can attack another unit") {
+    val attacker = new Enemy(
+      "Enemy",
+      maxHp = 100,
+      defense = 10,
+      weight = 10,
+      attack = 20
+    )
+    val target = new Enemy(
+      "Target",
+      maxHp = 100,
+      defense = 10,
+      weight = 10,
+      attack = 15
+    )
+    val attackAction = new Attack("Attack")
+    attacker.addAction(attackAction)
+    val result = attacker.doAction(attackAction, target)
+    assert(result)
+    assertEquals(target.hp, 80)
+  }
 }
