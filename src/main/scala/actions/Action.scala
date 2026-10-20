@@ -8,4 +8,6 @@ trait Action {
 
   /** Returns the name of this action */
   def name: String
+
+  def execute(source: Source, target: Target): Boolean = false
 }
