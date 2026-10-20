@@ -34,11 +34,10 @@ class TargetTest extends FunSuite {
   }
 
   test("A game unit can receive an attack") {
-    val attack = new Attack("Attack")
-    knight.addAction(attack)
 
-    val result = knight.doAction(attack, enemy)
+    val result = enemy.receiveAttack(20)
 
+    assertEquals(enemy.hp, 80)
     assert(result)
   }
 
