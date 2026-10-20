@@ -5,6 +5,8 @@ import scala.collection.mutable.ArrayBuffer
 import items.Item
 import items.weapons.Weapon
 
+import cl.uchile.dcc.actions.Target
+
 /**
  * Base class for all playable characters in the game
  *
@@ -46,4 +48,13 @@ abstract class AbstractCharacter(
   def unequipWeapon(): Unit = {
     _weaponSlot = None
   }
+
+  override def attack(target: Target): Boolean = {
+    if (weaponSlot.isEmpty) {
+      false
+    } else {
+      target.receiveAttack(weaponSlot.get.damage)
+    }
+  }
+
 }
