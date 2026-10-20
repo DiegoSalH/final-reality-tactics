@@ -46,8 +46,7 @@ class SourceTest extends FunSuite {
     val attack = new Attack("Attack")
     knight.addAction(attack)
 
-    class testTarget extends Target {
-
+    class TestTarget extends Target {
       var receivedAttack: Boolean = false
 
       override def receiveAttack(source: Source, action: Attack): Boolean = {
@@ -56,8 +55,10 @@ class SourceTest extends FunSuite {
       }
     }
 
-    val target: Target = new testTarget()
+    val target = new TestTarget()
+
     val result = knight.doAction(attack, target)
+
     assert(result)
     assert(target.receivedAttack)
   }
