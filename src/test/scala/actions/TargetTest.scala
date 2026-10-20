@@ -2,6 +2,7 @@ package cl.uchile.dcc
 package actions
 
 import units.{Enemy, Knight}
+import items.weapons.Sword
 
 import munit.FunSuite
 
@@ -50,4 +51,17 @@ class TargetTest extends FunSuite {
     assertEquals(enemy.hp, 100)
   }
 
+  test("A character with a weapon can attack") {
+    val attack = new Attack("Attack")
+    knight.addAction(attack)
+    val sword = new Sword(
+      "Sword",
+      damage = 30,
+      weight = 10,
+      owner = Some(knight)
+    )
+    knight.equipWeapon(sword)
+    val result = knight.doAction(attack, enemy)
+    assert(result)
+  }
 }
