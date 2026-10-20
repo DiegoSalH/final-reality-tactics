@@ -6,26 +6,48 @@ import units.{Enemy, Knight}
 import munit.FunSuite
 
 class TargetTest extends FunSuite {
+  var enemy: Enemy = _
   var knight: Knight = _
 
   override def beforeEach(context: BeforeEach): Unit = {
-    knight = new Knight(
-      "Knight",
-      maxHp = 100,
-      defense = 20,
-      weight = 10
-    )
-  }
-
-  test("A game unit can be a target") {
-    val enemy = new Enemy(
+    enemy = new Enemy(
       "Enemy",
       maxHp = 100,
       defense = 10,
       weight = 10,
       attack = 20
     )
+
+    knight = new Knight(
+      "Knight",
+      maxHp = 100,
+      defense = 20,
+      weight = 10
+    )
+
+  }
+
+  test("A game unit can be a target") {
     val target: Target = enemy
     assertEquals(target, enemy)
   }
+
+  test("A game unit can receive an attack") {
+    val attack = new Attack("Attack")
+    knight.addAction(attack)
+
+    val result = knight.doAction(attack, enemy)
+
+    assert(result)
+  }
+
+  test("A character without a weapon cannot attack") {
+    val attack = new Attack("Attack")
+    knight.addAction(attack)
+
+    val result = knight.doAction(attack, enemy)
+    assert(!result)
+    assertEquals(enemy.hp, 100)
+  }
+
 }
