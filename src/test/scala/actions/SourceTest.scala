@@ -49,7 +49,7 @@ class SourceTest extends FunSuite {
     class TestTarget extends Target {
       var receivedAttack: Boolean = false
 
-      override def receiveAttack(source: Source, action: Attack): Boolean = {
+      override def receiveAttack(damage: Int): Boolean = {
         receivedAttack = true
         true
       }
