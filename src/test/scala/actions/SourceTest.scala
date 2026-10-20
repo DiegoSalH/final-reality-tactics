@@ -35,4 +35,10 @@ class SourceTest extends FunSuite {
     val source: Source = knight
     assertEquals(source.findAction("Attack"), None)
   }
+
+  test("A source can find one of its action by name") {
+    val attack = new Attack("Attack")
+    knight.addAction(attack)
+    assertEquals(knight.findAction("Attack"), Some(attack))
+  }
 }
