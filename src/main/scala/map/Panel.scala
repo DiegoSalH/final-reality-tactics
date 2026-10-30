@@ -34,6 +34,10 @@ class Panel(val x: Int, val y: Int) {
     _units += unit
   }
 
+  def removeUnit(unit: GameUnit): Unit = {
+    _units -= unit
+  }
+
   private def isAdjacent(other: Panel): Boolean = {
     val xDistance = math.abs(x - other.x)
     val yDistance = math.abs(y - other.y)
