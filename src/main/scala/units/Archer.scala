@@ -1,7 +1,7 @@
 package cl.uchile.dcc
 package units
 
-import items.weapons.Weapon
+import items.weapons.{Dagger, Weapon}
 
 /**
  * Represents an archer character in the game
@@ -20,4 +20,10 @@ class Archer(name: String,
              defense: Int,
              weight: Int,
              weaponSlot: Option[Weapon] = None
-            ) extends AbstractCharacter(name, maxHp, defense, weight, weaponSlot)
+            ) extends AbstractCharacter(name, maxHp, defense, weight, weaponSlot) {
+
+  override def equipDagger(dagger: Dagger): Boolean = {
+    equipWeapon(dagger)
+    true
+  }
+}

@@ -3,6 +3,8 @@ package items.weapons
 
 import units.Character
 
+import actions.Source
+
 /**
  * Represents a dagger weapon in the game
  *
@@ -11,4 +13,8 @@ import units.Character
  * @param weight the weight of the dagger
  * @param owner the character that owns the dagger, if it has one
  */
-class Dagger(name: String, damage: Int, weight: Int, owner:Option[Character]) extends AbstractWeapon(name, damage, weight, owner)
+class Dagger(name: String, damage: Int, weight: Int, owner:Option[Character]) extends AbstractWeapon(name, damage, weight, owner) {
+  override def receiveEquip(source: Source): Boolean = {
+    source.equipDagger(this)
+  }
+}

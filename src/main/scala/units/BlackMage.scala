@@ -1,7 +1,7 @@
 package cl.uchile.dcc
 package units
 
-import items.weapons.Weapon
+import items.weapons.{Dagger, Weapon}
 
 /**
  * Represents a black mage character in the game
@@ -21,4 +21,10 @@ class BlackMage(name: String,
                 defense: Int,
                 weight: Int,
                 maxMana: Int,
-                weaponSlot: Option[Weapon] = None) extends AbstractMagicUser(name, maxHp, defense, weight, maxMana, weaponSlot)
+                weaponSlot: Option[Weapon] = None) extends AbstractMagicUser(name, maxHp, defense, weight, maxMana, weaponSlot) {
+
+  override def equipDagger(dagger: Dagger): Boolean = {
+    equipWeapon(dagger)
+    true
+  }
+}
