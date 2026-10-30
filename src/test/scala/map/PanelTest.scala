@@ -61,4 +61,20 @@ class PanelTest extends FunSuite{
     panel.addNeighbor(otherPanel)
     assertEquals(panel.neighbors.count(_==otherPanel), 1)
   }
+
+  test("A panel can remove a unit") {
+    val enemy = new Enemy(
+      "Enemy",
+      maxHp = 100,
+      defense = 10,
+      weight = 10,
+      attack = 20
+    )
+
+    panel.addUnit(enemy)
+    panel.removeUnit(enemy)
+
+    assert(!panel.units.contains(enemy))
+  }
+  
 }
