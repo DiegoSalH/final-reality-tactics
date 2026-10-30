@@ -11,4 +11,8 @@ import items.potions.Potion
  * @param name the name of the action
  * @param items the potions available to this action
  */
-class ConsumePotion(val name: String, val items: List[Potion]) extends Action
+class ConsumePotion(val name: String, val items: List[Potion]) extends Action {
+  override def execute(source: Source, target: Target): Boolean = {
+    target.receiveConsume(source)
+  }
+}
