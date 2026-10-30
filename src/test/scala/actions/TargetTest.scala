@@ -4,6 +4,7 @@ package actions
 import units.{Enemy, Knight}
 import items.weapons.Sword
 
+import map.Panel
 import munit.FunSuite
 
 class TargetTest extends FunSuite {
@@ -66,6 +67,14 @@ class TargetTest extends FunSuite {
 
   test("A unit starts without a current panel") {
     assertEquals(knight.currentPanel, None)
+  }
+
+  test("A unit can update its current panel") {
+    val panel = new Panel(0, 0)
+
+    knight.setCurrentPanel(Some(panel))
+
+    assertEquals(knight.currentPanel, Some(panel))
   }
 
 }
