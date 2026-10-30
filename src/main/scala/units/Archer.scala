@@ -1,7 +1,7 @@
 package cl.uchile.dcc
 package units
 
-import items.weapons.{Bow, Sword, Weapon}
+import items.weapons.{Bow, Sword, Wand, Weapon}
 
 /**
  * Represents an archer character in the game
@@ -28,6 +28,10 @@ class Archer(name: String,
   }
   override def equipBow(bow: Bow): Boolean = {
     equipWeapon(bow)
+    true
+  }
+  override def equipWand(wand: Wand): Boolean = {
+    equipWeapon(wand)
     true
   }
 

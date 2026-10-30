@@ -3,6 +3,8 @@ package items.weapons
 
 import units.Character
 
+import actions.Source
+
 /**
  * Represents a magical wand weapon in the game
  *
@@ -14,4 +16,9 @@ import units.Character
  * @param owner the character that owns the wand, if it has one
  * @param magicDamage the magical damage points of the wand
  */
-class Wand(name: String, damage: Int, weight: Int, owner:Option[Character], magicDamage: Int) extends AbstractMagicWeapon(name, damage, weight, owner, magicDamage)
+class Wand(name: String, damage: Int, weight: Int, owner:Option[Character], magicDamage: Int) extends AbstractMagicWeapon(name, damage, weight, owner, magicDamage) {
+
+  override def receiveEquip(source: Source): Boolean = {
+    source.equipWand(this)
+  }
+}

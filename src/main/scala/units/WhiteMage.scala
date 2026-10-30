@@ -1,7 +1,7 @@
 package cl.uchile.dcc
 package units
 
-import items.weapons.{Weapon, Bow}
+import items.weapons.{Bow, Wand, Weapon}
 
 /**
  * Represents a white mage character in the game
@@ -25,6 +25,10 @@ class WhiteMage(name: String,
 
   override def equipBow(bow: Bow): Boolean = {
     equipWeapon(bow)
+    true
+  }
+  override def equipWand(wand: Wand): Boolean = {
+    equipWeapon(wand)
     true
   }
 }
