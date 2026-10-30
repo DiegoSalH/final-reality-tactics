@@ -63,4 +63,9 @@ class TargetTest extends FunSuite {
     val result = knight.doAction(attack, enemy)
     assert(result)
   }
+
+  test("A unit starts without a current panel") {
+    assertEquals(knight.currentPanel, None)
+  }
+
 }
