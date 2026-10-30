@@ -1,7 +1,7 @@
 package cl.uchile.dcc
 package units
 
-import items.weapons.Weapon
+import items.weapons.{Dagger, Sword, Weapon}
 
 /**
  * Represents a thief character in the game
@@ -19,4 +19,15 @@ class Thief(name: String,
             maxHp: Int,
             defense: Int,
             weight: Int,
-            weaponSlot: Option[Weapon] = None) extends AbstractCharacter(name, maxHp, defense, weight, weaponSlot)
+            weaponSlot: Option[Weapon] = None) extends AbstractCharacter(name, maxHp, defense, weight, weaponSlot) {
+
+  override def equipDagger(dagger: Dagger): Boolean = {
+    equipWeapon(dagger)
+    true
+  }
+
+  override def equipSword(sword: Sword): Boolean = {
+    equipWeapon(sword)
+    true
+  }
+}
