@@ -31,17 +31,19 @@ class MoveTest extends FunSuite {
     )
 
     origin.addUnit(knight)
-    
+
     knight.setCurrentPanel(Some(origin))
-    
+
     val move = new Move("Move")
-    
+
     knight.addAction(move)
-    
+
     val result = knight.doAction(move, destination)
 
     assert(result)
     assert(!origin.units.contains(knight))
     assert(destination.units.contains(knight))
     assertEquals(knight.currentPanel, Some(destination))
+  }
+
 }

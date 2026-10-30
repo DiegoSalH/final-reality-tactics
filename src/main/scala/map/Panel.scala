@@ -65,4 +65,20 @@ class Panel(val x: Int, val y: Int) extends Target{
       }
     }
   }
+
+  override def receiveMove(source: GameUnit): Boolean = {
+    if (source.currentPanel.isEmpty) {
+      false
+    } else {
+      val origin = source.currentPanel.get
+      if (!origin.neighbors.contains(this)) {
+        false
+      } else {
+        origin.removeUnit(source)
+        addUnit(source)
+        source.setCurrentPanel(Some(this))
+        true
+      }
+    }
+  }
 }
