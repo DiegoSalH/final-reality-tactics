@@ -27,4 +27,6 @@ trait GameUnit extends Source with Target{
   def actionBarMax: Double
 
   def currentPanel: Option[Panel]
+
+  def setCurrentPanel(panel: Option[Panel]): Unit
 }

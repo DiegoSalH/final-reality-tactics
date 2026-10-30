@@ -86,4 +86,8 @@ abstract class AbstractUnit(val name: String,
 
   private var _currentPanel: Option[Panel] = None
   def currentPanel: Option[Panel] = _currentPanel
+
+  def setCurrentPanel(panel: Option[Panel]): Unit = {
+    _currentPanel = panel
+  }
 }
