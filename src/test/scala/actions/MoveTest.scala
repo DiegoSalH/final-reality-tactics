@@ -46,4 +46,28 @@ class MoveTest extends FunSuite {
     assertEquals(knight.currentPanel, Some(destination))
   }
 
+  test("A unit cannot move to a non-adjacent panel") {
+    val origin = new Panel(0, 0)
+    val destination = new Panel(3, 0)
+
+    val knight = new Knight(
+      "Knight",
+      maxHp = 100,
+      defense = 20,
+      weight = 10
+    )
+
+    origin.addUnit(knight)
+    knight.setCurrentPanel(Some(origin))
+
+    val move = new Move("Move")
+    knight.addAction(move)
+
+    val result = knight.doAction(move, destination)
+
+    assert(!result)
+    assert(origin.units.contains(knight))
+    assert(!destination.units.contains(knight))
+    assertEquals(knight.currentPanel, Some(origin))
+  }
 }
