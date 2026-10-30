@@ -2,7 +2,9 @@ package cl.uchile.dcc
 package actions
 
 import munit.FunSuite
-import items.potions.Potion
+import items.potions.{HealingPotion, ManaPotion, Potion}
+import units.{BlackMage, Knight}
+
 import scala.collection.mutable.ArrayBuffer
 
 class ConsumePotionTest extends FunSuite {
@@ -17,5 +19,51 @@ class ConsumePotionTest extends FunSuite {
   test("A consume potion action has a name and an item list") {
     assertEquals(consumeAction.name, "Drink health potion")
     assertEquals(consumeAction.items, itemsList)
+  }
+
+  test("A knight can consume a healing potion") {
+    val knight = new Knight(
+      "Knight",
+      maxHp = 100,
+      defense = 20,
+      weight = 10
+    )
+    val potion = new HealingPotion("Healing Potion")
+    val consume = new ConsumePotion("Consume potion", List(potion))
+
+    knight.addAction(consume)
+    val result = knight.doAction(consume, potion)
+    assert(result)
+  }
+
+  test("A knight cannot consume a mana potion") {
+    val knight = new Knight(
+      "Knight",
+      maxHp = 100,
+      defense = 20,
+      weight = 10
+    )
+    val potion = new ManaPotion("Mana Potion")
+    val consume = new ConsumePotion("Consume potion", List(potion))
+
+    knight.addAction(consume)
+    val result = knight.doAction(consume, potion)
+    assert(!result)
+  }
+
+  test("A black mage can consume a mana potion") {
+    val blackMage = new BlackMage(
+      "Black Mage",
+      maxHp = 60,
+      defense = 10,
+      weight = 5,
+      maxMana = 100
+    )
+    val potion = new ManaPotion("Mana Potion")
+    val consume = new ConsumePotion("Consume potion", List(potion))
+
+    blackMage.addAction(consume)
+    val result = blackMage.doAction(consume, potion)
+    assert(result)
   }
 }
