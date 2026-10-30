@@ -1,7 +1,7 @@
 package cl.uchile.dcc
 package units
 
-import items.weapons.{Dagger, Wand, Weapon}
+import items.weapons.{Dagger, Staff, Wand, Weapon}
 
 /**
  * Represents a black mage character in the game
@@ -29,6 +29,10 @@ class BlackMage(name: String,
   }
   override def equipWand(wand: Wand): Boolean = {
     equipWeapon(wand)
+    true
+  }
+  override def equipStaff(staff: Staff): Boolean = {
+    equipWeapon(staff)
     true
   }
 }

@@ -14,4 +14,5 @@ trait Source {
   def equipDagger(dagger: Dagger): Boolean = false
   def equipBow(bow: Bow): Boolean = false
   def equipWand(wand: Wand): Boolean = false
+  def equipStaff(staff: Staff): Boolean = false
 }
