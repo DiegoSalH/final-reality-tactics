@@ -5,4 +5,5 @@ import units.GameUnit
 trait Target {
   def receiveAttack (damage: Int): Boolean = false
   def receiveMove(source: GameUnit): Boolean = false
+  def receiveEquip(source: Source): Boolean = false
 }
