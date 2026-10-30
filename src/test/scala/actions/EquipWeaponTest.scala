@@ -3,7 +3,7 @@ package actions
 
 import munit.FunSuite
 import items.weapons.{Bow, Dagger, Staff, Sword, Wand, Weapon}
-import units.{Archer, BlackMage, Knight, Thief, WhiteMage}
+import units.{Archer, BlackMage, Enemy, Knight, Thief, WhiteMage}
 
 import scala.collection.mutable.ArrayBuffer
 
@@ -113,5 +113,27 @@ class EquipWeaponTest extends FunSuite {
     assert(!thief.equipStaff(staff))
     assert(blackMage.equipStaff(staff))
     assert(whiteMage.equipStaff(staff))
+  }
+
+  test("An enemy cannot equip any weapon") {
+    val enemy = new Enemy(
+      "Enemy",
+      maxHp = 100,
+      defense = 10,
+      weight = 10,
+      attack = 20
+    )
+
+    val sword = new Sword("Sword", 20, 5, None)
+    val dagger = new Dagger("Dagger", 15, 3, None)
+    val bow = new Bow("Bow", 18, 7, None)
+    val wand = new Wand("Wand", 5, 2, None, 20)
+    val staff = new Staff("Staff", 7, 8, None, 30)
+
+    assert(!enemy.equipSword(sword))
+    assert(!enemy.equipDagger(dagger))
+    assert(!enemy.equipBow(bow))
+    assert(!enemy.equipWand(wand))
+    assert(!enemy.equipStaff(staff))
   }
 }
