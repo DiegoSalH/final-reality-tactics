@@ -1,7 +1,7 @@
 package cl.uchile.dcc
 package units
 
-import items.weapons.{Sword, Weapon, Dagger}
+import items.weapons.{Bow, Dagger, Sword, Weapon}
 
 /**
  * Represents a knight character in the game
@@ -27,6 +27,10 @@ class Knight(name: String,
   }
   override def equipDagger(dagger: Dagger): Boolean = {
     equipWeapon(dagger)
+    true
+  }
+  override def equipBow(bow: Bow): Boolean = {
+    equipWeapon(bow)
     true
   }
 }

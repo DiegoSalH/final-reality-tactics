@@ -25,7 +25,6 @@ class Thief(name: String,
     equipWeapon(dagger)
     true
   }
-
   override def equipSword(sword: Sword): Boolean = {
     equipWeapon(sword)
     true

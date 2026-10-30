@@ -1,7 +1,7 @@
 package cl.uchile.dcc
 package actions
 
-import items.weapons.{Dagger, Sword}
+import items.weapons.{Dagger, Sword, Bow, Staff, Wand}
 
 trait Source {
   def name: String
@@ -12,4 +12,5 @@ trait Source {
   def move(target: Target): Boolean = false
   def equipSword(sword: Sword): Boolean = false
   def equipDagger(dagger: Dagger): Boolean = false
+  def equipBow(bow: Bow): Boolean = false
 }

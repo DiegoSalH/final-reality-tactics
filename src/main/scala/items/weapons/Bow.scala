@@ -3,6 +3,8 @@ package items.weapons
 
 import units.Character
 
+import actions.Source
+
 /**
  * Represents a bow weapon in the game
  *
@@ -11,4 +13,9 @@ import units.Character
  * @param weight the weight of the bow
  * @param owner the character that owns the bow, if it has one
  */
-class Bow(name: String, damage: Int, weight: Int, owner:Option[Character]) extends AbstractWeapon(name, damage, weight, owner)
+class Bow(name: String, damage: Int, weight: Int, owner:Option[Character]) extends AbstractWeapon(name, damage, weight, owner) {
+
+  override def receiveEquip(source: Source): Boolean = {
+    source.equipBow(this)
+  }
+}
