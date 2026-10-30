@@ -2,12 +2,12 @@ package cl.uchile.dcc
 package actions
 
 import munit.FunSuite
-import items.weapons.{Sword, Weapon}
-import units.{Knight, WhiteMage}
+import items.weapons.{Bow, Dagger, Staff, Sword, Wand, Weapon}
+import units.{Archer, BlackMage, Knight, Thief, WhiteMage}
 
 import scala.collection.mutable.ArrayBuffer
 
-class EquipWeaponTest extends FunSuite{
+class EquipWeaponTest extends FunSuite {
   var equipAction: EquipWeapon = _
   var itemsList: List[Weapon] = _
 
@@ -68,5 +68,50 @@ class EquipWeaponTest extends FunSuite{
 
     assert(!result)
     assertEquals(whiteMage.weaponSlot, None)
+  }
+
+  test("Characters can only equip their allowed weapon types") {
+    val knight = new Knight("Knight", 100, 20, 10)
+    val archer = new Archer("Archer", 100, 20, 10)
+    val thief = new Thief("Thief", 100, 20, 10)
+    val blackMage = new BlackMage("Black Mage", 60, 10, 5, 100)
+    val whiteMage = new WhiteMage("White Mage", 60, 10, 5, 100)
+
+    val sword = new Sword("Sword", 20, 5, None)
+    val dagger = new Dagger("Dagger", 15, 3, None)
+    val bow = new Bow("Bow", 18, 7, None)
+    val wand = new Wand("Wand", 5, 2, None, 20)
+    val staff = new Staff("Staff", 7, 8, None, 30)
+
+    // Siguiendo el enunciado del proyecto (tabla)
+    assert(knight.equipSword(sword))
+    assert(archer.equipSword(sword))
+    assert(thief.equipSword(sword))
+    assert(!blackMage.equipSword(sword))
+    assert(!whiteMage.equipSword(sword))
+
+    assert(knight.equipDagger(dagger))
+    assert(!archer.equipDagger(dagger))
+    assert(thief.equipDagger(dagger))
+    assert(blackMage.equipDagger(dagger))
+    assert(!whiteMage.equipDagger(dagger))
+
+    assert(knight.equipBow(bow))
+    assert(archer.equipBow(bow))
+    assert(!thief.equipBow(bow))
+    assert(!blackMage.equipBow(bow))
+    assert(whiteMage.equipBow(bow))
+
+    assert(!knight.equipWand(wand))
+    assert(archer.equipWand(wand))
+    assert(!thief.equipWand(wand))
+    assert(blackMage.equipWand(wand))
+    assert(whiteMage.equipWand(wand))
+
+    assert(!knight.equipStaff(staff))
+    assert(!archer.equipStaff(staff))
+    assert(!thief.equipStaff(staff))
+    assert(blackMage.equipStaff(staff))
+    assert(whiteMage.equipStaff(staff))
   }
 }
