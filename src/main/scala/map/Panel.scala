@@ -2,6 +2,9 @@ package cl.uchile.dcc
 package map
 
 import units.GameUnit
+
+import actions.Target
+
 import scala.collection.mutable.ArrayBuffer
 
 /**
@@ -13,7 +16,7 @@ import scala.collection.mutable.ArrayBuffer
  * @param x the x coordinate of the panel
  * @param y the y coordinate of the panel
  */
-class Panel(val x: Int, val y: Int) {
+class Panel(val x: Int, val y: Int) extends Target{
 
   private val _units: ArrayBuffer[GameUnit] = ArrayBuffer[GameUnit]()
 

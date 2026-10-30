@@ -1,6 +1,8 @@
 package cl.uchile.dcc
 package actions
+import units.GameUnit
 
 trait Target {
   def receiveAttack (damage: Int): Boolean = false
+  def receiveMove(source: GameUnit): Boolean = false
 }
