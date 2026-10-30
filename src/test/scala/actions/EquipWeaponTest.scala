@@ -3,8 +3,7 @@ package actions
 
 import munit.FunSuite
 import items.weapons.{Sword, Weapon}
-
-import units.Knight
+import units.{Knight, WhiteMage}
 
 import scala.collection.mutable.ArrayBuffer
 
@@ -44,5 +43,30 @@ class EquipWeaponTest extends FunSuite{
 
     assert(result)
     assertEquals(knight.weaponSlot, Some(sword))
+  }
+
+  test("A white mage cannot equip a sword") {
+    val whiteMage = new WhiteMage(
+      "White Mage",
+      maxHp = 60,
+      defense = 10,
+      weight = 5,
+      maxMana = 100
+    )
+
+    val sword = new Sword(
+      "Sword",
+      damage = 30,
+      weight = 10,
+      owner = None
+    )
+
+    val equip = new EquipWeapon("Equip weapon", List(sword))
+    whiteMage.addAction(equip)
+
+    val result = whiteMage.doAction(equip, sword)
+
+    assert(!result)
+    assertEquals(whiteMage.weaponSlot, None)
   }
 }
