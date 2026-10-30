@@ -6,4 +6,9 @@ package actions
  *
  * @param name the name of the action
  */
-class Move(val name: String) extends Action
+class Move(val name: String) extends Action {
+  
+  override def execute(source: Source, target: Target): Boolean = {
+    source.move(target)
+  }
+}
