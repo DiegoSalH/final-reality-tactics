@@ -2,7 +2,10 @@ package cl.uchile.dcc
 package actions
 
 import munit.FunSuite
-import items.weapons.Weapon
+import items.weapons.{Sword, Weapon}
+
+import units.Knight
+
 import scala.collection.mutable.ArrayBuffer
 
 class EquipWeaponTest extends FunSuite{
@@ -17,5 +20,29 @@ class EquipWeaponTest extends FunSuite{
   test("An equip weapon action has a name and an item list") {
     assertEquals(equipAction.name, "Equip sword")
     assertEquals(equipAction.items, itemsList)
+  }
+
+  test("A knight can equip a sword") {
+    val knight = new Knight(
+      "Knight",
+      maxHp = 100,
+      defense = 20,
+      weight = 10
+    )
+
+    val sword = new Sword(
+      "Sword",
+      damage = 30,
+      weight = 10,
+      owner = None
+    )
+
+    val equip = new EquipWeapon("Equip weapon", List(sword))
+    knight.addAction(equip)
+
+    val result = knight.doAction(equip, sword)
+
+    assert(result)
+    assertEquals(knight.weaponSlot, Some(sword))
   }
 }
