@@ -90,4 +90,8 @@ abstract class AbstractUnit(val name: String,
   def setCurrentPanel(panel: Option[Panel]): Unit = {
     _currentPanel = panel
   }
+
+  override def move(target: Target): Boolean = {
+    target.receiveMove(this)
+  }
 }
