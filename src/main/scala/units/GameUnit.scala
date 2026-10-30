@@ -2,6 +2,7 @@ package cl.uchile.dcc
 package units
 
 import actions.{Source, Target}
+import map.Panel
 
 /**
  *  Represent a unit that can participate in the game
@@ -24,4 +25,6 @@ trait GameUnit extends Source with Target{
 
   /** Returns the maximum value of the action bar for this unit */
   def actionBarMax: Double
+
+  def currentPanel: Option[Panel]
 }

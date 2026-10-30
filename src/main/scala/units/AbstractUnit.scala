@@ -2,6 +2,7 @@ package cl.uchile.dcc
 package units
 
 import actions.{Action, Target}
+import map.Panel
 
 /**
  * Base class for all units in the game
@@ -82,4 +83,7 @@ abstract class AbstractUnit(val name: String,
   def defense: Int = _defense
 
   def actionBarMax: Double = weight.toDouble
+
+  private var _currentPanel: Option[Panel] = None
+  def currentPanel: Option[Panel] = _currentPanel
 }
