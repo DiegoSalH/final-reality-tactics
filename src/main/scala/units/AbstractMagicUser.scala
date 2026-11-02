@@ -3,6 +3,8 @@ package units
 
 import items.weapons.Weapon
 
+import items.potions.ManaPotion
+
 /**
  * Base class for characters capable of using magic
  *
@@ -43,6 +45,11 @@ abstract class AbstractMagicUser(name: String,
         _mana += amount
       }
     }
+  }
+
+  override def consumeManaPotion(potion: ManaPotion): Boolean = {
+    restoreMana((maxMana*0.3).toInt)
+    true
   }
 
 }
