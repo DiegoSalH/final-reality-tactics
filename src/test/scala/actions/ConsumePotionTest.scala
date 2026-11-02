@@ -2,7 +2,7 @@ package cl.uchile.dcc
 package actions
 
 import munit.FunSuite
-import items.potions.{FortressPotion, HealingPotion, ManaPotion, Potion}
+import items.potions.{FortressPotion, HealingPotion, MagicStrengthPotion, ManaPotion, Potion}
 import units.{BlackMage, Knight}
 
 
@@ -10,6 +10,7 @@ class ConsumePotionTest extends FunSuite {
   var consumeAction: ConsumePotion = _
   var itemsList: List[Potion] = _
   var knight: Knight = _
+  var blackMage: BlackMage = _
 
   override def beforeEach(context: BeforeEach): Unit = {
     itemsList = List[Potion]()
@@ -19,6 +20,13 @@ class ConsumePotionTest extends FunSuite {
       maxHp = 100,
       defense = 20,
       weight = 10
+    )
+    blackMage = new BlackMage(
+      "Black Mage",
+      maxHp = 60,
+      defense = 10,
+      weight = 5,
+      maxMana = 100
     )
   }
 
@@ -46,14 +54,6 @@ class ConsumePotionTest extends FunSuite {
   }
 
   test("A black mage can consume a mana potion") {
-    val blackMage = new BlackMage(
-      "Black Mage",
-      maxHp = 60,
-      defense = 10,
-      weight = 5,
-      maxMana = 100
-    )
-
     blackMage.spendMana(50)
 
     val potion = new ManaPotion("Mana Potion")
@@ -84,4 +84,23 @@ class ConsumePotionTest extends FunSuite {
     assert(result)
     assertEquals(knight.defense, 23)
   }
+
+  test("A black mage can use a magic strength potion") {
+    val potion = new MagicStrengthPotion("Magic Strength Potion")
+    val consume = new ConsumePotion("Consume potion", List(potion))
+
+    blackMage.addAction(consume)
+    val result = blackMage.doAction(consume, potion)
+    assert(result)
+    assertEquals(blackMage.magicStrengthActive)
+  }
+
+  test("A knight cannot use a magic strength potion") {
+    val potion = new MagicStrengthPotion("Magic Strength Potion")
+    val consume = new ConsumePotion("Consume potion", List(potion))
+    knight.addAction(consume)
+    val result = knight.doAction(consume, potion)
+    assert(!result)
+  }
+
 }
