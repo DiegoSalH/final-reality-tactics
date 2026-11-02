@@ -3,6 +3,8 @@ package units
 
 import items.weapons.{Dagger, Staff, Wand, Weapon}
 
+import actions.Target
+
 /**
  * Represents a black mage character in the game
  *
@@ -35,4 +37,20 @@ class BlackMage(name: String,
     equipWeapon(staff)
     true
   }
+
+  override def castThunder(target: Target): Boolean = {
+    if (mana < 20 || weaponSlot.isEmpty) {
+      false
+    } else if (weaponSlot.get.magicDamageOption.isEmpty) {
+      false
+    } else {
+      val damage = weaponSlot.get.magicDamageOption.get
+      val success = target.receiveThunder(damage)
+      if (success) {
+        spendMana(20)
+      }
+      success
+    }
+  }
+
 }
