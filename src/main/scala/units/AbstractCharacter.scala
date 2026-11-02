@@ -63,7 +63,7 @@ abstract class AbstractCharacter(
     true
   }
 
-  def increaseDefense(amount: Int): Unit = {
+  private def increaseDefense(amount: Int): Unit = {
     if (amount >= 0) {
       _defense += amount
     }
