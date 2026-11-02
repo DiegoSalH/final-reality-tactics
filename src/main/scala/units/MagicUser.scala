@@ -10,4 +10,6 @@ trait MagicUser extends Character {
   def mana: Int
 
   def spendMana(amount: Int): Unit
+
+  def restoreMana(amount: Int): Unit
 }

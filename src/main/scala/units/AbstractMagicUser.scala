@@ -35,4 +35,14 @@ abstract class AbstractMagicUser(name: String,
     }
   }
 
+  override def restoreMana(amount: Int): Unit = {
+    if (amount >= 0) {
+      if (_mana + amount > maxMana) {
+        _mana = maxMana
+      } else {
+        _mana += amount
+      }
+    }
+  }
+
 }
