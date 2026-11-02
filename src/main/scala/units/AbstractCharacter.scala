@@ -6,6 +6,7 @@ import items.Item
 import items.weapons.Weapon
 
 import cl.uchile.dcc.actions.Target
+import items.potions.HealingPotion
 
 /**
  * Base class for all playable characters in the game
@@ -55,6 +56,11 @@ abstract class AbstractCharacter(
     } else {
       target.receiveAttack(weaponSlot.get.damage)
     }
+  }
+
+  override def consumeHealingPotion(potion: HealingPotion): Boolean = {
+    heal((maxHp*0.2).toInt)
+    true
   }
 
 }
