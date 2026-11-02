@@ -20,4 +20,5 @@ trait Source {
   def consumeManaPotion(potion: ManaPotion): Boolean = false
   def consumeFortressPotion(potion: FortressPotion): Boolean = false
   def consumeMagicStrengthPotion(potion: MagicStrengthPotion): Boolean = false
+  def castThunder(target: Target): Boolean = false
 }
