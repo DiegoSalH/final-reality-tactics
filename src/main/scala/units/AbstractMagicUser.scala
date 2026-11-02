@@ -24,4 +24,15 @@ abstract class AbstractMagicUser(name: String,
                                  weaponSlot: Option[Weapon] = None) extends AbstractCharacter(name, maxHp, defense, weight, weaponSlot) with MagicUser {
   private var _mana: Int = maxMana
   def mana: Int = _mana
+
+  override def spendMana(amount: Int): Unit = {
+    if (amount >= 0) {
+      if(_mana - amount < 0) {
+        _mana = 0
+      } else {
+        _mana -= amount
+      }
+    }
+  }
+
 }
