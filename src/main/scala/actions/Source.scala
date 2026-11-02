@@ -2,7 +2,7 @@ package cl.uchile.dcc
 package actions
 
 import items.weapons.{Bow, Dagger, Staff, Sword, Wand}
-import items.potions.{HealingPotion, ManaPotion}
+import items.potions.{FortressPotion, HealingPotion, ManaPotion}
 
 trait Source {
   def name: String
@@ -18,4 +18,5 @@ trait Source {
   def equipStaff(staff: Staff): Boolean = false
   def consumeHealingPotion(potion: HealingPotion): Boolean = false
   def consumeManaPotion(potion: ManaPotion): Boolean = false
+  def consumeFortressPotion(potion: FortressPotion): Boolean = false
 }
