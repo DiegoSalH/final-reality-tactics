@@ -92,7 +92,7 @@ class ConsumePotionTest extends FunSuite {
     blackMage.addAction(consume)
     val result = blackMage.doAction(consume, potion)
     assert(result)
-    assertEquals(blackMage.magicStrengthActive)
+    assert(blackMage.magicStrengthActive)
   }
 
   test("A knight cannot use a magic strength potion") {

@@ -2,8 +2,7 @@ package cl.uchile.dcc
 package units
 
 import items.weapons.Weapon
-
-import items.potions.ManaPotion
+import items.potions.{MagicStrengthPotion, ManaPotion}
 
 /**
  * Base class for characters capable of using magic
@@ -49,6 +48,14 @@ abstract class AbstractMagicUser(name: String,
 
   override def consumeManaPotion(potion: ManaPotion): Boolean = {
     restoreMana((maxMana*0.3).toInt)
+    true
+  }
+
+  private var _magicStrengthActive: Boolean = false
+  def magicStrengthActive: Boolean = _magicStrengthActive
+
+  override def consumeMagicStrengthPotion(potion: MagicStrengthPotion): Boolean = {
+    _magicStrengthActive = true
     true
   }
 
