@@ -49,8 +49,7 @@ class ThunderTest extends FunSuite{
     assertEquals(blackMage.weaponSlot, Some(wand))
     assertEquals(blackMage.mana, 100)
 
-    println("weaponSlot outside = " + blackMage.weaponSlot)
-    val result = blackMage.castThunder(enemy)
+    val result = blackMage.doAction(thunder, enemy)
 
     assert(result)
     assertEquals(enemy.hp, 80)

@@ -14,7 +14,7 @@ import items.weapons.{Bow, Staff, Wand, Weapon}
  * @param defense the initial defense points of the white mage
  * @param weight the weight of the white mage
  * @param maxMana the mana points of the white mage
- * @param initialweaponSlot the weapon initially equipped by the white mage, if there's any
+ * @param initialWeaponSlot the weapon initially equipped by the white mage, if there's any
  */
 class WhiteMage(name: String,
                 maxHp: Int,
