@@ -16,7 +16,7 @@ import map.Panel
  */
 abstract class AbstractUnit(val name: String,
                             val maxHp: Int,
-                            private var _defense: Int,
+                            protected var _defense: Int,
                             val weight: Int) extends GameUnit {
   private var _hp: Int = maxHp
 
