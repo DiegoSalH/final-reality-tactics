@@ -58,12 +58,16 @@ class ConsumePotionTest extends FunSuite {
       weight = 5,
       maxMana = 100
     )
+
+    blackMage.spendMana(50)
+
     val potion = new ManaPotion("Mana Potion")
     val consume = new ConsumePotion("Consume potion", List(potion))
 
     blackMage.addAction(consume)
     val result = blackMage.doAction(consume, potion)
     assert(result)
+    assertEquals(blackMage.mana, 80)
   }
 
   test("A knight can use a healing potion") {
