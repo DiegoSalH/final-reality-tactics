@@ -8,4 +8,6 @@ trait MagicWeapon extends Weapon{
 
   /** Returns the magical damage points of this weapon */
   def magicDamage: Int
+
+  override def magicDamageOption: Option[Int] = Some(magicDamage)
 }

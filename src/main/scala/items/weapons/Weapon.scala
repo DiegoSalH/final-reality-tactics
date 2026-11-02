@@ -20,4 +20,6 @@ trait Weapon extends Item with Target{
 
   /** Returns the character that owns this weapon, if there's any */
   def owner: Option[Character]
+
+  def magicDamageOption: Option[Int] = None
 }
