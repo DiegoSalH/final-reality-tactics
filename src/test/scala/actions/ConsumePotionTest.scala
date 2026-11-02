@@ -5,7 +5,6 @@ import munit.FunSuite
 import items.potions.{HealingPotion, ManaPotion, Potion}
 import units.{BlackMage, Knight}
 
-import scala.collection.mutable.ArrayBuffer
 
 class ConsumePotionTest extends FunSuite {
   var consumeAction: ConsumePotion = _
@@ -65,5 +64,21 @@ class ConsumePotionTest extends FunSuite {
     blackMage.addAction(consume)
     val result = blackMage.doAction(consume, potion)
     assert(result)
+  }
+
+  test("A knight can use a healing potion") {
+    val knight = new Knight(
+      "Knight",
+      maxHp = 100,
+      defense = 20,
+      weight = 10
+    )
+    knight.receiveDamage(50)
+    val potion = new HealingPotion("Healing Potion")
+    val consume = new ConsumePotion("Consume potion", List(potion))
+    knight.addAction(consume)
+    val result = knight.doAction(consume, potion)
+    assert(result)
+    assertEquals(knight.hp, 70)
   }
 }
