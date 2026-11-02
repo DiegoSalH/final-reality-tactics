@@ -2,17 +2,24 @@ package cl.uchile.dcc
 package actions
 
 import munit.FunSuite
-import items.potions.{HealingPotion, ManaPotion, Potion}
+import items.potions.{FortressPotion, HealingPotion, ManaPotion, Potion}
 import units.{BlackMage, Knight}
 
 
 class ConsumePotionTest extends FunSuite {
   var consumeAction: ConsumePotion = _
   var itemsList: List[Potion] = _
+  var knight: Knight = _
 
   override def beforeEach(context: BeforeEach): Unit = {
     itemsList = List[Potion]()
     consumeAction = new ConsumePotion("Drink health potion", itemsList)
+    knight = new Knight(
+      "Knight",
+      maxHp = 100,
+      defense = 20,
+      weight = 10
+    )
   }
 
   test("A consume potion action has a name and an item list") {
@@ -21,12 +28,6 @@ class ConsumePotionTest extends FunSuite {
   }
 
   test("A knight can consume a healing potion") {
-    val knight = new Knight(
-      "Knight",
-      maxHp = 100,
-      defense = 20,
-      weight = 10
-    )
     val potion = new HealingPotion("Healing Potion")
     val consume = new ConsumePotion("Consume potion", List(potion))
 
@@ -36,12 +37,6 @@ class ConsumePotionTest extends FunSuite {
   }
 
   test("A knight cannot consume a mana potion") {
-    val knight = new Knight(
-      "Knight",
-      maxHp = 100,
-      defense = 20,
-      weight = 10
-    )
     val potion = new ManaPotion("Mana Potion")
     val consume = new ConsumePotion("Consume potion", List(potion))
 
@@ -71,12 +66,6 @@ class ConsumePotionTest extends FunSuite {
   }
 
   test("A knight can use a healing potion") {
-    val knight = new Knight(
-      "Knight",
-      maxHp = 100,
-      defense = 20,
-      weight = 10
-    )
     knight.receiveDamage(50)
     val potion = new HealingPotion("Healing Potion")
     val consume = new ConsumePotion("Consume potion", List(potion))
@@ -84,5 +73,15 @@ class ConsumePotionTest extends FunSuite {
     val result = knight.doAction(consume, potion)
     assert(result)
     assertEquals(knight.hp, 70)
+  }
+
+  test("A knight can use a fortress potion") {
+    val potion = new FortressPotion("Fortress Potion")
+    val consume = new ConsumePotion("Consume Potion", List(potion))
+    knight.addAction(consume)
+    val result = knight.doAction(consume, potion)
+
+    assert(result)
+    assertEquals(knight.defense, 23)
   }
 }
