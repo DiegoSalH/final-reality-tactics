@@ -6,7 +6,7 @@ import items.Item
 import items.weapons.Weapon
 
 import cl.uchile.dcc.actions.Target
-import items.potions.HealingPotion
+import items.potions.{FortressPotion, HealingPotion}
 
 /**
  * Base class for all playable characters in the game
@@ -67,6 +67,11 @@ abstract class AbstractCharacter(
     if (amount >= 0) {
       _defense += amount
     }
+  }
+
+  override def consumeFortressPotion(potion: FortressPotion): Boolean = {
+    increaseDefense((defense*0.15).toInt)
+    true
   }
 
 }
