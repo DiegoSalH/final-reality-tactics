@@ -4,6 +4,8 @@ package actions.spells
 import units.{BlackMage, Enemy}
 import items.weapons.Wand
 
+import actions.ConsumePotion
+import items.potions.MagicStrengthPotion
 import munit.FunSuite
 
 class ThunderTest extends FunSuite{
@@ -55,4 +57,31 @@ class ThunderTest extends FunSuite{
     assertEquals(enemy.hp, 80)
     assertEquals(blackMage.mana, 80)
   }
+
+  test("Magic strength increases thunder damage and is consumed"){
+    val enemy = new Enemy(
+      "Enemy",
+      maxHp = 100,
+      defense = 10,
+      weight = 10,
+      attack = 20
+    )
+    blackMage.equipWand(wand)
+    val potion = new MagicStrengthPotion("Magic Strength Potion")
+    val consume = new ConsumePotion("Consume potion", List(potion))
+    blackMage.addAction(consume)
+    blackMage.doAction(consume, potion)
+
+    assert(blackMage.magicStrengthActive)
+    val thunder = new Thunder("Thunder")
+    blackMage.addAction(thunder)
+
+    val result = blackMage.doAction(thunder, enemy)
+
+    assert(result)
+    assertEquals(enemy.hp, 70)
+    assertEquals(blackMage.mana, 80)
+    assert(!blackMage.magicStrengthActive)
+  }
+
 }
