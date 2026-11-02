@@ -22,7 +22,7 @@ abstract class AbstractMagicUser(name: String,
                                  defense: Int,
                                  weight: Int,
                                  val maxMana: Int,
-                                 weaponSlot: Option[Weapon] = None) extends AbstractCharacter(name, maxHp, defense, weight, weaponSlot) with MagicUser {
+                                 initialWeaponSlot: Option[Weapon] = None) extends AbstractCharacter(name, maxHp, defense, weight, initialWeaponSlot) with MagicUser {
   private var _mana: Int = maxMana
   def mana: Int = _mana
 

@@ -16,14 +16,14 @@ import actions.Target
  * @param defense the initial defense points of the black mage
  * @param weight the weight of the black mage
  * @param maxMana the mana points of the black mage
- * @param weaponSlot the weapon initially equipped by the black mage, if there's any
+ * @param initialweaponSlot the weapon initially equipped by the black mage, if there's any
  */
 class BlackMage(name: String,
                 maxHp: Int,
                 defense: Int,
                 weight: Int,
                 maxMana: Int,
-                weaponSlot: Option[Weapon] = None) extends AbstractMagicUser(name, maxHp, defense, weight, maxMana, weaponSlot) {
+                initialweaponSlot: Option[Weapon] = None) extends AbstractMagicUser(name, maxHp, defense, weight, maxMana, initialweaponSlot) {
 
   override def equipDagger(dagger: Dagger): Boolean = {
     equipWeapon(dagger)
@@ -41,16 +41,14 @@ class BlackMage(name: String,
   override def castThunder(target: Target): Boolean = {
     if (mana < 20 || weaponSlot.isEmpty) {
       false
-    } else if (weaponSlot.get.magicDamageOption.isEmpty) {
-      false
     } else {
-      val damage = weaponSlot.get.magicDamageOption.get
-      val success = target.receiveThunder(damage)
+      val success = target.receiveThunder(20)
+
       if (success) {
         spendMana(20)
       }
+
       success
     }
   }
-
 }

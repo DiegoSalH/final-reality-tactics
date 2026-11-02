@@ -14,14 +14,14 @@ import items.weapons.{Bow, Staff, Wand, Weapon}
  * @param defense the initial defense points of the white mage
  * @param weight the weight of the white mage
  * @param maxMana the mana points of the white mage
- * @param weaponSlot the weapon initially equipped by the white mage, if there's any
+ * @param initialweaponSlot the weapon initially equipped by the white mage, if there's any
  */
 class WhiteMage(name: String,
                 maxHp: Int,
                 defense: Int,
                 weight: Int,
                 maxMana: Int,
-                weaponSlot: Option[Weapon] = None) extends AbstractMagicUser(name, maxHp, defense, weight, maxMana, weaponSlot) {
+                initialWeaponSlot: Option[Weapon] = None) extends AbstractMagicUser(name, maxHp, defense, weight, maxMana, initialWeaponSlot) {
 
   override def equipBow(bow: Bow): Boolean = {
     equipWeapon(bow)
