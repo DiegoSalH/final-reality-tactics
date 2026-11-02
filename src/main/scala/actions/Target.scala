@@ -7,4 +7,5 @@ trait Target {
   def receiveMove(source: GameUnit): Boolean = false
   def receiveEquip(source: Source): Boolean = false
   def receiveConsume(source: Source): Boolean = false
+  def receiveThunder(damage: Int): Boolean = false
 }

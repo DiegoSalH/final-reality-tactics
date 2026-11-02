@@ -94,4 +94,10 @@ abstract class AbstractUnit(val name: String,
   override def move(target: Target): Boolean = {
     target.receiveMove(this)
   }
+
+  override def receiveThunder(damage: Int): Boolean = {
+    receiveDamage(damage)
+    true
+  }
+
 }
