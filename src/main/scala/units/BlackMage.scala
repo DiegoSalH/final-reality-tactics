@@ -44,14 +44,17 @@ class BlackMage(name: String,
     } else if (weaponSlot.get.magicDamageOption.isEmpty) {
       false
     } else {
-      val damage = weaponSlot.get.magicDamageOption.get
+      val baseDamage = weaponSlot.get.magicDamageOption.get
+      val damage = boostedMagicDamage(baseDamage)
       val success = target.receiveThunder(damage)
-
       if (success) {
         spendMana(20)
+        if (magicStrengthActive) {
+          consumeMagicStrength()
+        }
       }
-
       success
     }
   }
+
 }

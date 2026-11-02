@@ -59,4 +59,16 @@ abstract class AbstractMagicUser(name: String,
     true
   }
 
+  protected def boostedMagicDamage(baseDamage: Int): Int = {
+    if (magicStrengthActive) {
+      (baseDamage * 1.5).toInt
+    } else {
+      baseDamage
+    }
+  }
+
+  protected def consumeMagicStrength(): Unit = {
+    _magicStrengthActive = false
+  }
+
 }
