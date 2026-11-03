@@ -1,4 +1,4 @@
 package cl.uchile.dcc
 package exceptions
 
-class InvalidWeaponException(message: String) extends Exception(message)
+class InvalidWeaponException(message: String) extends ActionException(message)

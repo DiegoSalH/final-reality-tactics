@@ -5,6 +5,8 @@ import combat.TurnScheduler
 import units.GameUnit
 import actions.{Action, Target}
 
+import cl.uchile.dcc.exceptions.ActionException
+
 /**
   * Controlador principal del juego.
   * En esta clase debes implementar la lógica que conecta las distintas
@@ -44,17 +46,21 @@ class GameController(val scheduler: TurnScheduler, val actionBarStep: Double = 1
       false
     } else {
       val unit = _currentUnit.get
-      val success = unit.doAction(action, target)
 
-      if (success) {
+      try {
+        val success = unit.doAction(action, target)
 
-        target.defeatedUnits.foreach(unit => scheduler.removeUnit(unit))
-
-        scheduler.resetActionBar(unit)
-        _currentUnit = None
+        if (success) {
+          target.defeatedUnits.foreach(unit => scheduler.removeUnit(unit))
+          scheduler.resetActionBar(unit)
+          _currentUnit = None
+        }
+        success
+      } catch {
+        case e: ActionException =>
+          println(e.getMessage)
+          false
       }
-
-      success
     }
   }
 

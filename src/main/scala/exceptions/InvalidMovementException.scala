@@ -1,4 +1,4 @@
 package cl.uchile.dcc
 package exceptions
 
-class InvalidMovementException(message: String) extends Exception(message)
+class InvalidMovementException(message: String) extends ActionException(message)
