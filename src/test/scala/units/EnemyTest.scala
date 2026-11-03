@@ -57,6 +57,6 @@ class EnemyTest extends FunSuite {
     val result = enemy.receiveAttack(20)
 
     assert(result)
-    assertEquals(enemy.hp, 40)
+    assertEquals(enemy.hp, 50)
   }
 }

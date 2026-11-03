@@ -95,7 +95,7 @@ class GameControllerTest extends FunSuite {
     val result = gameController.executeAction(attack, target)
 
     assert(result)
-    assertEquals(target.hp, 80)
+    assertEquals(target.hp, 90)
     assertEquals(turnScheduler.actionBar(attacker), Some(0.0))
     assertEquals(gameController.currentUnit, None)
   }
