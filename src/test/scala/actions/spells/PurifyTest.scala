@@ -6,7 +6,7 @@ import units.{Enemy, Knight, WhiteMage}
 import actions.ConsumePotion
 import items.potions.MagicStrengthPotion
 
-import cl.uchile.dcc.exceptions.InvalidTargetException
+import cl.uchile.dcc.exceptions.{InsufficientManaException, InvalidTargetException}
 import munit.FunSuite
 
 class PurifyTest extends FunSuite {
@@ -86,7 +86,7 @@ class PurifyTest extends FunSuite {
       defense = 20,
       weight = 10
     )
-    whiteMage.equipStaff(staff)
+    whiteMage.equipWeapon(staff)
     whiteMage.addAction(purify)
 
     val exception = intercept[InvalidTargetException] {
@@ -98,4 +98,25 @@ class PurifyTest extends FunSuite {
     assertEquals(whiteMage.mana, 100)
   }
 
+  test("A white mage cannot cast purify without enough mana") {
+    val enemy = new Enemy(
+      "Enemy",
+      maxHp = 100,
+      defense = 10,
+      weight = 10,
+      attack = 20
+    )
+    whiteMage.equipWeapon(staff)
+    whiteMage.spendMana(80)
+    whiteMage.addAction(purify)
+
+    val exception = intercept[InsufficientManaException] {
+      whiteMage.doAction(purify, enemy)
+    }
+
+    assertEquals(exception.getMessage, "Not enough mana to cast Purify")
+    assertEquals(whiteMage.mana, 20)
+    assertEquals(enemy.hp, 100)
+
+  }
 }
