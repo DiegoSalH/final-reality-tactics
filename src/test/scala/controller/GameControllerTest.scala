@@ -3,8 +3,12 @@ package controller
 
 import munit.FunSuite
 import combat.TurnScheduler
-import units.{Enemy, Knight}
+import units.{BlackMage, Enemy, Knight}
 import actions.Attack
+
+import cl.uchile.dcc.actions.spells.Meteorite
+import cl.uchile.dcc.items.weapons.Wand
+import cl.uchile.dcc.map.Panel
 
 class GameControllerTest extends FunSuite {
   var turnScheduler: TurnScheduler = _
@@ -246,4 +250,49 @@ class GameControllerTest extends FunSuite {
     assertEquals(target.hp, 0)
     assert(!turnScheduler.units.contains(target))
   }
+
+  test("Units defeated by a meteorite are removed from combat") {
+    val blackMage: BlackMage = new BlackMage(
+      "Black Mage",
+      maxHp = 60,
+      defense = 10,
+      weight = 5,
+      maxMana = 100
+    )
+
+    val enemy: Enemy = new Enemy(
+      "Enemy",
+      maxHp = 20,
+      defense = 10,
+      weight = 20,
+      attack = 10
+    )
+
+    val wand = new Wand(
+      "Wand",
+      damage = 5,
+      weight = 2,
+      owner = None,
+      magicDamage = 20
+    )
+
+    val panel = new Panel(0,0)
+    panel.addUnit(enemy)
+    val meteorite = new Meteorite("Meteorite")
+    blackMage.equipWeapon(wand)
+    blackMage.addAction(meteorite)
+
+    turnScheduler.addUnit(blackMage)
+    turnScheduler.addUnit(enemy)
+
+    gameController.selectNextUnit()
+    val result = gameController.executeAction(meteorite, panel)
+
+    assert(result)
+    assertEquals(enemy.hp, 0)
+    assert(!turnScheduler.units.contains(enemy))
+
+  }
+
+
 }
