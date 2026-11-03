@@ -3,8 +3,7 @@ package controller
 
 import combat.TurnScheduler
 import units.GameUnit
-
-import actions.Action
+import actions.{Action, Target}
 
 /**
   * Controlador principal del juego.
@@ -26,6 +25,22 @@ class GameController(val scheduler: TurnScheduler) {
       Nil
     } else {
       _currentUnit.get.actions
+    }
+  }
+
+  def executeAction(action: Action, target: Target): Boolean = {
+    if (_currentUnit.isEmpty) {
+      false
+    } else {
+      val unit = _currentUnit.get
+      val success = unit.doAction(action, target)
+
+      if (success) {
+        scheduler.resetActionBar(unit)
+        _currentUnit = None
+      }
+
+      success
     }
   }
 
