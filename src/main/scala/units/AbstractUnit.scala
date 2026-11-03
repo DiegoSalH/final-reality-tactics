@@ -4,6 +4,8 @@ package units
 import actions.{Action, Target}
 import map.Panel
 
+import cl.uchile.dcc.exceptions.DeadUnitException
+
 /**
  * Base class for all units in the game
  *
@@ -32,7 +34,9 @@ abstract class AbstractUnit(val name: String,
   }
 
   def doAction(action: Action, target: Target): Boolean = {
-    if (actions.contains(action)) {
+    if (hp <= 0) {
+        throw new DeadUnitException("A defeated unit cannot perform actions")
+    } else if (actions.contains(action)) {
       action.execute(this, target)
     } else {
       false
