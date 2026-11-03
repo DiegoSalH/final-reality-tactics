@@ -5,7 +5,7 @@ import units.{Enemy, Knight}
 import items.weapons.Sword
 import map.Panel
 
-import cl.uchile.dcc.exceptions.DefeatedTargetException
+import cl.uchile.dcc.exceptions.{DefeatedTargetException, InvalidWeaponException}
 import munit.FunSuite
 
 class TargetTest extends FunSuite {
@@ -47,8 +47,11 @@ class TargetTest extends FunSuite {
     val attack = new Attack("Attack")
     knight.addAction(attack)
 
-    val result = knight.doAction(attack, enemy)
-    assert(!result)
+    val exception = intercept[InvalidWeaponException] {
+      knight.doAction(attack, enemy)
+    }
+
+    assertEquals(exception.getMessage, "A character must have a weapon to attack")
     assertEquals(enemy.hp, 100)
   }
 
