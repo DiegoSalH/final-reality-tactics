@@ -26,6 +26,7 @@ class Enemy(name: String,
   }
 
   override def receivePurify(magicDamage: Int): Boolean = {
+    validateCanReceiveAction()
     val damage = (hp*0.15).toInt + magicDamage / 2
     receiveDamage(damage)
     true

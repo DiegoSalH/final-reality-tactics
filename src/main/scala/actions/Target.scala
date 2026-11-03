@@ -14,7 +14,9 @@ trait Target {
     throw new InvalidTargetException("Heal can only target characters")
   }
 
-  def receivePurify(magicDamage: Int): Boolean = false
+  def receivePurify(magicDamage: Int): Boolean = {
+    throw new InvalidTargetException("Purify can only target enemies")
+  }
   def defeatedUnit: Option[GameUnit] = None // es una forma generica para ver si algo esta derrotado, pero como target puede ser algo mas que unit es None
   def defeatedUnits: List[GameUnit] = defeatedUnit.toList  // soluciona lo de panel
 }
