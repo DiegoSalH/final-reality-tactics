@@ -2,7 +2,7 @@ package cl.uchile.dcc
 package actions
 
 import map.Panel
-
+import exceptions.InvalidMovementException
 import units.Knight
 import munit.FunSuite
 
@@ -63,9 +63,11 @@ class MoveTest extends FunSuite {
     val move = new Move("Move")
     knight.addAction(move)
 
-    val result = knight.doAction(move, destination)
+    val exception = intercept[InvalidMovementException] {
+      knight.doAction(move, destination)
+    }
 
-    assert(!result)
+    assertEquals(exception.getMessage, "Unit can only move to an adjacent panel")
     assert(origin.units.contains(knight))
     assert(!destination.units.contains(knight))
     assertEquals(knight.currentPanel, Some(origin))
