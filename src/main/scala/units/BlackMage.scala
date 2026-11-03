@@ -57,4 +57,25 @@ class BlackMage(name: String,
     }
   }
 
+  override def castMeteorite(target: Target): Boolean = {
+    if (mana < 50 || weaponSlot.isEmpty) {
+      false
+    } else if (weaponSlot.get.magicDamageOption.isEmpty) {
+      false
+    } else {
+      val baseDamage = weaponSlot.get.magicDamageOption.get
+      val damage = boostedMagicDamage(baseDamage)
+
+      val success = target.receiveMeteorite(damage)
+
+      if (success) {
+        spendMana(50)
+
+        if (magicStrengthActive) {
+          consumeMagicStrength()
+        }
+      }
+      success
+    }
+  }
 }
