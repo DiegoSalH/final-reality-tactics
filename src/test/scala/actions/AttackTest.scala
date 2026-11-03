@@ -64,10 +64,10 @@ class AttackTest extends FunSuite {
       weight = 10,
       attack = 15
     )
-    val attackAction = new Attack("Attack")
-    attacker.addAction(attackAction)
-    val result = attacker.doAction(attackAction, target)
+
+    attacker.addAction(attack)
+    val result = attacker.doAction(attack, target)
     assert(result)
-    assertEquals(target.hp, 80)
+    assertEquals(target.hp, 90)
   }
 }

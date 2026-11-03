@@ -40,7 +40,8 @@ abstract class AbstractUnit(val name: String,
   }
 
   override def receiveAttack(damage: Int): Boolean = {
-    receiveDamage(damage)
+    val finalDamage = math.max(0, damage - defense)
+    receiveDamage(finalDamage)
     true
   }
 
