@@ -43,6 +43,9 @@ class GameController(val scheduler: TurnScheduler, val actionBarStep: Double = 1
       val success = unit.doAction(action, target)
 
       if (success) {
+
+        target.defeatedUnit.foreach(unit => scheduler.removeUnit(unit))
+
         scheduler.resetActionBar(unit)
         _currentUnit = None
       }
