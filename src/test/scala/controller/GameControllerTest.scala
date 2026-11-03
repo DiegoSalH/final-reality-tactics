@@ -3,8 +3,7 @@ package controller
 
 import munit.FunSuite
 import combat.TurnScheduler
-import units.Enemy
-
+import units.{Enemy, Knight}
 import actions.Attack
 
 class GameControllerTest extends FunSuite {
@@ -86,5 +85,35 @@ class GameControllerTest extends FunSuite {
     assertEquals(target.hp, 80)
     assertEquals(turnScheduler.actionBar(attacker), Some(0.0))
     assertEquals(gameController.currentUnit, None)
+  }
+
+  test("A failed action does not end the current turn") {
+    val knight = new Knight(
+      "Knight",
+      maxHp = 100,
+      defense = 20,
+      weight = 10
+    )
+
+    val enemy = new Enemy(
+      "Enemy",
+      maxHp = 100,
+      defense = 10,
+      weight = 10,
+      attack = 10
+    )
+
+    val attack = new Attack("Attack")
+    knight.addAction(attack)
+    turnScheduler.addUnit(knight)
+    turnScheduler.increaseActionBars(10.0)
+    gameController.selectNextUnit()
+
+    val result = gameController.executeAction(attack, enemy)
+
+    assert(!result)
+    assertEquals(enemy.hp, 100)
+    assertEquals(turnScheduler.actionBar(knight), Some(10.0))
+    assertEquals(gameController.currentUnit, Some(knight))
   }
 }
