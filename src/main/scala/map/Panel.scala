@@ -2,8 +2,9 @@ package cl.uchile.dcc
 package map
 
 import units.GameUnit
-
 import actions.Target
+
+import exceptions.InvalidMovementException
 
 import scala.collection.mutable.ArrayBuffer
 
@@ -72,7 +73,7 @@ class Panel(val x: Int, val y: Int) extends Target{
     } else {
       val origin = source.currentPanel.get
       if (!origin.neighbors.contains(this)) {
-        false
+        throw new InvalidMovementException("Unit can only move to an adjacent panel")
       } else {
         origin.removeUnit(source)
         addUnit(source)
