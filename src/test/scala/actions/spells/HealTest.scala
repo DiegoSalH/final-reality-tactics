@@ -4,6 +4,7 @@ package actions.spells
 import units.{Enemy, Knight, WhiteMage}
 import items.weapons.Staff
 
+import cl.uchile.dcc.exceptions.InvalidTargetException
 import munit.FunSuite
 
 class HealTest extends FunSuite {
@@ -60,8 +61,13 @@ class HealTest extends FunSuite {
     )
     whiteMage.equipStaff(staff)
     whiteMage.addAction(heal)
-    val result = whiteMage.doAction(heal, enemy)
-    assert(!result)
+
+    val exception = intercept[InvalidTargetException] {
+      whiteMage.doAction(heal, enemy)
+    }
+
+    assertEquals(exception.getMessage, "Heal can only target characters")
+
     assertEquals(enemy.hp, 100)
     assertEquals(whiteMage.mana, 100)
   }
