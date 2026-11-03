@@ -4,6 +4,8 @@ package actions.spells
 import items.weapons.Staff
 import units.{Enemy, WhiteMage}
 
+import actions.ConsumePotion
+import items.potions.MagicStrengthPotion
 import munit.FunSuite
 
 class PurifyTest extends FunSuite {
@@ -49,6 +51,31 @@ class PurifyTest extends FunSuite {
     assert(result)
     assertEquals(enemy.hp, 58)
     assertEquals(whiteMage.mana, 75)
+  }
+
+  test("Magic strength increases purify damage and is consumed") {
+    val enemy = new Enemy(
+      "Enemy",
+      maxHp = 100,
+      defense = 10,
+      weight = 10,
+      attack = 20
+    )
+    enemy.receiveDamage(20)
+    whiteMage.equipStaff(staff)
+
+    val potion = new MagicStrengthPotion("Magic Strength Potion")
+    val consume = new ConsumePotion("Consume potion", List(potion))
+    whiteMage.addAction(consume)
+    whiteMage.doAction(consume, potion)
+    assert(whiteMage.magicStrengthActive)
+    whiteMage.addAction(purify)
+    val result = whiteMage.doAction(purify, enemy)
+
+    assert(result)
+    assertEquals(enemy.hp, 53)
+    assertEquals(whiteMage.mana, 75)
+    assert(!whiteMage.magicStrengthActive)
   }
 
 }
