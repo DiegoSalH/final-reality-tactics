@@ -39,7 +39,10 @@ class WhiteMage(name: String,
   }
 
   override def castHeal(target: Target): Boolean = {
-    if (mana < 15 || weaponSlot.isEmpty) {
+
+    validateMana(15, "Heal")
+
+    if (weaponSlot.isEmpty) {
       false
     } else if (weaponSlot.get.magicDamageOption.isEmpty) {
       false
