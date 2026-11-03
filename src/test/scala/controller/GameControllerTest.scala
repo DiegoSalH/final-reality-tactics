@@ -216,4 +216,34 @@ class GameControllerTest extends FunSuite {
     assertEquals(turnScheduler.actionBar(enemy2), Some(10.0))
     assertEquals(controller.currentUnit, Some(enemy1))
   }
+
+  test("A defeated unit is removed from combat") {
+    val attacker = new Enemy(
+      "Attacker",
+      maxHp = 100,
+      defense = 10,
+      weight = 10,
+      attack = 50
+    )
+
+    val target = new Enemy(
+      "Target",
+      maxHp = 30,
+      defense = 10,
+      weight = 10,
+      attack = 10
+    )
+
+    val attack = new Attack("Attack")
+    attacker.addAction(attack)
+    turnScheduler.addUnit(attacker)
+    turnScheduler.addUnit(target)
+    turnScheduler.increaseActionBars(10.0)
+    gameController.selectNextUnit()
+
+    val result = gameController.executeAction(attack, target)
+    assert(result)
+    assertEquals(target.hp, 0)
+    assert(!turnScheduler.units.contains(target))
+  }
 }
