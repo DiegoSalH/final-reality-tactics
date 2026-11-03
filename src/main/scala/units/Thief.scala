@@ -19,7 +19,7 @@ class Thief(name: String,
             maxHp: Int,
             defense: Int,
             weight: Int,
-            weaponSlot: Option[Weapon] = None) extends AbstractCharacter(name, maxHp, defense, weight, weaponSlot) {
+            initialWeaponSlot: Option[Weapon] = None) extends AbstractCharacter(name, maxHp, defense, weight) {
 
   override def equipDagger(dagger: Dagger): Boolean = {
     setWeapon(dagger)
@@ -29,4 +29,7 @@ class Thief(name: String,
     setWeapon(sword)
     true
   }
+
+  initialWeaponSlot.foreach(equipWeapon)
+
 }

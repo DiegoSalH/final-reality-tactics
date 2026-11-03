@@ -23,7 +23,7 @@ class WhiteMage(name: String,
                 defense: Int,
                 weight: Int,
                 maxMana: Int,
-                initialWeaponSlot: Option[Weapon] = None) extends AbstractMagicUser(name, maxHp, defense, weight, maxMana, initialWeaponSlot) {
+                initialWeaponSlot: Option[Weapon] = None) extends AbstractMagicUser(name, maxHp, defense, weight, maxMana) {
 
   override def equipBow(bow: Bow): Boolean = {
     setWeapon(bow)
@@ -37,6 +37,9 @@ class WhiteMage(name: String,
     setWeapon(staff)
     true
   }
+
+  initialWeaponSlot.foreach(equipWeapon)
+
 
   override def castHeal(target: Target): Boolean = {
 

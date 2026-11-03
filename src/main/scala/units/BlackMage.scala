@@ -23,7 +23,7 @@ class BlackMage(name: String,
                 defense: Int,
                 weight: Int,
                 maxMana: Int,
-                initialWeaponSlot: Option[Weapon] = None) extends AbstractMagicUser(name, maxHp, defense, weight, maxMana, initialWeaponSlot) {
+                initialWeaponSlot: Option[Weapon] = None) extends AbstractMagicUser(name, maxHp, defense, weight, maxMana) {
 
   override def equipDagger(dagger: Dagger): Boolean = {
     setWeapon(dagger)
@@ -37,6 +37,8 @@ class BlackMage(name: String,
     setWeapon(staff)
     true
   }
+  
+  initialWeaponSlot.foreach(equipWeapon)
 
   override def castThunder(target: Target): Boolean = {
 

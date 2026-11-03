@@ -19,7 +19,7 @@ class Knight(name: String,
              maxHp: Int,
              defense: Int,
              weight: Int,
-             weaponSlot: Option[Weapon] = None) extends AbstractCharacter(name, maxHp, defense, weight, weaponSlot) {
+             initialWeaponSlot: Option[Weapon] = None) extends AbstractCharacter(name, maxHp, defense, weight) {
 
   override def equipSword(sword: Sword): Boolean = {
     setWeapon(sword)
@@ -33,4 +33,7 @@ class Knight(name: String,
     setWeapon(bow)
     true
   }
+
+  initialWeaponSlot.foreach(equipWeapon)
+
 }

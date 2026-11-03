@@ -25,8 +25,7 @@ import cl.uchile.dcc.exceptions.InvalidWeaponException
 abstract class AbstractCharacter(
                                   name: String,
                                   maxHp: Int, defense: Int,
-                                  weight: Int,
-                                  initialWeaponSlot: Option[Weapon] = None
+                                  weight: Int
                                 ) extends AbstractUnit(name, maxHp, defense, weight) with Character {
   private val _inventory: ArrayBuffer[Item] = ArrayBuffer[Item]()
   def inventory: List[Item] = _inventory.toList
@@ -35,7 +34,7 @@ abstract class AbstractCharacter(
     weight + weaponSlot.map(_.weight * 0.5).getOrElse(0.0)
   }
 
-  private var _weaponSlot: Option[Weapon] = initialWeaponSlot
+  private var _weaponSlot: Option[Weapon] = None
   def weaponSlot: Option[Weapon] = _weaponSlot
 
   /**
