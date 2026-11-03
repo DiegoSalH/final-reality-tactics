@@ -3,8 +3,10 @@ package actions.spells
 
 import items.weapons.Wand
 import units.{BlackMage, Enemy}
-
 import map.Panel
+
+import actions.ConsumePotion
+import items.potions.MagicStrengthPotion
 import munit.FunSuite
 
 class MeteoriteTest extends FunSuite {
@@ -64,4 +66,42 @@ class MeteoriteTest extends FunSuite {
     assertEquals(enemy2.hp, 80)
     assertEquals(blackMage.mana, 50)
   }
+
+  test("Magic strengh increases meteorite damage and is consumed") {
+    val enemy1 = new Enemy(
+      "Enemy 1",
+      maxHp = 100,
+      defense = 10,
+      weight = 10,
+      attack = 20
+    )
+
+    val enemy2 = new Enemy(
+      "Enemy 2",
+      maxHp = 100,
+      defense = 10,
+      weight = 10,
+      attack = 20
+    )
+
+    val panel = new Panel(0,0)
+    panel.addUnit(enemy1)
+    panel.addUnit(enemy2)
+
+    blackMage.equipWeapon(wand)
+    val potion = new MagicStrengthPotion("Magic Strength Potion")
+    val consume = new ConsumePotion("Consume potion", List(potion))
+    blackMage.addAction(consume)
+    blackMage.doAction(consume, potion)
+
+    blackMage.addAction(meteorite)
+    val result = blackMage.doAction(meteorite, panel)
+
+    assert(result)
+    assertEquals(enemy1.hp, 70)
+    assertEquals(enemy2.hp, 70)
+    assertEquals(blackMage.mana, 50)
+    assert(!blackMage.magicStrengthActive)
+  }
+
 }
