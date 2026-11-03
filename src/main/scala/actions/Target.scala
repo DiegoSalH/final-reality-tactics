@@ -11,4 +11,6 @@ trait Target {
   def receiveMeteorite(damage: Int): Boolean = false
   def receiveHeal(magicDamage: Int): Boolean = false
   def receivePurify(magicDamage: Int): Boolean = false
+
+  def defeatedUnit: Option[GameUnit] = None // es una forma generica para ver si algo esta derrotado, pero como target puede ser algo mas que unit es None
 }

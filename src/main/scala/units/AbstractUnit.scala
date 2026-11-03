@@ -105,5 +105,13 @@ abstract class AbstractUnit(val name: String,
     receiveDamage(damage)
     true
   }
+
+  override def defeatedUnit: Option[GameUnit] = {
+    if (hp == 0) {
+      Some(this)
+    } else {
+      None
+    }
+  }
   
 }
