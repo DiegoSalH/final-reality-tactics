@@ -44,4 +44,9 @@ class GameController(val scheduler: TurnScheduler) {
     }
   }
 
+  def reset(): Unit = {
+    scheduler.units.foreach(unit => scheduler.resetActionBar(unit))
+    _currentUnit = None
+  }
+
 }
