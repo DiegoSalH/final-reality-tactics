@@ -5,6 +5,8 @@ import munit.FunSuite
 import items.weapons.{Bow, Dagger, Staff, Sword, Wand, Weapon}
 import units.{Archer, BlackMage, Enemy, Knight, Thief, WhiteMage}
 
+import cl.uchile.dcc.exceptions.InvalidWeaponException
+
 import scala.collection.mutable.ArrayBuffer
 
 class EquipWeaponTest extends FunSuite {
@@ -135,5 +137,32 @@ class EquipWeaponTest extends FunSuite {
     assert(!enemy.equipBow(bow))
     assert(!enemy.equipWand(wand))
     assert(!enemy.equipStaff(staff))
+  }
+
+  test("A white mage cannot equip a sword") {
+    val whiteMage = new WhiteMage(
+      "White Mage",
+      maxHp = 60,
+      defense = 10,
+      weight = 5,
+      maxMana = 100
+    )
+
+    val sword = new Sword(
+      "Sword",
+      damage = 30,
+      weight = 10,
+      owner = None
+    )
+
+    val equip = new EquipWeapon("Equip weapon", List(sword))
+    whiteMage.addAction(equip)
+
+    val exception = intercept[InvalidWeaponException] {
+      whiteMage.doAction(equip, sword)
+    }
+
+    assertEquals(exception.getMessage, "White mage cannot equip Sword")
+    assertEquals(whiteMage.weaponSlot, None)
   }
 }
