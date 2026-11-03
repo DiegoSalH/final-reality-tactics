@@ -1,7 +1,9 @@
 package cl.uchile.dcc
 package units
 
-import items.weapons.Staff
+import items.weapons.{Staff, Sword}
+
+import cl.uchile.dcc.exceptions.InvalidWeaponException
 import munit.FunSuite
 
 class WhiteMageTest extends FunSuite {
@@ -106,4 +108,47 @@ class WhiteMageTest extends FunSuite {
     whiteMage.equipWeapon(staff)
     assertEquals(whiteMage.actionBarMax, 10.0)
   }
+
+  test("A white mage cannot start with an incompatible weapon") {
+    val sword = new Sword(
+      "Sword",
+      damage = 30,
+      weight = 10,
+      owner = None
+    )
+
+    val exception = intercept[InvalidWeaponException] {
+      new WhiteMage(
+        "White Mage",
+        maxHp = 60,
+        defense = 10,
+        weight = 5,
+        maxMana = 100,
+        initialWeaponSlot = Some(sword)
+      )
+    }
+    assertEquals(exception.getMessage, "White Mage cannot equip Sword")
+  }
+
+  test("A white mage can start with a compatible weapon") {
+    val staff = new Staff(
+      "Staff",
+      damage = 5,
+      weight = 10,
+      owner = None,
+      magicDamage = 30
+    )
+    val whiteMage = new WhiteMage(
+      "White Mage",
+      maxHp = 60,
+      defense = 10,
+      weight = 5,
+      maxMana = 100,
+      initialWeaponSlot = Some(staff)
+    )
+    assertEquals(whiteMage.weaponSlot, Some(staff))
+
+
+  }
+
 }
