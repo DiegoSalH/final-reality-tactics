@@ -2,9 +2,10 @@ package cl.uchile.dcc
 package actions
 
 import munit.FunSuite
-import units.Knight
-
+import units.{Enemy, Knight}
 import items.weapons.Sword
+
+import cl.uchile.dcc.exceptions.DeadUnitException
 
 class SourceTest extends FunSuite {
   var knight: Knight = _
@@ -72,4 +73,26 @@ class SourceTest extends FunSuite {
     assert(result)
     assert(target.receivedAttack)
   }
+
+  test("A defeated unit cannot perform actions") {
+    val attack = new Attack("Attack")
+    knight.addAction(attack)
+    knight.receiveDamage(100)
+
+    val enemy = Enemy(
+      "Enemy",
+      maxHp = 100,
+      defense = 10,
+      weight = 10,
+      attack = 20
+    )
+
+    val exception = intercept[DeadUnitException] {
+      knight.doAction(attack, enemy)
+    }
+
+    assertEquals(exception.getMessage, "A defeated unit cannot perform actions")
+    assertEquals(enemy.hp, 100)
+  }
+
 }
