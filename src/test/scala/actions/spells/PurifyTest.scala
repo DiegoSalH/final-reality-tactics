@@ -6,6 +6,7 @@ import units.{Enemy, Knight, WhiteMage}
 import actions.ConsumePotion
 import items.potions.MagicStrengthPotion
 
+import cl.uchile.dcc.exceptions.InvalidTargetException
 import munit.FunSuite
 
 class PurifyTest extends FunSuite {
@@ -87,8 +88,12 @@ class PurifyTest extends FunSuite {
     )
     whiteMage.equipStaff(staff)
     whiteMage.addAction(purify)
-    val result = whiteMage.doAction(purify, knight)
-    assert(!result)
+
+    val exception = intercept[InvalidTargetException] {
+      whiteMage.doAction(purify, knight)
+    }
+
+    assertEquals(exception.getMessage, "Purify can only target enemies")
     assertEquals(knight.hp, 100)
     assertEquals(whiteMage.mana, 100)
   }
