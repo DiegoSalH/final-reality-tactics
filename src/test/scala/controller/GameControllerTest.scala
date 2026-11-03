@@ -166,27 +166,54 @@ class GameControllerTest extends FunSuite {
   }
 
   test("The controller selects the unit that completes its action bar first") {
-    val fastEnemy = new Enemy(
-      "Fast Enemy",
+    val enemy1 = new Enemy(
+      "Enemy 1",
       maxHp = 100,
       defense = 10,
       weight = 5,
       attack = 20
     )
 
-    val slowEnemy = new Enemy(
-      "Slow Enemy",
+    val enemy2 = new Enemy(
+      "Enemy 2",
       maxHp = 100,
       defense = 10,
       weight = 8,
       attack = 20
     )
-    turnScheduler.addUnit(fastEnemy)
-    turnScheduler.addUnit(slowEnemy)
+    turnScheduler.addUnit(enemy1)
+    turnScheduler.addUnit(enemy2)
 
     gameController.selectNextUnit()
-    assertEquals(gameController.currentUnit, Some(fastEnemy))
-    assertEquals(turnScheduler.actionBar(fastEnemy), Some(5.0))
-    assertEquals(turnScheduler.actionBar(slowEnemy), Some(5.0))
+    assertEquals(gameController.currentUnit, Some(enemy1))
+    assertEquals(turnScheduler.actionBar(enemy1), Some(5.0))
+    assertEquals(turnScheduler.actionBar(enemy2), Some(5.0))
+  }
+
+  test("The controller selects the unit with the highest action bar excess") {
+    val enemy1 = new Enemy(
+      "Enemy 1",
+      maxHp = 100,
+      defense = 10,
+      weight = 5,
+      attack = 20
+    )
+    val enemy2 = new Enemy(
+      "Enemy 2",
+      maxHp = 100,
+      defense = 10,
+      weight = 8,
+      attack = 20
+    )
+    turnScheduler.addUnit(enemy1)
+    turnScheduler.addUnit(enemy2)
+    val controller = new GameController(
+      turnScheduler,
+      actionBarStep = 10.0
+    )
+    controller.selectNextUnit()
+    assertEquals(turnScheduler.actionBar(enemy1), Some(10.0))
+    assertEquals(turnScheduler.actionBar(enemy2), Some(10.0))
+    assertEquals(controller.currentUnit, Some(enemy1))
   }
 }
