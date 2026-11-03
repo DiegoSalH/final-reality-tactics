@@ -24,4 +24,10 @@ class Enemy(name: String,
   override def attack(target: Target): Boolean = {
     target.receiveAttack(this.attack)
   }
+
+  override def receivePurify(magicDamage: Int): Boolean = {
+    val damage = (hp*0.15).toInt + magicDamage / 2
+    receiveDamage(damage)
+    true
+  }
 }
