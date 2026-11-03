@@ -3,8 +3,9 @@ package actions
 
 import units.{Enemy, Knight}
 import items.weapons.Sword
-
 import map.Panel
+
+import cl.uchile.dcc.exceptions.DefeatedTargetException
 import munit.FunSuite
 
 class TargetTest extends FunSuite {
@@ -75,6 +76,16 @@ class TargetTest extends FunSuite {
     knight.setCurrentPanel(Some(panel))
 
     assertEquals(knight.currentPanel, Some(panel))
+  }
+
+  test("A defeated unit cannot receive actions") {
+    enemy.receiveDamage(100)
+    val exception = intercept[DefeatedTargetException] {
+      enemy.receiveAttack(20)
+    }
+
+    assertEquals(exception.getMessage, "A defeated unit cannot receive actions")
+    assertEquals(enemy.hp, 0)
   }
 
 }
