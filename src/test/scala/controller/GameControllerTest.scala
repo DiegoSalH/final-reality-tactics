@@ -230,7 +230,7 @@ class GameControllerTest extends FunSuite {
       "Target",
       maxHp = 30,
       defense = 10,
-      weight = 10,
+      weight = 20,
       attack = 10
     )
 
