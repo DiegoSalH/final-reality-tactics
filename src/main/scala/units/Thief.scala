@@ -22,11 +22,11 @@ class Thief(name: String,
             weaponSlot: Option[Weapon] = None) extends AbstractCharacter(name, maxHp, defense, weight, weaponSlot) {
 
   override def equipDagger(dagger: Dagger): Boolean = {
-    equipWeapon(dagger)
+    setWeapon(dagger)
     true
   }
   override def equipSword(sword: Sword): Boolean = {
-    equipWeapon(sword)
+    setWeapon(sword)
     true
   }
 }

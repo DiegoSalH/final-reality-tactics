@@ -26,15 +26,15 @@ class WhiteMage(name: String,
                 initialWeaponSlot: Option[Weapon] = None) extends AbstractMagicUser(name, maxHp, defense, weight, maxMana, initialWeaponSlot) {
 
   override def equipBow(bow: Bow): Boolean = {
-    equipWeapon(bow)
+    setWeapon(bow)
     true
   }
   override def equipWand(wand: Wand): Boolean = {
-    equipWeapon(wand)
+    setWeapon(wand)
     true
   }
   override def equipStaff(staff: Staff): Boolean = {
-    equipWeapon(staff)
+    setWeapon(staff)
     true
   }
 

@@ -23,15 +23,15 @@ class Archer(name: String,
             ) extends AbstractCharacter(name, maxHp, defense, weight, weaponSlot) {
 
   override def equipSword(sword: Sword): Boolean = {
-    equipWeapon(sword)
+    setWeapon(sword)
     true
   }
   override def equipBow(bow: Bow): Boolean = {
-    equipWeapon(bow)
+    setWeapon(bow)
     true
   }
   override def equipWand(wand: Wand): Boolean = {
-    equipWeapon(wand)
+    setWeapon(wand)
     true
   }
 

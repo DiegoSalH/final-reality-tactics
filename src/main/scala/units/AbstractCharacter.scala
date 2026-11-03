@@ -39,13 +39,18 @@ abstract class AbstractCharacter(
   def weaponSlot: Option[Weapon] = _weaponSlot
 
   /**
-   * Equipped the provided weapon in the weaponSlot
+   * Attempts to equip the given weapon according to character compatibility
    *
    * @param weapon the weapon that is going to be equipped
    */
   def equipWeapon(weapon: Weapon): Unit = {
+    weapon.receiveEquip(this)
+  }
+
+  protected def setWeapon(weapon: Weapon): Unit = {
     _weaponSlot = Some(weapon)
   }
+
 
   /** Unequip the weapon currently in the weaponSlot */
   def unequipWeapon(): Unit = {

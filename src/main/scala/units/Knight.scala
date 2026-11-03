@@ -22,15 +22,15 @@ class Knight(name: String,
              weaponSlot: Option[Weapon] = None) extends AbstractCharacter(name, maxHp, defense, weight, weaponSlot) {
 
   override def equipSword(sword: Sword): Boolean = {
-    equipWeapon(sword)
+    setWeapon(sword)
     true
   }
   override def equipDagger(dagger: Dagger): Boolean = {
-    equipWeapon(dagger)
+    setWeapon(dagger)
     true
   }
   override def equipBow(bow: Bow): Boolean = {
-    equipWeapon(bow)
+    setWeapon(bow)
     true
   }
 }
