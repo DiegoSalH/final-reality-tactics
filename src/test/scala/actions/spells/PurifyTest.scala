@@ -1,16 +1,54 @@
 package cl.uchile.dcc
 package actions.spells
 
+import items.weapons.Staff
+import units.{Enemy, WhiteMage}
+
 import munit.FunSuite
 
 class PurifyTest extends FunSuite {
-  var purifyAction: Purify = _
+  var purify: Purify = _
+  var whiteMage: WhiteMage = _
+  var staff: Staff = _
 
   override def beforeEach(context: BeforeEach): Unit = {
-    purifyAction = new Purify("Purify")
+    purify = new Purify("Purify")
+    whiteMage = new WhiteMage(
+      "White Mage",
+      maxHp = 60,
+      defense = 10,
+      weight = 5,
+      maxMana = 100
+    )
+    staff = new Staff(
+      "Staff",
+      damage = 5,
+      weight = 5,
+      owner = None,
+      magicDamage = 20
+    )
   }
 
   test("A purify action has a name") {
-    assertEquals(purifyAction.name, "Purify")
+    assertEquals(purify.name, "Purify")
   }
+
+  test("A white mage can cast purify on an enemy") {
+    val enemy = new Enemy(
+      "Enemy",
+      maxHp = 100,
+      defense = 10,
+      weight = 10,
+      attack = 20
+    )
+    enemy.receiveDamage(20)
+    whiteMage.equipWeapon(staff)
+    whiteMage.addAction(purify)
+
+    val result = whiteMage.doAction(purify, enemy)
+    assert(result)
+    assertEquals(enemy.hp, 58)
+    assertEquals(whiteMage.mana, 75)
+  }
+
 }

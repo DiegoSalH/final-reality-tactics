@@ -3,7 +3,7 @@ package units
 
 import items.weapons.{Bow, Staff, Wand, Weapon}
 
-import cl.uchile.dcc.actions.Target
+import actions.Target
 
 /**
  * Represents a white mage character in the game
