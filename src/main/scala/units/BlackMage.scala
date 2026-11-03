@@ -39,7 +39,10 @@ class BlackMage(name: String,
   }
 
   override def castThunder(target: Target): Boolean = {
-    if (mana < 20 || weaponSlot.isEmpty) {
+
+    validateMana(20, "Thunder")
+
+    if (weaponSlot.isEmpty) {
       false
     } else if (weaponSlot.get.magicDamageOption.isEmpty) {
       false
