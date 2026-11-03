@@ -2,10 +2,10 @@ package cl.uchile.dcc
 package actions.spells
 
 import items.weapons.Staff
-import units.{Enemy, WhiteMage}
-
+import units.{Enemy, Knight, WhiteMage}
 import actions.ConsumePotion
 import items.potions.MagicStrengthPotion
+
 import munit.FunSuite
 
 class PurifyTest extends FunSuite {
@@ -76,6 +76,21 @@ class PurifyTest extends FunSuite {
     assertEquals(enemy.hp, 53)
     assertEquals(whiteMage.mana, 75)
     assert(!whiteMage.magicStrengthActive)
+  }
+
+  test("A white mage cannot cast purify on a character"){
+    val knight = new Knight(
+      "Knight",
+      maxHp = 100,
+      defense = 20,
+      weight = 10
+    )
+    whiteMage.equipStaff(staff)
+    whiteMage.addAction(purify)
+    val result = whiteMage.doAction(purify, knight)
+    assert(!result)
+    assertEquals(knight.hp, 100)
+    assertEquals(whiteMage.mana, 100)
   }
 
 }
