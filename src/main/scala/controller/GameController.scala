@@ -10,27 +10,30 @@ import actions.{Action, Target}
   * En esta clase debes implementar la lógica que conecta las distintas
   * entidades de tu modelo, maneja los turnos, y ejecuta las acciones.
   */
-class GameController(val scheduler: TurnScheduler) {
+class GameController(val scheduler: TurnScheduler, val actionBarStep: Double = 1.0) {
 
   private var _currentUnit: Option[GameUnit] = None
 
   def currentUnit: Option[GameUnit] = _currentUnit
 
   def selectNextUnit(): Unit = {
+    while (scheduler.nextUnit.isEmpty) {
+      scheduler.increaseActionBars(actionBarStep)
+    }
     _currentUnit = scheduler.nextUnit
   }
 
-  def availableActions(unit: GameUnit): List[Action] = {
-    unit.actions
-  }
-
-  def availableCurrentUnitActions: List[Action] = {
-    if (_currentUnit.isEmpty) {
-      Nil
-    } else {
-      _currentUnit.get.actions
+    def availableActions(unit: GameUnit): List[Action] = {
+      unit.actions
     }
-  }
+
+    def availableCurrentUnitActions: List[Action] = {
+      if (_currentUnit.isEmpty) {
+        Nil
+      } else {
+        _currentUnit.get.actions
+      }
+    }
 
   def executeAction(action: Action, target: Target): Boolean = {
     if (_currentUnit.isEmpty) {

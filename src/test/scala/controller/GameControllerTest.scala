@@ -151,4 +151,17 @@ class GameControllerTest extends FunSuite {
     assertEquals(turnScheduler.actionBar(enemy), Some(0.0))
   }
 
+  test("The controller advances action bars until a unit is ready") {
+    val enemy = new Enemy(
+      "Enemy",
+      maxHp = 100,
+      defense = 10,
+      weight = 5,
+      attack = 20
+    )
+    turnScheduler.addUnit(enemy)
+    gameController.selectNextUnit()
+    assertEquals(gameController.currentUnit, Some(enemy))
+    assert(turnScheduler.actionBar(enemy).get >= enemy.actionBarMax)
+  }
 }
