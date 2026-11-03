@@ -5,9 +5,8 @@ import munit.FunSuite
 import items.weapons.{Bow, Dagger, Staff, Sword, Wand, Weapon}
 import units.{Archer, BlackMage, Enemy, Knight, Thief, WhiteMage}
 
-import cl.uchile.dcc.exceptions.InvalidWeaponException
+import exceptions.InvalidWeaponException
 
-import scala.collection.mutable.ArrayBuffer
 
 class EquipWeaponTest extends FunSuite {
   var equipAction: EquipWeapon = _
@@ -47,31 +46,6 @@ class EquipWeaponTest extends FunSuite {
     assertEquals(knight.weaponSlot, Some(sword))
   }
 
-  test("A white mage cannot equip a sword") {
-    val whiteMage = new WhiteMage(
-      "White Mage",
-      maxHp = 60,
-      defense = 10,
-      weight = 5,
-      maxMana = 100
-    )
-
-    val sword = new Sword(
-      "Sword",
-      damage = 30,
-      weight = 10,
-      owner = None
-    )
-
-    val equip = new EquipWeapon("Equip weapon", List(sword))
-    whiteMage.addAction(equip)
-
-    val result = whiteMage.doAction(equip, sword)
-
-    assert(!result)
-    assertEquals(whiteMage.weaponSlot, None)
-  }
-
   test("Characters can only equip their allowed weapon types") {
     val knight = new Knight("Knight", 100, 20, 10)
     val archer = new Archer("Archer", 100, 20, 10)
@@ -89,30 +63,52 @@ class EquipWeaponTest extends FunSuite {
     assert(knight.equipSword(sword))
     assert(archer.equipSword(sword))
     assert(thief.equipSword(sword))
-    assert(!blackMage.equipSword(sword))
-    assert(!whiteMage.equipSword(sword))
+    intercept[InvalidWeaponException] {
+      blackMage.equipSword(sword)
+    }
+    intercept[InvalidWeaponException] {
+      whiteMage.equipSword(sword)
+    }
 
     assert(knight.equipDagger(dagger))
-    assert(!archer.equipDagger(dagger))
+    intercept[InvalidWeaponException] {
+      archer.equipDagger(dagger)
+    }
     assert(thief.equipDagger(dagger))
     assert(blackMage.equipDagger(dagger))
-    assert(!whiteMage.equipDagger(dagger))
+    intercept[InvalidWeaponException] {
+      whiteMage.equipDagger(dagger)
+    }
 
     assert(knight.equipBow(bow))
     assert(archer.equipBow(bow))
-    assert(!thief.equipBow(bow))
-    assert(!blackMage.equipBow(bow))
+    intercept[InvalidWeaponException] {
+      thief.equipBow(bow)
+    }
+    intercept[InvalidWeaponException] {
+      blackMage.equipBow(bow)
+    }
     assert(whiteMage.equipBow(bow))
 
-    assert(!knight.equipWand(wand))
+    intercept[InvalidWeaponException] {
+      knight.equipWand(wand)
+    }
     assert(archer.equipWand(wand))
-    assert(!thief.equipWand(wand))
+    intercept[InvalidWeaponException] {
+      thief.equipWand(wand)
+    }
     assert(blackMage.equipWand(wand))
     assert(whiteMage.equipWand(wand))
 
-    assert(!knight.equipStaff(staff))
-    assert(!archer.equipStaff(staff))
-    assert(!thief.equipStaff(staff))
+    intercept[InvalidWeaponException] {
+      knight.equipStaff(staff)
+    }
+    intercept[InvalidWeaponException] {
+      archer.equipStaff(staff)
+    }
+    intercept[InvalidWeaponException] {
+      thief.equipStaff(staff)
+    }
     assert(blackMage.equipStaff(staff))
     assert(whiteMage.equipStaff(staff))
   }
@@ -132,11 +128,21 @@ class EquipWeaponTest extends FunSuite {
     val wand = new Wand("Wand", 5, 2, None, 20)
     val staff = new Staff("Staff", 7, 8, None, 30)
 
-    assert(!enemy.equipSword(sword))
-    assert(!enemy.equipDagger(dagger))
-    assert(!enemy.equipBow(bow))
-    assert(!enemy.equipWand(wand))
-    assert(!enemy.equipStaff(staff))
+    intercept[InvalidWeaponException] {
+      enemy.equipSword(sword)
+    }
+    intercept[InvalidWeaponException] {
+      enemy.equipDagger(dagger)
+    }
+    intercept[InvalidWeaponException] {
+      enemy.equipBow(bow)
+    }
+    intercept[InvalidWeaponException] {
+      enemy.equipWand(wand)
+    }
+    intercept[InvalidWeaponException] {
+      enemy.equipStaff(staff)
+    }
   }
 
   test("A white mage cannot equip a sword") {
@@ -162,7 +168,7 @@ class EquipWeaponTest extends FunSuite {
       whiteMage.doAction(equip, sword)
     }
 
-    assertEquals(exception.getMessage, "White mage cannot equip Sword")
+    assertEquals(exception.getMessage, "White Mage cannot equip Sword")
     assertEquals(whiteMage.weaponSlot, None)
   }
 }
