@@ -4,7 +4,7 @@ package units
 import actions.{Action, Target}
 import map.Panel
 
-import cl.uchile.dcc.exceptions.DeadUnitException
+import cl.uchile.dcc.exceptions.{DeadUnitException, DefeatedTargetException}
 
 /**
  * Base class for all units in the game
@@ -44,6 +44,7 @@ abstract class AbstractUnit(val name: String,
   }
 
   override def receiveAttack(damage: Int): Boolean = {
+    validateCanReceiveAction()
     val finalDamage = math.max(0, damage - defense)
     receiveDamage(finalDamage)
     true
@@ -101,11 +102,13 @@ abstract class AbstractUnit(val name: String,
   }
 
   override def receiveThunder(damage: Int): Boolean = {
+    validateCanReceiveAction()
     receiveDamage(damage)
     true
   }
 
   override def receiveMeteorite(damage: Int): Boolean = {
+    validateCanReceiveAction()
     receiveDamage(damage)
     true
   }
@@ -115,6 +118,12 @@ abstract class AbstractUnit(val name: String,
       Some(this)
     } else {
       None
+    }
+  }
+
+  protected def validateCanReceiveAction(): Unit = {
+    if (hp <= 0) {
+      throw new DefeatedTargetException("A defeated unit cannot receive actions")
     }
   }
   
