@@ -9,4 +9,5 @@ trait Target {
   def receiveConsume(source: Source): Boolean = false
   def receiveThunder(damage: Int): Boolean = false
   def receiveMeteorite(damage: Int): Boolean = false
+  def receiveHeal(magicDamage: Int): Boolean = false
 }
