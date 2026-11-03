@@ -4,6 +4,8 @@ package units
 import items.weapons.Weapon
 import items.potions.{MagicStrengthPotion, ManaPotion}
 
+import cl.uchile.dcc.exceptions.InsufficientManaException
+
 /**
  * Base class for characters capable of using magic
  *
@@ -69,6 +71,12 @@ abstract class AbstractMagicUser(name: String,
 
   protected def consumeMagicStrength(): Unit = {
     _magicStrengthActive = false
+  }
+
+  protected def validateMana(cost: Int, spellName: String): Unit = {
+    if (mana < cost) {
+      throw new InsufficientManaException(s"Not enough mana to cast $spellName")
+    }
   }
 
 }

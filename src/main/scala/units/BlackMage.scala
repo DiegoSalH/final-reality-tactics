@@ -58,7 +58,10 @@ class BlackMage(name: String,
   }
 
   override def castMeteorite(target: Target): Boolean = {
-    if (mana < 50 || weaponSlot.isEmpty) {
+
+    validateMana(50, "Meteorite")
+
+    if (weaponSlot.isEmpty) {
       false
     } else if (weaponSlot.get.magicDamageOption.isEmpty) {
       false
