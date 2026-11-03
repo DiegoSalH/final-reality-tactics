@@ -41,6 +41,7 @@ class WhiteMage(name: String,
   override def castHeal(target: Target): Boolean = {
 
     validateMana(15, "Heal")
+    validateMagicWeapon()
 
     if (weaponSlot.isEmpty) {
       false
@@ -62,6 +63,7 @@ class WhiteMage(name: String,
   override def castPurify(target: Target): Boolean = {
 
     validateMana(25, "Purify")
+    validateMagicWeapon()
 
     if (weaponSlot.isEmpty) {
       false
