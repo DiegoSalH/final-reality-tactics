@@ -22,4 +22,5 @@ trait Source {
   def consumeMagicStrengthPotion(potion: MagicStrengthPotion): Boolean = false
   def castThunder(target: Target): Boolean = false
   def castMeteorite(target: Target): Boolean = false
+  def castHeal(target: Target): Boolean = false
 }
