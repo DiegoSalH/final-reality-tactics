@@ -2,19 +2,19 @@ package cl.uchile.dcc
 package actions.spells
 
 import units.{BlackMage, Enemy}
-import items.weapons.Wand
-
+import items.weapons.{Dagger, Wand}
 import actions.ConsumePotion
 import items.potions.MagicStrengthPotion
+
 import munit.FunSuite
 
 class ThunderTest extends FunSuite{
-  var thunderAction: Thunder = _
+  var thunder: Thunder = _
   var blackMage: BlackMage = _
   var wand: Wand = _
 
   override def beforeEach(context: BeforeEach): Unit = {
-    thunderAction = new Thunder("Thunder strike")
+    thunder = new Thunder("Thunder strike")
     blackMage = new BlackMage(
       "Black Mage",
       maxHp = 60,
@@ -32,7 +32,7 @@ class ThunderTest extends FunSuite{
   }
 
   test("A thunder action has a name") {
-    assertEquals(thunderAction.name, "Thunder strike")
+    assertEquals(thunder.name, "Thunder strike")
   }
 
   test("A black mage can cast thunder with a magical weapon") {
@@ -45,7 +45,6 @@ class ThunderTest extends FunSuite{
     )
     blackMage.equipWand(wand)
 
-    val thunder = new Thunder("Thunder")
     blackMage.addAction(thunder)
 
     assertEquals(blackMage.weaponSlot, Some(wand))
@@ -73,7 +72,6 @@ class ThunderTest extends FunSuite{
     blackMage.doAction(consume, potion)
 
     assert(blackMage.magicStrengthActive)
-    val thunder = new Thunder("Thunder")
     blackMage.addAction(thunder)
 
     val result = blackMage.doAction(thunder, enemy)
@@ -82,6 +80,29 @@ class ThunderTest extends FunSuite{
     assertEquals(enemy.hp, 70)
     assertEquals(blackMage.mana, 80)
     assert(!blackMage.magicStrengthActive)
+  }
+
+  test("A black mage cannot cast thunder without a magical weapon") {
+    val enemy = new Enemy(
+      "Enemy",
+      maxHp = 100,
+      defense = 10,
+      weight = 10,
+      attack = 20
+    )
+    val dagger = new Dagger(
+      "Dagger",
+      damage = 10,
+      weight = 3,
+      owner = None
+    )
+    blackMage.equipWeapon(dagger)
+    blackMage.addAction(thunder)
+
+    val result = blackMage.doAction(thunder, enemy)
+    assert(!result)
+    assertEquals(enemy.hp, 100)
+    assertEquals(blackMage.mana, 100)
   }
 
 }
