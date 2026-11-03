@@ -1,16 +1,67 @@
 package cl.uchile.dcc
 package actions.spells
 
+import items.weapons.Wand
+import units.{BlackMage, Enemy}
+
+import map.Panel
 import munit.FunSuite
 
 class MeteoriteTest extends FunSuite {
-  var meteoriteAction: Meteorite = _
+  var meteorite: Meteorite = _
+  var blackMage: BlackMage = _
+  var wand: Wand = _
 
   override def beforeEach(context: BeforeEach): Unit = {
-    meteoriteAction = new Meteorite("Meteorite fall")
+    meteorite = new Meteorite("Meteorite")
+    blackMage = new BlackMage(
+      "Black Mage",
+      maxHp = 60,
+      defense = 10,
+      weight = 5,
+      maxMana = 100
+    )
+    wand = new Wand(
+      "Wand",
+      damage = 5,
+      weight = 2,
+      owner = None,
+      magicDamage = 20
+    )
   }
 
   test("A meteorite action has a name") {
-    assertEquals(meteoriteAction.name, "Meteorite fall")
+    assertEquals(meteorite.name, "Meteorite")
+  }
+
+  test("A black mage can cast a meteorite on a panel") {
+    val enemy1 = new Enemy(
+      "Enemy 1",
+      maxHp = 100,
+      defense = 10,
+      weight = 10,
+      attack = 20
+    )
+
+    val enemy2 = new Enemy(
+      "Enemy 2",
+      maxHp = 100,
+      defense = 10,
+      weight = 10,
+      attack = 20
+    )
+
+    val panel = new Panel(0,0)
+    panel.addUnit(enemy1)
+    panel.addUnit(enemy2)
+    blackMage.equipWeapon(wand)
+    blackMage.addAction(meteorite)
+
+    val result = blackMage.doAction(meteorite, panel)
+
+    assert(result)
+    assertEquals(enemy1.hp, 80)
+    assertEquals(enemy2.hp, 80)
+    assertEquals(blackMage.mana, 50)
   }
 }
