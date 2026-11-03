@@ -116,4 +116,26 @@ class GameControllerTest extends FunSuite {
     assertEquals(turnScheduler.actionBar(knight), Some(10.0))
     assertEquals(gameController.currentUnit, Some(knight))
   }
+
+  test("The controller can reset the game state") {
+    val enemy = new Enemy(
+      "Enemy",
+      maxHp = 100,
+      defense = 10,
+      weight = 10,
+      attack = 10
+    )
+
+    turnScheduler.addUnit(enemy)
+    turnScheduler.increaseActionBars(10.0)
+    gameController.selectNextUnit()
+
+    assertEquals(gameController.currentUnit, Some(enemy))
+    assertEquals(turnScheduler.actionBar(enemy), Some(10.0))
+
+    gameController.reset()
+    assertEquals(gameController.currentUnit, None)
+    assertEquals(turnScheduler.actionBar(enemy), Some(0.0))
+  }
+
 }
