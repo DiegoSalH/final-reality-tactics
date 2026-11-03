@@ -104,4 +104,15 @@ class MeteoriteTest extends FunSuite {
     assert(!blackMage.magicStrengthActive)
   }
 
+  test("A black mage cannot cast meteorite without enough mana") {
+    val panel = new Panel(0, 0)
+    blackMage.equipWand(wand)
+    blackMage.spendMana(60)
+    blackMage.addAction(meteorite)
+
+    val result = blackMage.doAction(meteorite, panel)
+
+    assert(!result)
+    assertEquals(blackMage.mana, 40)
+  }
 }
