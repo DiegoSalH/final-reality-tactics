@@ -8,6 +8,8 @@ import items.weapons.Weapon
 import cl.uchile.dcc.actions.Target
 import items.potions.{FortressPotion, HealingPotion}
 
+import cl.uchile.dcc.exceptions.InvalidWeaponException
+
 /**
  * Base class for all playable characters in the game
  *
@@ -52,7 +54,7 @@ abstract class AbstractCharacter(
 
   override def attack(target: Target): Boolean = {
     if (weaponSlot.isEmpty) {
-      false
+      throw new InvalidWeaponException("A character must have a weapon to attack")
     } else {
       target.receiveAttack(weaponSlot.get.damage)
     }
