@@ -6,17 +6,17 @@ import units.{Enemy, Knight}
 import munit.FunSuite
 
 class AttackTest extends FunSuite {
-  var attackAction: Attack = _
+  var attack: Attack = _
 
   override def beforeEach(context: BeforeEach): Unit = {
-    attackAction = new Attack("Golpe")
+    attack = new Attack("Golpe")
   }
 
   test("An attack should have a name") {
-    assertEquals(attackAction.name, "Golpe")
+    assertEquals(attack.name, "Golpe")
   }
 
-  test("A character with a weapon can attack another unit") {
+  test("An attack deals attack damage minus target defense") {
     val knight = new Knight(
       "Knight",
       maxHp = 100,
@@ -35,19 +35,18 @@ class AttackTest extends FunSuite {
     val sword = new Sword(
       "Sword",
       damage = 30,
-      weight = 10,
-      owner = Some(knight)
+      weight = 5,
+      owner = None
     )
 
-    val attack = new Attack("Attack")
+    knight.equipSword(sword)
 
-    knight.equipWeapon(sword)
     knight.addAction(attack)
 
     val result = knight.doAction(attack, enemy)
 
     assert(result)
-    assertEquals(enemy.hp, 70)
+    assertEquals(enemy.hp, 80)
   }
 
   test("An enemy can attack another unit") {
