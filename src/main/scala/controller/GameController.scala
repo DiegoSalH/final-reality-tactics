@@ -15,4 +15,9 @@ class GameController(val scheduler: TurnScheduler) {
 
   def currentUnit: Option[GameUnit] = _currentUnit
 
+  def selectNextUnit(): Unit = {
+    _currentUnit = scheduler.nextUnit
+  }
+
+
 }
