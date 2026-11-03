@@ -3,6 +3,8 @@ package units
 
 import items.weapons.{Bow, Staff, Wand, Weapon}
 
+import cl.uchile.dcc.actions.Target
+
 /**
  * Represents a white mage character in the game
  *
@@ -35,4 +37,28 @@ class WhiteMage(name: String,
     equipWeapon(staff)
     true
   }
+
+  override def castHeal(target: Target): Boolean = {
+    if (mana < 15 || weaponSlot.isEmpty) {
+      false
+    } else if (weaponSlot.get.magicDamageOption.isEmpty) {
+      false
+    } else {
+      val baseMagicDamage = weaponSlot.get.magicDamageOption.get
+      val magicDamage = boostedMagicDamage(baseMagicDamage)
+
+      val success = target.receiveHeal(magicDamage)
+
+      if (success) {
+        spendMana(15)
+
+        if (magicStrengthActive) {
+          consumeMagicStrength()
+        }
+      }
+
+      success
+    }
+  }
+
 }
