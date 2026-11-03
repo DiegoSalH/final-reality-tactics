@@ -44,17 +44,12 @@ class WhiteMage(name: String,
     } else if (weaponSlot.get.magicDamageOption.isEmpty) {
       false
     } else {
-      val baseMagicDamage = weaponSlot.get.magicDamageOption.get
-      val magicDamage = boostedMagicDamage(baseMagicDamage)
+      val magicDamage = weaponSlot.get.magicDamageOption.get
 
       val success = target.receiveHeal(magicDamage)
 
       if (success) {
         spendMana(15)
-
-        if (magicStrengthActive) {
-          consumeMagicStrength()
-        }
       }
 
       success

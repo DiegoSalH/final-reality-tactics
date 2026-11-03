@@ -49,4 +49,6 @@ class HealTest extends FunSuite {
     assertEquals(knight.hp, 75)
     assertEquals(whiteMage.mana, 85)
   }
+
+
 }
