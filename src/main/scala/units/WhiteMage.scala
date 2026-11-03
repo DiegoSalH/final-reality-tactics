@@ -60,7 +60,10 @@ class WhiteMage(name: String,
   }
 
   override def castPurify(target: Target): Boolean = {
-    if (mana < 25 || weaponSlot.isEmpty) {
+
+    validateMana(25, "Purify")
+
+    if (weaponSlot.isEmpty) {
       false
     } else if (weaponSlot.get.magicDamageOption.isEmpty) {
       false
