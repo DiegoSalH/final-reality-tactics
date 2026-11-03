@@ -13,4 +13,5 @@ trait Target {
   def receivePurify(magicDamage: Int): Boolean = false
 
   def defeatedUnit: Option[GameUnit] = None // es una forma generica para ver si algo esta derrotado, pero como target puede ser algo mas que unit es None
+  def defeatedUnits: List[GameUnit] = defeatedUnit.toList  // soluciona lo de panel
 }

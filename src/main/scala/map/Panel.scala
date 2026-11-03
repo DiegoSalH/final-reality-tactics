@@ -86,4 +86,8 @@ class Panel(val x: Int, val y: Int) extends Target{
     units.foreach(_.receiveMeteorite(damage))
     true
   }
+
+  override def defeatedUnits: List[GameUnit] = {
+    units.flatMap(_.defeatedUnit) //flatMap le quita los Some y los None
+  }
 }
