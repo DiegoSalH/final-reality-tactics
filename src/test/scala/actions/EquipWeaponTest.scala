@@ -171,4 +171,26 @@ class EquipWeaponTest extends FunSuite {
     assertEquals(exception.getMessage, "White Mage cannot equip Sword")
     assertEquals(whiteMage.weaponSlot, None)
   }
+
+  test("A character cannot ignore weapon restrictions using equipWeapon") {
+    val whiteMage = new WhiteMage(
+      "White Mage",
+      maxHp = 60,
+      defense = 10,
+      weight = 5,
+      maxMana = 100
+    )
+
+    val sword = new Sword(
+      "Sword",
+      damage = 30,
+      weight = 10,
+      owner = None
+    )
+
+    intercept[InvalidWeaponException] {
+      whiteMage.equipWeapon(sword)
+    }
+    assertEquals(whiteMage.weaponSlot, None)
+  }
 }
