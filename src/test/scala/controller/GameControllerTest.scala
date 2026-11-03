@@ -58,4 +58,33 @@ class GameControllerTest extends FunSuite {
     assertEquals(gameController.availableActions, Nil)
   }
 
+  test("A successful action ends the current turn") {
+    val attacker = new Enemy(
+      "Attacker",
+      maxHp = 100,
+      defense = 10,
+      weight = 10,
+      attack = 20
+    )
+
+    val target = new Enemy(
+      "Target",
+      maxHp = 100,
+      defense = 10,
+      weight = 10,
+      attack = 10
+    )
+
+    val attack = new Attack("Attack")
+    attacker.addAction(attack)
+    turnScheduler.addUnit(attacker)
+    turnScheduler.increaseActionBars(10.0)
+    gameController.selectNextUnit()
+    val result = gameController.executeAction(attack, target)
+
+    assert(result)
+    assertEquals(target.hp, 80)
+    assertEquals(turnScheduler.actionBar(attacker), Some(0.0))
+    assertEquals(gameController.currentUnit, None)
+  }
 }
