@@ -75,6 +75,7 @@ abstract class AbstractCharacter(
   }
 
   override def receiveHeal(magicDamage: Int): Boolean = {
+    validateCanReceiveAction()
     val amount = (maxHp * 0.2).toInt + magicDamage / 4
     heal(amount)
     true
