@@ -4,9 +4,10 @@ package actions.spells
 import items.weapons.Wand
 import units.{BlackMage, Enemy}
 import map.Panel
-
 import actions.ConsumePotion
 import items.potions.MagicStrengthPotion
+
+import cl.uchile.dcc.exceptions.InsufficientManaException
 import munit.FunSuite
 
 class MeteoriteTest extends FunSuite {
@@ -110,9 +111,10 @@ class MeteoriteTest extends FunSuite {
     blackMage.spendMana(60)
     blackMage.addAction(meteorite)
 
-    val result = blackMage.doAction(meteorite, panel)
-
-    assert(!result)
+    val exception = intercept[InsufficientManaException] {
+      blackMage.doAction(meteorite, panel)
+    }
+    assertEquals(exception.getMessage, "Not enough mana to cast Meteorite")
     assertEquals(blackMage.mana, 40)
   }
 }
