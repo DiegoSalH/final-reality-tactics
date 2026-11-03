@@ -20,7 +20,11 @@ class GameController(val scheduler: TurnScheduler) {
     _currentUnit = scheduler.nextUnit
   }
 
-  def availableActions: List[Action] = {
+  def availableActions(unit: GameUnit): List[Action] = {
+    unit.actions
+  }
+
+  def availableCurrentUnitActions: List[Action] = {
     if (_currentUnit.isEmpty) {
       Nil
     } else {

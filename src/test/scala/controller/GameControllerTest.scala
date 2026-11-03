@@ -50,11 +50,24 @@ class GameControllerTest extends FunSuite {
     turnScheduler.addUnit(enemy)
     turnScheduler.increaseActionBars(10.0)
     gameController.selectNextUnit()
-    assertEquals(gameController.availableActions, List(attack))
+    assertEquals(gameController.availableCurrentUnitActions, List(attack))
   }
 
   test("The controller has no available actions without a current unit") {
-    assertEquals(gameController.availableActions, Nil)
+    assertEquals(gameController.availableCurrentUnitActions, Nil)
+  }
+
+  test("The controller can get the available actions of a specific unit") {
+    val enemy = new Enemy(
+      "Enemy",
+      maxHp = 100,
+      defense = 10,
+      weight = 10,
+      attack = 20
+    )
+    val attack = new Attack("Attack")
+    enemy.addAction(attack)
+    assertEquals(gameController.availableActions(enemy), List(attack))
   }
 
   test("A successful action ends the current turn") {
