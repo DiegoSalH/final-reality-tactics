@@ -17,10 +17,14 @@ class GameController(val scheduler: TurnScheduler, val actionBarStep: Double = 1
   def currentUnit: Option[GameUnit] = _currentUnit
 
   def selectNextUnit(): Unit = {
-    while (scheduler.nextUnit.isEmpty) {
-      scheduler.increaseActionBars(actionBarStep)
+    if (scheduler.units.isEmpty) {
+      _currentUnit = None
+    } else {
+      while (scheduler.nextUnit.isEmpty) {
+        scheduler.increaseActionBars(actionBarStep)
+      }
+      _currentUnit = scheduler.nextUnit
     }
-    _currentUnit = scheduler.nextUnit
   }
 
     def availableActions(unit: GameUnit): List[Action] = {

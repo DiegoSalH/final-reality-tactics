@@ -294,5 +294,10 @@ class GameControllerTest extends FunSuite {
 
   }
 
+  test("The controller cannot select a unit when the scheduler is empty") {
+    gameController.selectNextUnit()
+    assertEquals(gameController.currentUnit, None)
+  }
+
 
 }
