@@ -56,4 +56,26 @@ class WhiteMage(name: String,
     }
   }
 
+  override def castPurify(target: Target): Boolean = {
+    if (mana < 25 || weaponSlot.isEmpty) {
+      false
+    } else if (weaponSlot.get.magicDamageOption.isEmpty) {
+      false
+    } else {
+      val baseMagicDamage = weaponSlot.get.magicDamageOption.get
+      val magicDamage = boostedMagicDamage(baseMagicDamage)
+
+      val success = target.receivePurify(magicDamage)
+
+      if (success) {
+        spendMana(25)
+
+        if (magicStrengthActive) {
+          consumeMagicStrength()
+        }
+      }
+      success
+    }
+  }
+
 }
