@@ -6,6 +6,7 @@ import items.weapons.{Dagger, Wand}
 import actions.ConsumePotion
 import items.potions.MagicStrengthPotion
 
+import cl.uchile.dcc.exceptions.InsufficientManaException
 import munit.FunSuite
 
 class ThunderTest extends FunSuite{
@@ -103,6 +104,29 @@ class ThunderTest extends FunSuite{
     assert(!result)
     assertEquals(enemy.hp, 100)
     assertEquals(blackMage.mana, 100)
+  }
+
+  test("A black mage cannot cast thunder without enough mana") {
+    val enemy = new Enemy(
+      "Enemy",
+      maxHp = 100,
+      defense = 10,
+      weight = 10,
+      attack = 20
+    )
+
+    blackMage.equipWeapon(wand)
+    blackMage.spendMana(90)
+    blackMage.addAction(thunder)
+
+    val exception = intercept[InsufficientManaException] {
+      blackMage.doAction(thunder, enemy)
+    }
+
+    assertEquals(exception.getMessage, "Not enough mana to cast Thunder")
+    assertEquals(blackMage.mana, 10)
+    assertEquals(enemy.hp, 100)
+
   }
 
 }
