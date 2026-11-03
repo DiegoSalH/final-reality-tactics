@@ -23,4 +23,5 @@ trait Source {
   def castThunder(target: Target): Boolean = false
   def castMeteorite(target: Target): Boolean = false
   def castHeal(target: Target): Boolean = false
+  def castPurify(target: Target): Boolean = false
 }
