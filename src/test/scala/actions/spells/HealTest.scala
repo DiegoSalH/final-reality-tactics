@@ -1,9 +1,9 @@
 package cl.uchile.dcc
 package actions.spells
 
-import units.{Knight, WhiteMage}
-
+import units.{Enemy, Knight, WhiteMage}
 import items.weapons.Staff
+
 import munit.FunSuite
 
 class HealTest extends FunSuite {
@@ -48,6 +48,22 @@ class HealTest extends FunSuite {
     assert(result)
     assertEquals(knight.hp, 75)
     assertEquals(whiteMage.mana, 85)
+  }
+
+  test("A white mage cannot heal an enemy") {
+    val enemy = new Enemy(
+      "Enemy",
+      maxHp = 100,
+      defense = 10,
+      weight = 10,
+      attack = 20
+    )
+    whiteMage.equipStaff(staff)
+    whiteMage.addAction(heal)
+    val result = whiteMage.doAction(heal, enemy)
+    assert(!result)
+    assertEquals(enemy.hp, 100)
+    assertEquals(whiteMage.mana, 100)
   }
 
 
