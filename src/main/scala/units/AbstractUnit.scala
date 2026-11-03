@@ -100,4 +100,9 @@ abstract class AbstractUnit(val name: String,
     true
   }
 
+  override def receiveMeteorite(damage: Int): Boolean = {
+    receiveDamage(damage)
+    true
+  }
+  
 }
