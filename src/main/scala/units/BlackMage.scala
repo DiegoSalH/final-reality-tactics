@@ -41,6 +41,7 @@ class BlackMage(name: String,
   override def castThunder(target: Target): Boolean = {
 
     validateMana(20, "Thunder")
+    validateMagicWeapon()
 
     if (weaponSlot.isEmpty) {
       false
