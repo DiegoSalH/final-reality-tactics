@@ -1,11 +1,18 @@
 package cl.uchile.dcc
 package controller
 
+import combat.TurnScheduler
+import units.GameUnit
+
 /**
   * Controlador principal del juego.
   * En esta clase debes implementar la lógica que conecta las distintas
   * entidades de tu modelo, maneja los turnos, y ejecuta las acciones.
   */
-class GameController {
+class GameController(val scheduler: TurnScheduler) {
+
+  private var _currentUnit: Option[GameUnit] = None
+
+  def currentUnit: Option[GameUnit] = _currentUnit
 
 }
