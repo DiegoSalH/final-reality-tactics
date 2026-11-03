@@ -4,6 +4,8 @@ package controller
 import combat.TurnScheduler
 import units.GameUnit
 
+import actions.Action
+
 /**
   * Controlador principal del juego.
   * En esta clase debes implementar la lógica que conecta las distintas
@@ -19,5 +21,12 @@ class GameController(val scheduler: TurnScheduler) {
     _currentUnit = scheduler.nextUnit
   }
 
+  def availableActions: List[Action] = {
+    if (_currentUnit.isEmpty) {
+      Nil
+    } else {
+      _currentUnit.get.actions
+    }
+  }
 
 }
