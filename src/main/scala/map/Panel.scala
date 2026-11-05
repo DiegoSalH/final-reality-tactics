@@ -84,7 +84,7 @@ class Panel(val x: Int, val y: Int) extends Target{
   }
 
   override def receiveMeteorite(damage: Int): Boolean = {
-    units.foreach(_.receiveMeteorite(damage))
+    units.filter(_.hp > 0).foreach(_.receiveMeteorite(damage))
     true
   }
 

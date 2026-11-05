@@ -117,4 +117,36 @@ class MeteoriteTest extends FunSuite {
     assertEquals(exception.getMessage, "Not enough mana to cast Meteorite")
     assertEquals(blackMage.mana, 40)
   }
+
+  test("Meteorite does not affect defeated units on a panel") {
+    val defeatedEnemy = new Enemy(
+      "Defeated Enemy",
+      maxHp = 100,
+      defense = 10,
+      weight = 10,
+      attack = 20
+    )
+
+    val aliveEnemy = new Enemy(
+      "Defeated Enemy",
+      maxHp = 100,
+      defense = 10,
+      weight = 10,
+      attack = 20
+    )
+
+    defeatedEnemy.receiveDamage(100)
+    val panel = new Panel(0,0)
+    panel.addUnit(aliveEnemy)
+    panel.addUnit(defeatedEnemy)
+
+    blackMage.equipWand(wand)
+    blackMage.addAction(meteorite)
+    val result = blackMage.doAction(meteorite, panel)
+
+    assert(result)
+    assertEquals(defeatedEnemy.hp, 0)
+    assertEquals(aliveEnemy.hp, 80)
+    assertEquals(blackMage.mana, 50)
+  }
 }
