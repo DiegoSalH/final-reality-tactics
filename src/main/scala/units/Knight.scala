@@ -13,7 +13,7 @@ import items.weapons.{Bow, Dagger, Sword, Weapon}
  * @param maxHp the maximum health points of the knight
  * @param defense the initial defense points of the knight
  * @param weight the weight of the knight
- * @param weaponSlot the weapon initially equipped by the knight, if there's any
+ * @param initialWeaponSlot the weapon initially equipped by the character, if there's any
  */
 class Knight(name: String,
              maxHp: Int,

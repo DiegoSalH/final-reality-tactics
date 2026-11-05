@@ -13,7 +13,7 @@ import items.weapons.{Dagger, Sword, Weapon}
  * @param maxHp the maximum health points of the thief
  * @param defense the initial defense points of the thief
  * @param weight the weight of the thief
- * @param weaponSlot the weapon initially equipped by the thief, if there's any
+ * @param initialWeaponSlot the weapon initially equipped by the character, if there's any
  */
 class Thief(name: String,
             maxHp: Int,

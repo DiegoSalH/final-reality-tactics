@@ -8,16 +8,28 @@ import actions.{Action, Target}
 import cl.uchile.dcc.exceptions.ActionException
 
 /**
-  * Controlador principal del juego.
-  * En esta clase debes implementar la lógica que conecta las distintas
-  * entidades de tu modelo, maneja los turnos, y ejecuta las acciones.
-  */
+ * Coordinates combat turns and action execution.
+ *
+ * The controller selects the next unit according to the turn scheduler,
+ * exposes its available actions and executes actions while handling
+ * action-related failures.
+ *
+ * @param scheduler the scheduler responsible for managing unit action bars
+ * @param actionBarStep the amount added to action bars on each scheduler update
+ */
 class GameController(val scheduler: TurnScheduler, val actionBarStep: Double = 1.0) {
 
   private var _currentUnit: Option[GameUnit] = None
 
+  /** Returns the unit whose turn is currently active, if any. */
   def currentUnit: Option[GameUnit] = _currentUnit
 
+
+  /**
+   * Selects the next unit whose action bar is complete.
+   *
+   * Action bars are increased until at least one unit is ready.
+   */
   def selectNextUnit(): Unit = {
     if (scheduler.units.isEmpty) {
       _currentUnit = None
@@ -29,18 +41,30 @@ class GameController(val scheduler: TurnScheduler, val actionBarStep: Double = 1
     }
   }
 
-    def availableActions(unit: GameUnit): List[Action] = {
-      unit.actions
-    }
+  /** Returns the actions available to the given unit. */
+  def availableActions(unit: GameUnit): List[Action] = {
+    unit.actions
+  }
 
-    def availableCurrentUnitActions: List[Action] = {
-      if (_currentUnit.isEmpty) {
-        Nil
-      } else {
-        _currentUnit.get.actions
-      }
+  /** Returns the actions available to the current unit. */
+  def availableCurrentUnitActions: List[Action] = {
+    if (_currentUnit.isEmpty) {
+      Nil
+    } else {
+      _currentUnit.get.actions
     }
+  }
 
+  /**
+   * Executes an action using the current unit.
+   *
+   * A successful action ends the current turn and resets the unit action bar.
+   * Action exceptions are caught and reported as unsuccessful executions.
+   *
+   * @param action the action to execute
+   * @param target the target of the action
+   * @return true if the action succeeds, false otherwise
+   */
   def executeAction(action: Action, target: Target): Boolean = {
     if (_currentUnit.isEmpty) {
       false
@@ -64,6 +88,7 @@ class GameController(val scheduler: TurnScheduler, val actionBarStep: Double = 1
     }
   }
 
+  /** Resets all action bars and clears the current unit. */
   def reset(): Unit = {
     scheduler.units.foreach(unit => scheduler.resetActionBar(unit))
     _currentUnit = None

@@ -13,7 +13,7 @@ import items.weapons.{Bow, Sword, Wand, Weapon}
  * @param maxHp the maximum health points of the archer
  * @param defense the initial defense points of the archer
  * @param weight the weight of the archer
- * @param weaponSlot the weapon initially equipped by the archer, if there's any
+ * @param initialWeaponSlot the weapon initially equipped by the character, if there's any
  */
 class Archer(name: String,
              maxHp: Int,

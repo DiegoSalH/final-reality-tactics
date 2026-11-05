@@ -20,7 +20,6 @@ import cl.uchile.dcc.exceptions.InvalidWeaponException
  * @param maxHp the maximum health points of the character
  * @param defense the initial defense points of the character
  * @param weight the weight of the character
- * @param initialWeaponSlot the weapon initially equipped by the character, if there's any
  */
 abstract class AbstractCharacter(
                                   name: String,
@@ -46,6 +45,11 @@ abstract class AbstractCharacter(
     weapon.receiveEquip(this)
   }
 
+  /**
+   * Directly assigns a validated weapon to this character.
+   *
+   * This method is used by compatible weapon-specific equip operations.
+   */
   protected def setWeapon(weapon: Weapon): Unit = {
     _weaponSlot = Some(weapon)
   }

@@ -26,7 +26,13 @@ trait GameUnit extends Source with Target{
   /** Returns the maximum value of the action bar for this unit */
   def actionBarMax: Double
 
+  /** Returns the panel currently occupied by this unit, if there is one. */
   def currentPanel: Option[Panel]
 
+  /**
+   * Updates the panel currently occupied by this unit.
+   *
+   * @param panel the new panel, or None if the unit is not currently on a panel
+   */
   def setCurrentPanel(panel: Option[Panel]): Unit
 }

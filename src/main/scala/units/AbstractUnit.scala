@@ -29,6 +29,7 @@ abstract class AbstractUnit(val name: String,
   }
   def actions: List[Action] = _actions
 
+  /** Adds an action to the list of actions available to this unit. */
   def addAction(action: Action): Unit = {
     _actions = action :: _actions
   }
@@ -121,6 +122,11 @@ abstract class AbstractUnit(val name: String,
     }
   }
 
+  /**
+   * Ensures that this unit is able to receive an action.
+   *
+   * @throws DefeatedTargetException if the unit has no remaining health points
+   */
   protected def validateCanReceiveAction(): Unit = {
     if (hp <= 0) {
       throw new DefeatedTargetException("A defeated unit cannot receive actions")

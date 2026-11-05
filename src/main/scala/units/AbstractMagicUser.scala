@@ -17,8 +17,7 @@ import cl.uchile.dcc.exceptions.{InsufficientManaException, InvalidWeaponExcepti
  * @param defense the initial defense points of the character
  * @param weight the weight of the character
  * @param maxMana the max mana points of the character
- * @param weaponSlot the weapon initially equipped by the character, if there's any
- */
+ * */
 abstract class AbstractMagicUser(name: String,
                                  maxHp: Int,
                                  defense: Int,
@@ -54,6 +53,8 @@ abstract class AbstractMagicUser(name: String,
   }
 
   private var _magicStrengthActive: Boolean = false
+
+  /** Returns whether the next damaging spell is currently strengthened. */
   def magicStrengthActive: Boolean = _magicStrengthActive
 
   override def consumeMagicStrengthPotion(potion: MagicStrengthPotion): Boolean = {
@@ -61,6 +62,7 @@ abstract class AbstractMagicUser(name: String,
     true
   }
 
+  /** Returns the magic damage after applying the active strength bonus, if any. */
   protected def boostedMagicDamage(baseDamage: Int): Int = {
     if (magicStrengthActive) {
       (baseDamage * 1.5).toInt
@@ -69,16 +71,27 @@ abstract class AbstractMagicUser(name: String,
     }
   }
 
+  /** Removes the active magic strength bonus. */
   protected def consumeMagicStrength(): Unit = {
     _magicStrengthActive = false
   }
 
+  /**
+   * Validates that the character has enough mana to cast a spell.
+   *
+   * @throws InsufficientManaException if current mana is lower than the spell cost
+   */
   protected def validateMana(cost: Int, spellName: String): Unit = {
     if (mana < cost) {
       throw new InsufficientManaException(s"Not enough mana to cast $spellName")
     }
   }
 
+  /**
+   * Validates that the character has a magical weapon equipped.
+   *
+   * @throws InvalidWeaponException if no magical weapon is equipped
+   */
   protected def validateMagicWeapon(): Unit = {
     if (weaponSlot.isEmpty || weaponSlot.get.magicDamageOption.isEmpty) {
       throw new InvalidWeaponException("A magical character must have a magical weapon to cast spells")
