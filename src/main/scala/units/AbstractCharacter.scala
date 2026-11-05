@@ -21,11 +21,7 @@ import cl.uchile.dcc.exceptions.InvalidWeaponException
  * @param defense the initial defense points of the character
  * @param weight the weight of the character
  */
-abstract class AbstractCharacter(
-                                  name: String,
-                                  maxHp: Int, defense: Int,
-                                  weight: Int
-                                ) extends AbstractUnit(name, maxHp, defense, weight) with Character {
+abstract class AbstractCharacter(name: String, maxHp: Int, defense: Int, weight: Int) extends AbstractUnit(name, maxHp, defense, weight) with Character {
   private val _inventory: ArrayBuffer[Item] = ArrayBuffer[Item]()
   def inventory: List[Item] = _inventory.toList
 

@@ -15,12 +15,7 @@ import items.weapons.{Bow, Sword, Wand, Weapon}
  * @param weight the weight of the archer
  * @param initialWeaponSlot the weapon initially equipped by the character, if there's any
  */
-class Archer(name: String,
-             maxHp: Int,
-             defense: Int,
-             weight: Int,
-             initialWeaponSlot: Option[Weapon] = None
-            ) extends AbstractCharacter(name, maxHp, defense, weight) {
+class Archer(name: String, maxHp: Int, defense: Int, weight: Int, initialWeaponSlot: Option[Weapon] = None) extends AbstractCharacter(name, maxHp, defense, weight) {
 
   override def equipSword(sword: Sword): Boolean = {
     setWeapon(sword)

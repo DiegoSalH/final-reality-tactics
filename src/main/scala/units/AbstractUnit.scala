@@ -16,10 +16,7 @@ import cl.uchile.dcc.exceptions.{DeadUnitException, DefeatedTargetException}
  * @param _defense the initial defense points of the unit
  * @param weight the weight of the unit
  */
-abstract class AbstractUnit(val name: String,
-                            val maxHp: Int,
-                            protected var _defense: Int,
-                            val weight: Int) extends GameUnit {
+abstract class AbstractUnit(val name: String, val maxHp: Int, protected var _defense: Int, val weight: Int) extends GameUnit {
   private var _hp: Int = maxHp
 
   private var _actions: List[Action] = Nil

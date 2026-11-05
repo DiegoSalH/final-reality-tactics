@@ -18,12 +18,7 @@ import actions.Target
  * @param maxMana the mana points of the white mage
  * @param initialWeaponSlot the weapon initially equipped by the white mage, if there's any
  */
-class WhiteMage(name: String,
-                maxHp: Int,
-                defense: Int,
-                weight: Int,
-                maxMana: Int,
-                initialWeaponSlot: Option[Weapon] = None) extends AbstractMagicUser(name, maxHp, defense, weight, maxMana) {
+class WhiteMage(name: String, maxHp: Int, defense: Int, weight: Int, maxMana: Int, initialWeaponSlot: Option[Weapon] = None) extends AbstractMagicUser(name, maxHp, defense, weight, maxMana) {
 
   override def equipBow(bow: Bow): Boolean = {
     setWeapon(bow)

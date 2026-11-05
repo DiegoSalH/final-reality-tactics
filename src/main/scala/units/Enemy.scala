@@ -15,11 +15,7 @@ import actions.Target
  * @param weight the weight of the enemy
  * @param attack the attack points of the enemy
  */
-class Enemy(name: String,
-            maxHp: Int,
-            defense: Int,
-            weight: Int,
-            val attack: Int) extends AbstractUnit(name, maxHp, defense, weight) {
+class Enemy(name: String, maxHp: Int, defense: Int, weight: Int, val attack: Int) extends AbstractUnit(name, maxHp, defense, weight) {
 
   override def attack(target: Target): Boolean = {
     target.receiveAttack(this.attack)

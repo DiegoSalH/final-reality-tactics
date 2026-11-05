@@ -18,12 +18,7 @@ import cl.uchile.dcc.exceptions.{InsufficientManaException, InvalidWeaponExcepti
  * @param weight the weight of the character
  * @param maxMana the max mana points of the character
  * */
-abstract class AbstractMagicUser(name: String,
-                                 maxHp: Int,
-                                 defense: Int,
-                                 weight: Int,
-                                 val maxMana: Int,
-                                 initialWeaponSlot: Option[Weapon] = None) extends AbstractCharacter(name, maxHp, defense, weight) with MagicUser {
+abstract class AbstractMagicUser(name: String, maxHp: Int, defense: Int, weight: Int, val maxMana: Int, initialWeaponSlot: Option[Weapon] = None) extends AbstractCharacter(name, maxHp, defense, weight) with MagicUser {
   private var _mana: Int = maxMana
   def mana: Int = _mana
 
