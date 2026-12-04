@@ -4,7 +4,8 @@ package units
 import actions.{Action, Target}
 import map.Panel
 
-import cl.uchile.dcc.exceptions.{DeadUnitException, DefeatedTargetException}
+import exceptions.{DeadUnitException, DefeatedTargetException}
+import observer.BaseSubject
 
 /**
  * Base class for all units in the game
@@ -16,7 +17,7 @@ import cl.uchile.dcc.exceptions.{DeadUnitException, DefeatedTargetException}
  * @param _defense the initial defense points of the unit
  * @param weight the weight of the unit
  */
-abstract class AbstractUnit(val name: String, val maxHp: Int, protected var _defense: Int, val weight: Int) extends GameUnit {
+abstract class AbstractUnit(val name: String, val maxHp: Int, protected var _defense: Int, val weight: Int) extends GameUnit with BaseSubject[GameUnit]{
   private var _hp: Int = maxHp
 
   private var _actions: List[Action] = Nil
@@ -58,12 +59,18 @@ abstract class AbstractUnit(val name: String, val maxHp: Int, protected var _def
    * @param amount the amount of health points to remove
    */
   def receiveDamage(amount: Int): Unit = {
+    val wasAlive = _hp > 0
+
     if (amount >= 0) {
       if (_hp - amount < 0) {
         _hp = 0
       } else {
         _hp -= amount
       }
+    }
+
+    if (wasAlive && _hp == 0) {
+      notifyObservers(this)
     }
   }
 

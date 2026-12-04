@@ -3,7 +3,7 @@ package observer
 
 import scala.collection.mutable
 
-class BaseSubject[T] extends Subject[T] {
+trait BaseSubject[T] extends Subject[T] {
   private val observers =
     mutable.LinkedHashSet.empty[Observer[T]]
 

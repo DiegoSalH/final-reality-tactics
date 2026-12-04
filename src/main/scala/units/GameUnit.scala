@@ -3,13 +3,15 @@ package units
 
 import actions.{Source, Target}
 import map.Panel
+import observer.Subject
+
 
 /**
  *  Represent a unit that can participate in the game
  *
  *  A game unit has a name, health points, defense points and weight.
  */
-trait GameUnit extends Source with Target{
+trait GameUnit extends Source with Target with Subject[GameUnit]{
 
   /** Returns the name of this unit */
   def name: String
