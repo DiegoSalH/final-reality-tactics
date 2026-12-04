@@ -3,6 +3,7 @@ package player
 
 import scala.collection.mutable.ArrayBuffer
 import units.GameUnit
+import observer.{Observer, Subject}
 
 /**
  * Represents a player participating in the game
@@ -12,13 +13,21 @@ import units.GameUnit
  *
  * @param initialUnits the units initially controlled by the player
  */
-class Player(initialUnits: List[GameUnit] = List.empty) {
+class Player(initialUnits: List[GameUnit] = List.empty) extends Observer[GameUnit] {
 
   private val _unitList: ArrayBuffer[GameUnit] = ArrayBuffer.from(initialUnits)
+
+  _unitList.foreach(unit => unit.attach(this))
 
   /** Returns an immutable list of the units controlled by the player */
   def unitList: List[GameUnit] = _unitList.toList
 
   /** Returns whether this player has no remaining units  */
   def isDefeated: Boolean = _unitList.isEmpty
+
+  override def update(subject: Subject[GameUnit], event: GameUnit): Unit = {
+    _unitList -= event
+    subject.detach(this)
+  }
+
 }

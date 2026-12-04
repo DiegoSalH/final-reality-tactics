@@ -32,5 +32,39 @@ class PlayerTest extends FunSuite {
   test("A player with units is not defeated") {
     assert(!playerWithUnits.isDefeated)
   }
-    
+
+  test("A player keeps a unit that survives damage") {
+    enemy.receiveDamage(30)
+
+    assertEquals(playerWithUnits.unitList, List(enemy))
+    assert(!playerWithUnits.isDefeated)
+  }
+
+  test("A player removes a defeated unit") {
+    enemy.receiveDamage(100)
+
+    assert(playerWithUnits.unitList.isEmpty)
+    assert(playerWithUnits.isDefeated)
+  }
+
+  test("A player is not defeated while other units remain alive") {
+    val enemy2 = new Enemy("Enemy2",
+      maxHp = 100,
+      defense = 10,
+      weight = 10,
+      attack = 20
+    )
+
+    val player = new Player(List(enemy, enemy2))
+
+    enemy.receiveDamage(100)
+
+    assertEquals(player.unitList, List(enemy2))
+    assert(!player.isDefeated)
+
+    enemy2.receiveDamage(100)
+
+    assert(player.unitList.isEmpty)
+    assert(player.isDefeated)
+  }
 }
