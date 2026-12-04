@@ -4,8 +4,9 @@ package controller
 import combat.TurnScheduler
 import units.GameUnit
 import actions.{Action, Target}
-
-import cl.uchile.dcc.exceptions.ActionException
+import player.Player
+import observer.{Observer, Subject}
+import exceptions.ActionException
 
 /**
  * Coordinates combat turns and action execution.
@@ -17,9 +18,14 @@ import cl.uchile.dcc.exceptions.ActionException
  * @param scheduler the scheduler responsible for managing unit action bars
  * @param actionBarStep the amount added to action bars on each scheduler update
  */
-class GameController(val scheduler: TurnScheduler, val actionBarStep: Double = 1.0) {
+class GameController(val scheduler: TurnScheduler, val actionBarStep: Double = 1.0) extends Observer[Player] {
 
   private var _currentUnit: Option[GameUnit] = None
+  private var _players: List[Player] = Nil
+  private var _gameOver: Boolean = false
+
+  /** Returns whether the game has ended. */
+  def isGameOver: Boolean = _gameOver
 
   /** Returns the unit whose turn is currently active, if any. */
   def currentUnit: Option[GameUnit] = _currentUnit
@@ -92,6 +98,16 @@ class GameController(val scheduler: TurnScheduler, val actionBarStep: Double = 1
   def reset(): Unit = {
     scheduler.units.foreach(unit => scheduler.resetActionBar(unit))
     _currentUnit = None
+  }
+
+  def registerPlayers(player1: Player, player2: Player): Unit = {
+    _players.foreach(player => player.detach(this))
+    _players = List(player1, player2)
+    _players.foreach(player => player.attach(this))
+  }
+
+  override def update(subject: Subject[Player], event: Player): Unit = {
+    _gameOver = true
   }
 
 }

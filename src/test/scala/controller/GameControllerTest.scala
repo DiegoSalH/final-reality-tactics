@@ -6,9 +6,10 @@ import combat.TurnScheduler
 import units.{BlackMage, Enemy, Knight}
 import actions.Attack
 
-import cl.uchile.dcc.actions.spells.Meteorite
-import cl.uchile.dcc.items.weapons.Wand
-import cl.uchile.dcc.map.Panel
+import actions.spells.Meteorite
+import items.weapons.Wand
+import map.Panel
+import player.Player
 
 class GameControllerTest extends FunSuite {
   var turnScheduler: TurnScheduler = _
@@ -299,5 +300,60 @@ class GameControllerTest extends FunSuite {
     assertEquals(gameController.currentUnit, None)
   }
 
+  test("A game starts without being over") {
+    assert(!gameController.isGameOver)
+  }
+
+  test("The controller is notified when a player is defeated") {
+    val enemy1 = new Enemy(
+      "Enemy1", maxHp = 100,
+      defense = 10, weight = 10, attack = 20
+    )
+
+    val enemy2 = new Enemy(
+      "Enemy2", maxHp = 100,
+      defense = 10, weight = 10, attack = 20
+    )
+
+    val player1 = new Player(List(enemy1))
+    val player2 = new Player(List(enemy2))
+
+    gameController.registerPlayers(player1, player2)
+
+    enemy1.receiveDamage(100)
+
+    assert(gameController.isGameOver)
+    assert(!player2.isDefeated)
+  }
+
+  test("The game continues while both players have living units") {
+    val enemy1 = new Enemy(
+      "Enemy1", maxHp = 100,
+      defense = 10, weight = 10, attack = 20
+    )
+
+    val enemy2 = new Enemy(
+      "Enemy2", maxHp = 100,
+      defense = 10, weight = 10, attack = 20
+    )
+
+    val enemy3 = new Enemy(
+      "Enemy3", maxHp = 100,
+      defense = 10, weight = 10, attack = 20
+    )
+
+    val player1 = new Player(List(enemy1, enemy2))
+    val player2 = new Player(List(enemy3))
+
+    gameController.registerPlayers(player1, player2)
+
+    enemy1.receiveDamage(100)
+
+    assert(!gameController.isGameOver)
+
+    enemy3.receiveDamage(100)
+
+    assert(gameController.isGameOver)
+  }
 
 }
