@@ -103,6 +103,7 @@ class GameControllerTest extends FunSuite {
     assertEquals(target.hp, 90)
     assertEquals(turnScheduler.actionBar(attacker), Some(0.0))
     assertEquals(gameController.currentUnit, None)
+    assertEquals(gameController.lastMessage, "Action executed successfully.")
   }
 
   test("A failed action does not end the current turn") {
@@ -246,10 +247,17 @@ class GameControllerTest extends FunSuite {
     turnScheduler.increaseActionBars(10.0)
     gameController.selectNextUnit()
 
+    val player1 = new Player(List(attacker))
+    val player2 = new Player(List(target))
+
+    gameController.registerPlayers(player1, player2)
+    
     val result = gameController.executeAction(attack, target)
     assert(result)
     assertEquals(target.hp, 0)
     assert(!turnScheduler.units.contains(target))
+    assert(gameController.isGameOver)
+    assertEquals(gameController.lastMessage, "Game over!")
   }
 
   test("Units defeated by a meteorite are removed from combat") {

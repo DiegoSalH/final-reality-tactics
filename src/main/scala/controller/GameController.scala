@@ -23,6 +23,9 @@ class GameController(val scheduler: TurnScheduler, val actionBarStep: Double = 1
   private var _currentUnit: Option[GameUnit] = None
   private var _players: List[Player] = Nil
   private var _gameOver: Boolean = false
+  private var _lastMessage: String = ""
+
+  def lastMessage: String = _lastMessage
 
   /** Returns whether the game has ended. */
   def isGameOver: Boolean = _gameOver
@@ -84,6 +87,12 @@ class GameController(val scheduler: TurnScheduler, val actionBarStep: Double = 1
           target.defeatedUnits.foreach(unit => scheduler.removeUnit(unit))
           scheduler.resetActionBar(unit)
           _currentUnit = None
+          if (isGameOver) {
+            _lastMessage = "Game over!"
+          } else {
+            _lastMessage = "Action executed successfully."
+          }
+          println(_lastMessage)
         }
         success
       } catch {
