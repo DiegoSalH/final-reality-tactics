@@ -3,6 +3,7 @@ package player
 
 import units.Enemy
 import munit.FunSuite
+import observer.{Observer, Subject}
 
 class PlayerTest extends FunSuite {
   var player: Player = _
@@ -67,4 +68,53 @@ class PlayerTest extends FunSuite {
     assert(player.unitList.isEmpty)
     assert(player.isDefeated)
   }
+
+  private class TestPlayerObserver extends Observer[Player] {
+
+    var defeatedPlayers: List[Player] = Nil
+
+    override def update(subject: Subject[Player], event: Player): Unit = {
+      defeatedPlayers = defeatedPlayers :+ event
+    }
+  }
+
+  test("A player notifies observers when defeated") {
+    val observer = new TestPlayerObserver
+    playerWithUnits.attach(observer)
+    enemy.receiveDamage(100)
+
+    assertEquals(
+      observer.defeatedPlayers,
+      List(playerWithUnits)
+    )
+  }
+
+  test("A player does not notify while other units remain alive") {
+    val enemy2 = new Enemy("Enemy2",
+      maxHp = 100,
+      defense = 10,
+      weight = 10,
+      attack = 20
+    )
+
+    val player = new Player(List(enemy, enemy2))
+    val observer = new TestPlayerObserver
+
+    player.attach(observer)
+    enemy.receiveDamage(100)
+    assert(observer.defeatedPlayers.isEmpty)
+    enemy2.receiveDamage(100)
+
+    assertEquals(observer.defeatedPlayers, List(player))
+  }
+
+  test("A defeated player does not notify observers again") {
+    val observer = new TestPlayerObserver
+    playerWithUnits.attach(observer)
+    enemy.receiveDamage(100)
+    enemy.receiveDamage(100)
+
+    assertEquals(observer.defeatedPlayers, List(playerWithUnits))
+  }
+
 }
