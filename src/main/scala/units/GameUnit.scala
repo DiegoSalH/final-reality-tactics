@@ -1,7 +1,7 @@
 package cl.uchile.dcc
 package units
 
-import actions.{Source, Target}
+import actions.{Action, Source, Target}
 import map.Panel
 import observer.Subject
 
@@ -18,6 +18,8 @@ trait GameUnit extends Source with Target with Subject[GameUnit]{
 
   /** Returns the current health points of this unit */
   def hp: Int
+
+  def maxHp: Int
 
   /** Returns the current defense points of this unit */
   def defense: Int
@@ -37,4 +39,6 @@ trait GameUnit extends Source with Target with Subject[GameUnit]{
    * @param panel the new panel, or None if the unit is not currently on a panel
    */
   def setCurrentPanel(panel: Option[Panel]): Unit
+
+  def addAction(action: Action): Unit
 }
