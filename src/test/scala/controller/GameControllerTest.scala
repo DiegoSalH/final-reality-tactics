@@ -317,13 +317,19 @@ class GameControllerTest extends FunSuite {
 
   test("The controller is notified when a player is defeated") {
     val enemy1 = new Enemy(
-      "Enemy1", maxHp = 100,
-      defense = 10, weight = 10, attack = 20
+      "Enemy1",
+      maxHp = 100,
+      defense = 10,
+      weight = 10,
+      attack = 20
     )
 
     val enemy2 = new Enemy(
-      "Enemy2", maxHp = 100,
-      defense = 10, weight = 10, attack = 20
+      "Enemy2",
+      maxHp = 100,
+      defense = 10,
+      weight = 10,
+      attack = 20
     )
 
     val player1 = new Player(List(enemy1))
@@ -339,18 +345,27 @@ class GameControllerTest extends FunSuite {
 
   test("The game continues while both players have living units") {
     val enemy1 = new Enemy(
-      "Enemy1", maxHp = 100,
-      defense = 10, weight = 10, attack = 20
+      "Enemy1",
+      maxHp = 100,
+      defense = 10,
+      weight = 10,
+      attack = 20
     )
 
     val enemy2 = new Enemy(
-      "Enemy2", maxHp = 100,
-      defense = 10, weight = 10, attack = 20
+      "Enemy2",
+      maxHp = 100,
+      defense = 10,
+      weight = 10,
+      attack = 20
     )
 
     val enemy3 = new Enemy(
-      "Enemy3", maxHp = 100,
-      defense = 10, weight = 10, attack = 20
+      "Enemy3",
+      maxHp = 100,
+      defense = 10,
+      weight = 10,
+      attack = 20
     )
 
     val player1 = new Player(List(enemy1, enemy2))
@@ -369,13 +384,19 @@ class GameControllerTest extends FunSuite {
 
   test("Actions cannot be executed after the game is over") {
     val attacker = new Enemy(
-      "Attacker", maxHp = 100,
-      defense = 10, weight = 10, attack = 20
+      "Attacker",
+      maxHp = 100,
+      defense = 10,
+      weight = 10,
+      attack = 20
     )
 
     val target = new Enemy(
-      "Target", maxHp = 100,
-      defense = 10, weight = 10, attack = 20
+      "Target",
+      maxHp = 100,
+      defense = 10,
+      weight = 10,
+      attack = 20
     )
 
     val player1 = new Player(List(attacker))
@@ -402,5 +423,73 @@ class GameControllerTest extends FunSuite {
 
     assert(!result)
     assertEquals(attacker.currentPanel, Some(origin))
+  }
+
+  test("Resetting action bars does not reopen a finished game") {
+    val enemy1 = new Enemy(
+      "Enemy1",
+      maxHp = 100,
+      defense = 10,
+      weight = 10,
+      attack = 20
+    )
+
+    val enemy2 = new Enemy(
+      "Enemy2",
+      maxHp = 100,
+      defense = 10,
+      weight = 10,
+      attack = 20
+    )
+
+    val player1 = new Player(List(enemy1))
+    val player2 = new Player(List(enemy2))
+    gameController.registerPlayers(player1, player2)
+    turnScheduler.addUnit(enemy1)
+    gameController.selectNextUnit()
+    enemy2.receiveDamage(100)
+    assert(gameController.isGameOver)
+    gameController.reset()
+    assert(gameController.isGameOver)
+    assertEquals(gameController.currentUnit, None)
+    assertEquals(turnScheduler.actionBar(enemy1), Some(0.0))
+
+  }
+
+  test("The controller stops observing previously registered players") {
+    val enemy1 = new Enemy(
+      "Enemy1", maxHp = 100,
+      defense = 10, weight = 10, attack = 20
+    )
+
+    val enemy2 = new Enemy(
+      "Enemy2", maxHp = 100,
+      defense = 10, weight = 10, attack = 20
+    )
+
+    val enemy3 = new Enemy(
+      "Enemy3", maxHp = 100,
+      defense = 10, weight = 10, attack = 20
+    )
+
+    val enemy4 = new Enemy(
+      "Enemy4", maxHp = 100,
+      defense = 10, weight = 10, attack = 20
+    )
+
+    gameController.registerPlayers(
+      new Player(List(enemy1)),
+      new Player(List(enemy2))
+    )
+
+    gameController.registerPlayers(
+      new Player(List(enemy3)),
+      new Player(List(enemy4))
+    )
+
+    enemy1.receiveDamage(100)
+    assert(!gameController.isGameOver)
+    enemy3.receiveDamage(100)
+    assert(gameController.isGameOver)
   }
 }
