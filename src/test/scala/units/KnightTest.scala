@@ -3,6 +3,7 @@ package units
 
 import munit.FunSuite
 import items.weapons.Sword
+import items.potions.HealingPotion
 
 class KnightTest extends FunSuite {
   var knight: Knight = _
@@ -102,5 +103,29 @@ class KnightTest extends FunSuite {
     assertEquals(knight.actionBarMax, 25.0)
   }
 
+  test("A character can add a weapon to its inventory") {
+    knight.addItem(sword)
+    assertEquals(knight.inventory, List(sword))
+  }
 
+  test("A character can add a potion to its inventory") {
+    val potion = new HealingPotion("Healing Potion")
+    knight.addItem(potion)
+
+    assertEquals(knight.inventory, List(potion))
+  }
+
+  test("A character can hold multiple items in its inventory") {
+    val potion = new HealingPotion("Healing Potion")
+    knight.addItem(sword)
+    knight.addItem(potion)
+
+    assertEquals(knight.inventory, List(sword, potion))
+  }
+
+  test("Adding a weapon to the inventory does not equip it") {
+    knight.addItem(sword)
+
+    assertEquals(knight.weaponSlot, None)
+  }
 }

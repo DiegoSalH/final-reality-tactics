@@ -23,4 +23,6 @@ trait Character extends GameUnit {
 
   /** Return an immutable list containing the items in this character inventory */
   def inventory: List[Item]
+
+  def addItem(item: Item): Unit
 }

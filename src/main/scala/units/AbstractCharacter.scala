@@ -25,6 +25,10 @@ abstract class AbstractCharacter(name: String, maxHp: Int, defense: Int, weight:
   private val _inventory: ArrayBuffer[Item] = ArrayBuffer[Item]()
   def inventory: List[Item] = _inventory.toList
 
+  override def addItem(item: Item): Unit = {
+    _inventory += item
+  }
+
   override def actionBarMax: Double = {
     weight + weaponSlot.map(_.weight * 0.5).getOrElse(0.0)
   }
