@@ -40,7 +40,7 @@ class GameController(val scheduler: TurnScheduler, val actionBarStep: Double = 1
    * Action bars are increased until at least one unit is ready.
    */
   def selectNextUnit(): Unit = {
-    if (scheduler.units.isEmpty) {
+    if (isGameOver || scheduler.units.isEmpty) {
       _currentUnit = None
     } else {
       while (scheduler.nextUnit.isEmpty) {
@@ -75,6 +75,9 @@ class GameController(val scheduler: TurnScheduler, val actionBarStep: Double = 1
    * @return true if the action succeeds, false otherwise
    */
   def executeAction(action: Action, target: Target): Boolean = {
+    if (isGameOver) {
+      return false
+    }
     if (_currentUnit.isEmpty) {
       false
     } else {

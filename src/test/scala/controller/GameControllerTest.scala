@@ -4,7 +4,7 @@ package controller
 import munit.FunSuite
 import combat.TurnScheduler
 import units.{BlackMage, Enemy, Knight}
-import actions.Attack
+import actions.{Attack, Move}
 
 import actions.spells.Meteorite
 import items.weapons.Wand
@@ -258,6 +258,9 @@ class GameControllerTest extends FunSuite {
     assert(!turnScheduler.units.contains(target))
     assert(gameController.isGameOver)
     assertEquals(gameController.lastMessage, "Game over!")
+
+    gameController.selectNextUnit()
+    assertEquals(gameController.currentUnit, None)
   }
 
   test("Units defeated by a meteorite are removed from combat") {
@@ -364,4 +367,40 @@ class GameControllerTest extends FunSuite {
     assert(gameController.isGameOver)
   }
 
+  test("Actions cannot be executed after the game is over") {
+    val attacker = new Enemy(
+      "Attacker", maxHp = 100,
+      defense = 10, weight = 10, attack = 20
+    )
+
+    val target = new Enemy(
+      "Target", maxHp = 100,
+      defense = 10, weight = 10, attack = 20
+    )
+
+    val player1 = new Player(List(attacker))
+    val player2 = new Player(List(target))
+
+    gameController.registerPlayers(player1, player2)
+    turnScheduler.addUnit(attacker)
+    gameController.selectNextUnit()
+    assertEquals(gameController.currentUnit, Some(attacker))
+    val origin = new Panel(0, 0)
+    val destination = new Panel(0, 1)
+
+    origin.addNeighbor(destination)
+    origin.addUnit(attacker)
+    attacker.setCurrentPanel(Some(origin))
+
+    val move = new Move("Move")
+    attacker.addAction(move)
+
+    target.receiveDamage(100)
+    assert(gameController.isGameOver)
+
+    val result = gameController.executeAction(move, destination)
+
+    assert(!result)
+    assertEquals(attacker.currentPanel, Some(origin))
+  }
 }
