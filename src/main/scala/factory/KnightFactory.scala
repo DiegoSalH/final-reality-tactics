@@ -3,7 +3,6 @@ package factory
 
 import units.{Character, Knight}
 import scala.util.Random
-import actions.{Attack, Move, EquipWeapon, ConsumePotion}
 
 class KnightFactory(random: Random) extends AbstractCharacterFactory(random) {
 
