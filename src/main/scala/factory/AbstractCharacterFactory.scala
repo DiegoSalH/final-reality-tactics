@@ -11,6 +11,8 @@ abstract class AbstractCharacterFactory(random: Random) extends CharacterFactory
   protected def potionFactories: List[PotionFactory]
   protected def createBaseCharacter(name: String): Character
 
+  protected def addSpecialActions(character: Character): Unit = {}
+
   override def createCharacter(name: String): Character = {
     val character = createBaseCharacter(name)
     val weaponFactory = weaponFactories(random.nextInt(weaponFactories.size))
@@ -30,6 +32,7 @@ abstract class AbstractCharacterFactory(random: Random) extends CharacterFactory
     character.addAction(new EquipWeapon("Equip Weapon", List(weapon)))
     character.addAction(new ConsumePotion("Consume Potion", potions))
 
+    addSpecialActions(character)
     character
   }
 }
