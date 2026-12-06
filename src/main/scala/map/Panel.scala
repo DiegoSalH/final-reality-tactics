@@ -38,10 +38,22 @@ class Panel(val x: Int, val y: Int) extends Target{
     _units += unit
   }
 
+  /**
+   * Removes a unit from this panel.
+   *
+   * @param unit the unit to remove
+   */
   def removeUnit(unit: GameUnit): Unit = {
     _units -= unit
   }
 
+  /**
+   * Determines whether another panel is orthogonally adjacent
+   * to this panel.
+   *
+   * @param other the panel to check
+   * @return true if the panels are adjacent, false otherwise
+   */
   private def isAdjacent(other: Panel): Boolean = {
     val xDistance = math.abs(x - other.x)
     val yDistance = math.abs(y - other.y)
@@ -67,6 +79,16 @@ class Panel(val x: Int, val y: Int) extends Target{
     }
   }
 
+  /**
+   * Attempts to move a unit from its current panel to this panel.
+   *
+   * Updates both panels and the unit's current panel reference
+   * when the movement succeeds.
+   *
+   * @param source the unit attempting to move
+   * @return true if the movement succeeds, false if the unit has no current panel
+   * @throws InvalidMovementException if this panel is not adjacent to the origin
+   */
   override def receiveMove(source: GameUnit): Boolean = {
     if (source.currentPanel.isEmpty) {
       false
@@ -83,11 +105,22 @@ class Panel(val x: Int, val y: Int) extends Target{
     }
   }
 
+  /**
+   * Applies meteorite damage to all living units located on this panel.
+   *
+   * @param damage the magical damage applied to each living unit
+   * @return true after applying the spell's effect
+   */
   override def receiveMeteorite(damage: Int): Boolean = {
     units.filter(_.hp > 0).foreach(_.receiveMeteorite(damage))
     true
   }
 
+  /**
+   * Returns all defeated units currently located on this panel.
+   *
+   * @return the list of units whose health points have reached zero
+   */
   override def defeatedUnits: List[GameUnit] = {
     units.flatMap(_.defeatedUnit) //flatMap le quita los Some y los None
   }
