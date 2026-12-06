@@ -150,4 +150,15 @@ class MeteoriteTest extends FunSuite {
     assertEquals(aliveEnemy.hp, 80)
     assertEquals(blackMage.mana, 50)
   }
+
+  test("Meteorite cannot target an individual unit") {
+    val enemy = new Enemy("Enemy", 100, 10, 10, 20)
+
+    blackMage.equipWeapon(wand)
+    blackMage.addAction(meteorite)
+
+    assert(!blackMage.doAction(meteorite, enemy))
+    assertEquals(enemy.hp, 100)
+    assertEquals(blackMage.mana, 100)
+  }
 }

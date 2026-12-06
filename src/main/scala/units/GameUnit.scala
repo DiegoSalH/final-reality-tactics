@@ -48,4 +48,12 @@ trait GameUnit extends Source with Target with Subject[GameUnit]{
    * @param action the action to add
    */
   def addAction(action: Action): Unit
+
+  /**
+   * Receives damage from a meteorite affecting the unit's panel.
+   *
+   * @param damage the magical damage to receive
+   * @return true if the damage is received successfully
+   */
+  def receiveMeteoriteDamage(damage: Int): Boolean
 }

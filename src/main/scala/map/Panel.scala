@@ -112,7 +112,7 @@ class Panel(val x: Int, val y: Int) extends Target{
    * @return true after applying the spell's effect
    */
   override def receiveMeteorite(damage: Int): Boolean = {
-    units.filter(_.hp > 0).foreach(_.receiveMeteorite(damage))
+    units.filter(_.hp > 0).foreach(_.receiveMeteoriteDamage(damage))
     true
   }
 

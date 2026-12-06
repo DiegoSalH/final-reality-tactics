@@ -172,7 +172,7 @@ abstract class AbstractUnit(val name: String, val maxHp: Int, protected var _def
    * @return true if the spell is received successfully
    * @throws DefeatedTargetException if this unit is defeated
    */
-  override def receiveMeteorite(damage: Int): Boolean = {
+  override def receiveMeteoriteDamage(damage: Int): Boolean = {
     validateCanReceiveAction()
     receiveDamage(damage)
     true
