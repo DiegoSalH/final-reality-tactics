@@ -252,7 +252,11 @@ class GameControllerTest extends FunSuite {
     val player2 = new Player(List(target))
 
     gameController.registerPlayers(player1, player2)
-    
+
+    val panel = new Panel(0, 0)
+    panel.addUnit(target)
+    target.setCurrentPanel(Some(panel))
+
     val result = gameController.executeAction(attack, target)
     assert(result)
     assertEquals(target.hp, 0)
@@ -262,6 +266,8 @@ class GameControllerTest extends FunSuite {
 
     gameController.selectNextUnit()
     assertEquals(gameController.currentUnit, None)
+    assert(!panel.units.contains(target))
+    assertEquals(target.currentPanel, None)
   }
 
   test("Units defeated by a meteorite are removed from combat") {
@@ -291,6 +297,7 @@ class GameControllerTest extends FunSuite {
 
     val panel = new Panel(0,0)
     panel.addUnit(enemy)
+    enemy.setCurrentPanel(Some(panel))
     val meteorite = new Meteorite("Meteorite")
     blackMage.equipWeapon(wand)
     blackMage.addAction(meteorite)
@@ -304,7 +311,8 @@ class GameControllerTest extends FunSuite {
     assert(result)
     assertEquals(enemy.hp, 0)
     assert(!turnScheduler.units.contains(enemy))
-
+    assert(!panel.units.contains(enemy))
+    assertEquals(enemy.currentPanel, None)
   }
 
   test("The controller cannot select a unit when the scheduler is empty") {
