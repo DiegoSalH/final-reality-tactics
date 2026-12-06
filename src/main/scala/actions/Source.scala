@@ -88,6 +88,14 @@ trait Source {
     throw new InvalidWeaponException(s"$name cannot equip Staff")
   }
 
+  /**
+   * Attempts to consume a potion from the source's inventory.
+   *
+   * Unsupported sources return false by default.
+   *
+   * @param potion the potion to consume
+   * @return true if the potion is consumed successfully, false otherwise
+   */
   def consumePotion(potion: Potion): Boolean = false
 
   /** Attempts to consume the given healing potion. */
@@ -114,5 +122,13 @@ trait Source {
   /** Attempts to cast Purify on the given target. */
   def castPurify(target: Target): Boolean = false
 
+  /**
+   * Attempts to equip a weapon from the source's inventory.
+   *
+   * Unsupported sources return false by default.
+   *
+   * @param weapon the weapon to equip
+   * @return true if the weapon is equipped successfully, false otherwise
+   */
   def equipInventoryWeapon(weapon: Weapon): Boolean = false
 }
