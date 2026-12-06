@@ -18,6 +18,12 @@ import actions.Source
  */
 class Staff(name: String, damage: Int, weight: Int, owner:Option[Character], magicDamage: Int) extends AbstractMagicWeapon(name, damage, weight, owner, magicDamage) {
 
+  /**
+   * Delegates the staff equip operation to the source through double dispatch.
+   *
+   * @param source the entity attempting to equip the staff
+   * @return true if the staff is equipped successfully, false otherwise
+   */
   override def receiveEquip(source: Source): Boolean = {
     source.equipStaff(this)
   }

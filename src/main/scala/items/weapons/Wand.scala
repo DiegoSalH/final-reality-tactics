@@ -18,6 +18,12 @@ import actions.Source
  */
 class Wand(name: String, damage: Int, weight: Int, owner:Option[Character], magicDamage: Int) extends AbstractMagicWeapon(name, damage, weight, owner, magicDamage) {
 
+  /**
+   * Delegates the wand equip operation to the source through double dispatch.
+   *
+   * @param source the entity attempting to equip the wand
+   * @return true if the wand is equipped successfully, false otherwise
+   */
   override def receiveEquip(source: Source): Boolean = {
     source.equipWand(this)
   }

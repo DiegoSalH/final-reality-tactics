@@ -15,6 +15,12 @@ import actions.Source
  */
 class Bow(name: String, damage: Int, weight: Int, owner:Option[Character]) extends AbstractWeapon(name, damage, weight, owner) {
 
+  /**
+   * Delegates the bow equip operation to the source through double dispatch.
+   *
+   * @param source the entity attempting to equip the bow
+   * @return true if the bow is equipped successfully, false otherwise
+   */
   override def receiveEquip(source: Source): Boolean = {
     source.equipBow(this)
   }
