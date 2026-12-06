@@ -7,6 +7,16 @@ import actions.{Action, Target}
 import player.Player
 import observer.{Observer, Subject}
 import exceptions.ActionException
+import factory.{
+  CharacterFactory,
+  KnightFactory,
+  ArcherFactory,
+  ThiefFactory,
+  BlackMageFactory,
+  WhiteMageFactory
+}
+import scala.util.Random
+
 
 /**
  * Coordinates combat turns and action execution.
@@ -24,6 +34,8 @@ class GameController(val scheduler: TurnScheduler, val actionBarStep: Double = 1
   private var _players: List[Player] = Nil
   private var _gameOver: Boolean = false
   private var _lastMessage: String = ""
+
+  def players: List[Player] = _players
 
   def lastMessage: String = _lastMessage
 
@@ -122,4 +134,30 @@ class GameController(val scheduler: TurnScheduler, val actionBarStep: Double = 1
     _gameOver = true
   }
 
+  private def createPlayer(playerNumber: Int, unitsPerPlayer: Int, factories:List[CharacterFactory], random:Random): Player = {
+    val units = (for (i <- 1 to unitsPerPlayer) yield {
+      val factory = factories(random.nextInt(factories.size))
+      factory.createCharacter(s"Player $playerNumber - Character $i")
+    }).toList
+    new Player(units)
+  }
+
+  def initializeGame(unitsPerPlayer: Int, random: Random = new Random()): Unit = {
+    require(unitsPerPlayer > 0) //para lanzar una excepcion en el caso de que no sea mayor a 0
+    val factories: List[CharacterFactory] = List(
+      new KnightFactory(random),
+      new ArcherFactory(random),
+      new ThiefFactory(random),
+      new BlackMageFactory(random),
+      new WhiteMageFactory(random)
+    )
+    val player1 = createPlayer(1, unitsPerPlayer, factories, random)
+    val player2 = createPlayer(2, unitsPerPlayer, factories, random)
+    scheduler.units.foreach(unit => scheduler.removeUnit(unit))
+    _currentUnit = None
+    _gameOver = false
+    _lastMessage = ""
+    registerPlayers(player1, player2)
+    _players.foreach(player => player.unitList.foreach(unit => scheduler.addUnit(unit)))
+  }
 }

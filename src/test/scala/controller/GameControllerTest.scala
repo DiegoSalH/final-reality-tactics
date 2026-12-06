@@ -10,6 +10,7 @@ import actions.spells.Meteorite
 import items.weapons.Wand
 import map.Panel
 import player.Player
+import scala.util.Random
 
 class GameControllerTest extends FunSuite {
   var turnScheduler: TurnScheduler = _
@@ -481,15 +482,104 @@ class GameControllerTest extends FunSuite {
       new Player(List(enemy1)),
       new Player(List(enemy2))
     )
-
     gameController.registerPlayers(
       new Player(List(enemy3)),
       new Player(List(enemy4))
     )
-
     enemy1.receiveDamage(100)
     assert(!gameController.isGameOver)
     enemy3.receiveDamage(100)
     assert(gameController.isGameOver)
   }
+
+  test("The controller initializes two players with random characters") {
+    gameController.initializeGame(3, new Random(42))
+
+    assertEquals(gameController.players.size, 2)
+    assertEquals(gameController.players.head.unitList.size, 3)
+    assertEquals(gameController.players(1).unitList.size, 3)
+    assert(!gameController.isGameOver)
+  }
+
+  test("All generated units are registered in the scheduler") {
+    gameController.initializeGame(3, new Random(42))
+    val units = gameController.players.flatMap(_.unitList)
+
+    assertEquals(turnScheduler.units.size, 6)
+    assertEquals(turnScheduler.units.toSet, units.toSet)
+
+    units.foreach(unit =>
+      assertEquals(turnScheduler.actionBar(unit), Some(0.0))
+    )
+  }
+
+  test("The generated units have initial actions") {
+    gameController.initializeGame(3, new Random(42))
+    val units = turnScheduler.units
+    units.foreach(unit => {
+      assert(unit.findAction("Attack").isDefined)
+      assert(unit.findAction("Move").isDefined)
+      assertEquals(unit.hp, unit.maxHp)
+    })
+  }
+
+  test("The controller can select a unit after initializing the game") {
+    gameController.initializeGame(3, new Random(42))
+    gameController.selectNextUnit()
+    assert(gameController.currentUnit.isDefined)
+    assert(turnScheduler.units.contains(
+      gameController.currentUnit.get
+    ))
+  }
+
+  test("The controller cannot initialize a game with empty players") {
+    intercept[IllegalArgumentException] {
+      gameController.initializeGame(0, new Random(42))
+    }
+  }
+
+  test("The controller cannot initialize a game with negative units") {
+    intercept[IllegalArgumentException] {
+      gameController.initializeGame(-1, new Random(42))
+    }
+  }
+
+  test("Initializing a new game removes previous units") {
+    gameController.initializeGame(3, new Random(42))
+
+    val previousUnits = turnScheduler.units
+
+    gameController.initializeGame(2, new Random(10))
+
+    assertEquals(turnScheduler.units.size, 4)
+
+    previousUnits.foreach(unit =>
+      assert(!turnScheduler.units.contains(unit))
+    )
+  }
+
+  test("The controller can initialize a new game after game over") {
+    gameController.initializeGame(3, new Random(42))
+    val player = gameController.players.head
+    player.unitList.foreach(unit =>
+      unit.receiveAttack(unit.hp + unit.defense)
+    )
+    assert(gameController.isGameOver)
+    gameController.initializeGame(3, new Random(10))
+    assert(!gameController.isGameOver)
+    assertEquals(gameController.currentUnit, None)
+    assertEquals(gameController.lastMessage, "")
+    assertEquals(turnScheduler.units.size, 6)
+  }
+
+  test("Previous players cannot finish a newly initialized game") {
+    gameController.initializeGame(3, new Random(42))
+    val previousPlayer = gameController.players.head
+    gameController.initializeGame(3, new Random(10))
+    previousPlayer.unitList.foreach(unit =>
+      unit.receiveAttack(unit.hp + unit.defense)
+    )
+    assert(!gameController.isGameOver)
+  }
+
 }
