@@ -13,6 +13,9 @@ import items.potions.Potion
  */
 class ConsumePotion(val name: String, val items: List[Potion]) extends Action {
   override def execute(source: Source, target: Target): Boolean = {
-    target.receiveConsume(source)
+    items.find(potion => potion eq target) match {
+      case Some(potion) => source.consumePotion(potion)
+      case None => false
+    }
   }
 }

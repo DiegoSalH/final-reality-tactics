@@ -67,6 +67,7 @@ class PurifyTest extends FunSuite {
 
     val potion = new MagicStrengthPotion("Magic Strength Potion")
     val consume = new ConsumePotion("Consume potion", List(potion))
+    whiteMage.addItem(potion)
     whiteMage.addAction(consume)
     whiteMage.doAction(consume, potion)
     assert(whiteMage.magicStrengthActive)

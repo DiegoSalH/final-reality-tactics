@@ -6,7 +6,7 @@ import items.Item
 import items.weapons.Weapon
 
 import cl.uchile.dcc.actions.Target
-import items.potions.{FortressPotion, HealingPotion}
+import items.potions.{Potion, FortressPotion, HealingPotion}
 
 import cl.uchile.dcc.exceptions.InvalidWeaponException
 
@@ -27,6 +27,17 @@ abstract class AbstractCharacter(name: String, maxHp: Int, defense: Int, weight:
 
   override def addItem(item: Item): Unit = {
     _inventory += item
+  }
+
+  override def consumePotion(potion: Potion): Boolean = {
+    if (!_inventory.contains(potion)) {
+      false
+    } else if (potion.receiveConsume(this)) {
+      _inventory -= potion
+      true
+    } else {
+      false
+    }
   }
 
   override def actionBarMax: Double = {

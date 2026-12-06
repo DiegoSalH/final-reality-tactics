@@ -2,7 +2,7 @@ package cl.uchile.dcc
 package actions
 
 import items.weapons.{Bow, Dagger, Staff, Sword, Wand}
-import items.potions.{FortressPotion, HealingPotion, MagicStrengthPotion, ManaPotion}
+import items.potions.{Potion, FortressPotion, HealingPotion, MagicStrengthPotion, ManaPotion}
 
 import cl.uchile.dcc.exceptions.InvalidWeaponException
 
@@ -87,6 +87,8 @@ trait Source {
   def equipStaff(staff: Staff): Boolean = {
     throw new InvalidWeaponException(s"$name cannot equip Staff")
   }
+
+  def consumePotion(potion: Potion): Boolean = false
 
   /** Attempts to consume the given healing potion. */
   def consumeHealingPotion(potion: HealingPotion): Boolean = false

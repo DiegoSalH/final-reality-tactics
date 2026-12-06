@@ -92,6 +92,7 @@ class MeteoriteTest extends FunSuite {
     blackMage.equipWeapon(wand)
     val potion = new MagicStrengthPotion("Magic Strength Potion")
     val consume = new ConsumePotion("Consume potion", List(potion))
+    blackMage.addItem(potion)
     blackMage.addAction(consume)
     blackMage.doAction(consume, potion)
 

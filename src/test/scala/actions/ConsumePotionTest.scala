@@ -38,7 +38,7 @@ class ConsumePotionTest extends FunSuite {
   test("A knight can consume a healing potion") {
     val potion = new HealingPotion("Healing Potion")
     val consume = new ConsumePotion("Consume potion", List(potion))
-
+    knight.addItem(potion)
     knight.addAction(consume)
     val result = knight.doAction(consume, potion)
     assert(result)
@@ -47,7 +47,7 @@ class ConsumePotionTest extends FunSuite {
   test("A knight cannot consume a mana potion") {
     val potion = new ManaPotion("Mana Potion")
     val consume = new ConsumePotion("Consume potion", List(potion))
-
+    knight.addItem(potion)
     knight.addAction(consume)
     val result = knight.doAction(consume, potion)
     assert(!result)
@@ -58,7 +58,7 @@ class ConsumePotionTest extends FunSuite {
 
     val potion = new ManaPotion("Mana Potion")
     val consume = new ConsumePotion("Consume potion", List(potion))
-
+    blackMage.addItem(potion)
     blackMage.addAction(consume)
     val result = blackMage.doAction(consume, potion)
     assert(result)
@@ -69,6 +69,7 @@ class ConsumePotionTest extends FunSuite {
     knight.receiveDamage(50)
     val potion = new HealingPotion("Healing Potion")
     val consume = new ConsumePotion("Consume potion", List(potion))
+    knight.addItem(potion)
     knight.addAction(consume)
     val result = knight.doAction(consume, potion)
     assert(result)
@@ -78,6 +79,7 @@ class ConsumePotionTest extends FunSuite {
   test("A knight can use a fortress potion") {
     val potion = new FortressPotion("Fortress Potion")
     val consume = new ConsumePotion("Consume Potion", List(potion))
+    knight.addItem(potion)
     knight.addAction(consume)
     val result = knight.doAction(consume, potion)
 
@@ -88,8 +90,9 @@ class ConsumePotionTest extends FunSuite {
   test("A black mage can use a magic strength potion") {
     val potion = new MagicStrengthPotion("Magic Strength Potion")
     val consume = new ConsumePotion("Consume potion", List(potion))
-
+    blackMage.addItem(potion)
     blackMage.addAction(consume)
+
     val result = blackMage.doAction(consume, potion)
     assert(result)
     assert(blackMage.magicStrengthActive)
@@ -98,9 +101,60 @@ class ConsumePotionTest extends FunSuite {
   test("A knight cannot use a magic strength potion") {
     val potion = new MagicStrengthPotion("Magic Strength Potion")
     val consume = new ConsumePotion("Consume potion", List(potion))
+    knight.addItem(potion)
     knight.addAction(consume)
+
     val result = knight.doAction(consume, potion)
     assert(!result)
+  }
+
+  test("A consumed potion is removed from the inventory") {
+    val potion = new HealingPotion("Healing Potion")
+    val consume = new ConsumePotion("Consume Potion", List(potion))
+    knight.addItem(potion)
+    knight.addAction(consume)
+    knight.receiveDamage(50)
+    assert(knight.doAction(consume, potion))
+    assertEquals(knight.hp, 70)
+    assert(knight.inventory.isEmpty)
+  }
+
+  test("A potion cannot be consumed twice") {
+    val potion = new HealingPotion("Healing Potion")
+    val consume = new ConsumePotion("Consume Potion", List(potion))
+    knight.addItem(potion)
+    knight.addAction(consume)
+    knight.receiveDamage(50)
+    assert(knight.doAction(consume, potion))
+    assert(!knight.doAction(consume, potion))
+    assertEquals(knight.hp, 70)
+  }
+
+  test("A character cannot consume a potion outside its inventory") {
+    val potion = new HealingPotion("Healing Potion")
+    val consume = new ConsumePotion("Consume Potion", List(potion))
+    knight.addAction(consume)
+    knight.receiveDamage(50)
+    assert(!knight.doAction(consume, potion))
+    assertEquals(knight.hp, 50)
+  }
+
+  test("A character cannot consume an unavailable potion") {
+    val potion = new HealingPotion("Healing Potion")
+    val consume = new ConsumePotion("Consume Potion", List.empty)
+    knight.addItem(potion)
+    knight.addAction(consume)
+    assert(!knight.doAction(consume, potion))
+    assert(knight.inventory.contains(potion))
+  }
+
+  test("An incompatible potion is not removed from the inventory") {
+    val potion = new ManaPotion("Mana Potion")
+    val consume = new ConsumePotion("Consume Potion", List(potion))
+    knight.addItem(potion)
+    knight.addAction(consume)
+    assert(!knight.doAction(consume, potion))
+    assert(knight.inventory.contains(potion))
   }
 
 }
