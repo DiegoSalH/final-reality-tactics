@@ -17,4 +17,7 @@ trait Action {
    * @return true if the action was successfully performed, false otherwise
    */
   def execute(source: Source, target: Target): Boolean = false
+
+  /** Returns whether this action requires a target from the opposing team. */
+  def requiresEnemyTarget: Boolean = false
 }

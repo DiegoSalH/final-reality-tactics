@@ -112,7 +112,9 @@ class GameController(val scheduler: TurnScheduler, val actionBarStep: Double = 1
       false
     } else {
       val unit = _currentUnit.get
-
+      if (action.requiresEnemyTarget && !isEnemyTarget(unit, target)) {
+        return false
+      }
       try {
         val success = unit.doAction(action, target)
 
@@ -150,6 +152,21 @@ class GameController(val scheduler: TurnScheduler, val actionBarStep: Double = 1
   def reset(): Unit = {
     scheduler.units.foreach(unit => scheduler.resetActionBar(unit))
     _currentUnit = None
+  }
+
+  /**
+   * Determines whether the source and target belong to opposing players.
+   *
+   * @param source the unit performing the action
+   * @param target the selected target
+   * @return true if both entities belong to different registered players
+   */
+  private def isEnemyTarget(source: GameUnit, target: Target): Boolean = {
+    val sourcePlayer = _players.find(_.unitList.contains(source))
+    val targetPlayer = _players.find(player =>
+      player.unitList.exists(unit => unit eq target)
+    )
+    sourcePlayer.isDefined && targetPlayer.isDefined && sourcePlayer != targetPlayer
   }
 
   /**

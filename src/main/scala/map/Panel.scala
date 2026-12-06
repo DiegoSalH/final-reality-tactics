@@ -122,6 +122,6 @@ class Panel(val x: Int, val y: Int) extends Target{
    * @return the list of units whose health points have reached zero
    */
   override def defeatedUnits: List[GameUnit] = {
-    units.flatMap(_.defeatedUnit) //flatMap le quita los Some y los None
+    units.flatMap(_.defeatedUnit)
   }
 }

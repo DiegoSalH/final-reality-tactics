@@ -18,4 +18,7 @@ class Attack(val name: String) extends Action {
   override def execute(source: Source, target: Target): Boolean = {
     source.attack(target)
   }
+
+  /** Returns true because attacks must target opposing units. */
+  override def requiresEnemyTarget: Boolean = true
 }

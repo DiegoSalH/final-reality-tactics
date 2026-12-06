@@ -98,6 +98,11 @@ class GameControllerTest extends FunSuite {
     turnScheduler.addUnit(attacker)
     turnScheduler.increaseActionBars(10.0)
     gameController.selectNextUnit()
+
+    gameController.registerPlayers(
+      new Player(List(attacker)),
+      new Player(List(target))
+    )
     val result = gameController.executeAction(attack, target)
 
     assert(result)
@@ -129,6 +134,10 @@ class GameControllerTest extends FunSuite {
     turnScheduler.increaseActionBars(10.0)
     gameController.selectNextUnit()
 
+    gameController.registerPlayers(
+      new Player(List(knight)),
+      new Player(List(enemy))
+    )
     val result = gameController.executeAction(attack, enemy)
 
     assert(!result)
@@ -617,5 +626,74 @@ class GameControllerTest extends FunSuite {
     assertEquals(unit.currentPanel, Some(destination))
     assert(!origin.units.contains(unit))
     assert(destination.units.contains(unit))
+  }
+
+  test("A unit cannot attack a teammate") {
+    val attacker = new Enemy("Attacker", 100, 10, 5, 30)
+    val teammate = new Enemy("Teammate", 100, 10, 10, 20)
+    val opponent = new Enemy("Opponent", 100, 10, 10, 20)
+
+    gameController.registerPlayers(
+      new Player(List(attacker, teammate)),
+      new Player(List(opponent))
+    )
+
+    val attack = new Attack("Attack")
+    attacker.addAction(attack)
+
+    turnScheduler.addUnit(attacker)
+    turnScheduler.addUnit(teammate)
+    turnScheduler.addUnit(opponent)
+
+    gameController.selectNextUnit()
+
+    assert(!gameController.executeAction(attack, teammate))
+    assertEquals(teammate.hp, 100)
+    assertEquals(gameController.currentUnit, Some(attacker))
+    assertEquals(turnScheduler.actionBar(attacker), Some(5.0))
+  }
+
+  test("A unit cannot attack itself") {
+    val attacker = new Enemy("Attacker", 100, 10, 5, 30)
+    val opponent = new Enemy("Opponent", 100, 10, 10, 20)
+
+    gameController.registerPlayers(
+      new Player(List(attacker)),
+      new Player(List(opponent))
+    )
+
+    val attack = new Attack("Attack")
+    attacker.addAction(attack)
+
+    turnScheduler.addUnit(attacker)
+    turnScheduler.addUnit(opponent)
+
+    gameController.selectNextUnit()
+
+    assert(!gameController.executeAction(attack, attacker))
+    assertEquals(attacker.hp, 100)
+    assertEquals(gameController.currentUnit, Some(attacker))
+  }
+
+  test("A unit can attack an opponent") {
+    val attacker = new Enemy("Attacker", 100, 10, 5, 30)
+    val opponent = new Enemy("Opponent", 100, 10, 10, 20)
+
+    gameController.registerPlayers(
+      new Player(List(attacker)),
+      new Player(List(opponent))
+    )
+
+    val attack = new Attack("Attack")
+    attacker.addAction(attack)
+
+    turnScheduler.addUnit(attacker)
+    turnScheduler.addUnit(opponent)
+
+    gameController.selectNextUnit()
+
+    assert(gameController.executeAction(attack, opponent))
+    assertEquals(opponent.hp, 80)
+    assertEquals(gameController.currentUnit, None)
   }
 }

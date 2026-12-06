@@ -19,4 +19,3 @@ abstract class AbstractWeapon(name: String,
                               val damage: Int,
                               val weight: Int,
                               val owner: Option[Character]) extends AbstractItem(name) with Weapon
-//si necesito de repente cambiar el dueño de un arma, deberia crear un metodo, pero mientras lo deje como val solamente.

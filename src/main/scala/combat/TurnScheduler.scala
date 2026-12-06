@@ -106,7 +106,7 @@ class TurnScheduler {
    * @return the completed units ordered by their action bar excess
    */
   def completedUnits: List[GameUnit] = {
-    val completed = units.filter(unit => completedActionBar(unit).contains(true))  //Aqui en algun punto quizas deberia decir que pasa con un "empate"
+    val completed = units.filter(unit => completedActionBar(unit).contains(true))
     completed.sortBy(unit => _actionBars(unit) - unit.actionBarMax).reverse
   }
 
