@@ -582,4 +582,32 @@ class GameControllerTest extends FunSuite {
     assert(!gameController.isGameOver)
   }
 
+  test("All generated units have an initial panel") {
+    gameController.initializeGame(3, new Random(42))
+    turnScheduler.units.foreach(unit =>
+      assert(unit.currentPanel.isDefined)
+    )
+  }
+
+  test("Generated units are registered in their initial panels") {
+    gameController.initializeGame(3, new Random(42))
+    turnScheduler.units.foreach(unit => {
+      val panel = unit.currentPanel.get
+      assert(panel.units.contains(unit))
+    })
+  }
+
+  test("A generated unit can move to an adjacent panel") {
+    gameController.initializeGame(3, new Random(42))
+    gameController.selectNextUnit()
+    val unit = gameController.currentUnit.get
+    val origin = unit.currentPanel.get
+    val destination = origin.neighbors.head
+    val move = unit.findAction("Move").get
+
+    assert(gameController.executeAction(move, destination))
+    assertEquals(unit.currentPanel, Some(destination))
+    assert(!origin.units.contains(unit))
+    assert(destination.units.contains(unit))
+  }
 }

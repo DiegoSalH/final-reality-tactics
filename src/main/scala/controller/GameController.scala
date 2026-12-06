@@ -16,7 +16,7 @@ import factory.{
   WhiteMageFactory
 }
 import scala.util.Random
-
+import map.Panel
 
 /**
  * Coordinates combat turns and action execution.
@@ -142,6 +142,20 @@ class GameController(val scheduler: TurnScheduler, val actionBarStep: Double = 1
     new Player(units)
   }
 
+  private def initializePanels(player1: Player, player2: Player): Unit = {
+    val panel1 = new Panel(0, 0)
+    val panel2 = new Panel(1, 0)
+    panel1.addNeighbor(panel2)
+    player1.unitList.foreach(unit => {
+      panel1.addUnit(unit)
+      unit.setCurrentPanel(Some(panel1))
+    })
+    player2.unitList.foreach(unit => {
+      panel2.addUnit(unit)
+      unit.setCurrentPanel(Some(panel2))
+    })
+  }
+
   def initializeGame(unitsPerPlayer: Int, random: Random = new Random()): Unit = {
     require(unitsPerPlayer > 0) //para lanzar una excepcion en el caso de que no sea mayor a 0
     val factories: List[CharacterFactory] = List(
@@ -158,6 +172,7 @@ class GameController(val scheduler: TurnScheduler, val actionBarStep: Double = 1
     _gameOver = false
     _lastMessage = ""
     registerPlayers(player1, player2)
+    initializePanels(player1, player2)
     _players.foreach(player => player.unitList.foreach(unit => scheduler.addUnit(unit)))
   }
 }
