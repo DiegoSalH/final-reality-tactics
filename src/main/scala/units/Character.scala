@@ -15,7 +15,11 @@ trait Character extends GameUnit {
   /** Return the weapon currently equipped by this character, if it has any */
   def weaponSlot: Option[Weapon]
 
-  /** Equips the given weapon */
+  /**
+   * Attempts to equip a weapon according to character compatibility.
+   *
+   * @param weapon the weapon to equip
+   */
   def equipWeapon(weapon: Weapon): Unit
 
   /** Removes the equipped weapon */
@@ -24,5 +28,10 @@ trait Character extends GameUnit {
   /** Return an immutable list containing the items in this character inventory */
   def inventory: List[Item]
 
+  /**
+   * Adds an item to the character's inventory.
+   *
+   * @param item the item to add
+   */
   def addItem(item: Item): Unit
 }

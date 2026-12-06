@@ -23,12 +23,28 @@ import cl.uchile.dcc.exceptions.InvalidWeaponException
  */
 abstract class AbstractCharacter(name: String, maxHp: Int, defense: Int, weight: Int) extends AbstractUnit(name, maxHp, defense, weight) with Character {
   private val _inventory: ArrayBuffer[Item] = ArrayBuffer[Item]()
+
+  /** Returns an immutable list of the items in the inventory. */
   def inventory: List[Item] = _inventory.toList
 
+  /**
+   * Adds an item to the character's inventory.
+   *
+   * @param item the item to add
+   */
   override def addItem(item: Item): Unit = {
     _inventory += item
   }
 
+  /**
+   * Attempts to consume a potion from the character's inventory.
+   *
+   * The potion is removed from the inventory only if its
+   * consumption succeeds.
+   *
+   * @param potion the potion to consume
+   * @return true if the potion is consumed successfully, false otherwise
+   */
   override def consumePotion(potion: Potion): Boolean = {
     if (!_inventory.contains(potion)) {
       false
@@ -40,11 +56,21 @@ abstract class AbstractCharacter(name: String, maxHp: Int, defense: Int, weight:
     }
   }
 
+  /**
+   * Calculates the action bar threshold of this character.
+   *
+   * Includes the character's weight and half the weight of
+   * the equipped weapon, if any.
+   *
+   * @return the maximum value of the action bar
+   */
   override def actionBarMax: Double = {
     weight + weaponSlot.map(_.weight * 0.5).getOrElse(0.0)
   }
 
   private var _weaponSlot: Option[Weapon] = None
+
+  /** Returns the currently equipped weapon, if any. */
   def weaponSlot: Option[Weapon] = _weaponSlot
 
   /**
@@ -56,6 +82,16 @@ abstract class AbstractCharacter(name: String, maxHp: Int, defense: Int, weight:
     weapon.receiveEquip(this)
   }
 
+  /**
+   * Attempts to equip a weapon from the character's inventory.
+   *
+   * Delegates compatibility validation to the weapon through
+   * double dispatch. The weapon remains in the inventory.
+   *
+   * @param weapon the weapon to equip
+   * @return true if the weapon is equipped successfully, false otherwise
+   * @throws InvalidWeaponException if the weapon is incompatible
+   */
   override def equipInventoryWeapon(weapon: Weapon): Boolean = {
     if (!_inventory.contains(weapon)) {
       false
@@ -79,6 +115,13 @@ abstract class AbstractCharacter(name: String, maxHp: Int, defense: Int, weight:
     _weaponSlot = None
   }
 
+  /**
+   * Attacks the given target using the equipped weapon.
+   *
+   * @param target the target of the attack
+   * @return true if the attack succeeds, false otherwise
+   * @throws InvalidWeaponException if no weapon is equipped
+   */
   override def attack(target: Target): Boolean = {
     if (weaponSlot.isEmpty) {
       throw new InvalidWeaponException("A character must have a weapon to attack")
@@ -87,6 +130,13 @@ abstract class AbstractCharacter(name: String, maxHp: Int, defense: Int, weight:
     }
   }
 
+  /**
+   * Applies the effect of a healing potion, restoring 20 percent
+   * of the character's maximum health points.
+   *
+   * @param potion the healing potion
+   * @return true after applying the potion's effect
+   */
   override def consumeHealingPotion(potion: HealingPotion): Boolean = {
     heal((maxHp*0.2).toInt)
     true
@@ -98,11 +148,26 @@ abstract class AbstractCharacter(name: String, maxHp: Int, defense: Int, weight:
     }
   }
 
+  /**
+   * Applies the effect of a fortress potion, increasing
+   * the character's current defense by 15 percent.
+   *
+   * @param potion the fortress potion
+   * @return true after applying the potion's effect
+   */
   override def consumeFortressPotion(potion: FortressPotion): Boolean = {
     increaseDefense((defense*0.15).toInt)
     true
   }
 
+  /**
+   * Receives the Heal spell, restoring health based on the
+   * character's maximum health and the incoming magical damage.
+   *
+   * @param magicDamage the magical damage used to calculate healing
+   * @return true if the spell is received successfully
+   * @throws exceptions.DefeatedTargetException if this character is defeated
+   */
   override def receiveHeal(magicDamage: Int): Boolean = {
     validateCanReceiveAction()
     val amount = (maxHp * 0.2).toInt + magicDamage / 4

@@ -7,9 +7,10 @@ import observer.Subject
 
 
 /**
- *  Represent a unit that can participate in the game
+ * Represents a unit that can participate in the game.
  *
- *  A game unit has a name, health points, defense points and weight.
+ * A game unit can perform and receive actions, occupy a panel
+ * and notify its observers when it is defeated.
  */
 trait GameUnit extends Source with Target with Subject[GameUnit]{
 
@@ -19,6 +20,7 @@ trait GameUnit extends Source with Target with Subject[GameUnit]{
   /** Returns the current health points of this unit */
   def hp: Int
 
+  /** Returns the maximum health points of this unit. */
   def maxHp: Int
 
   /** Returns the current defense points of this unit */
@@ -40,5 +42,10 @@ trait GameUnit extends Source with Target with Subject[GameUnit]{
    */
   def setCurrentPanel(panel: Option[Panel]): Unit
 
+  /**
+   * Adds an action to the list of available actions.
+   *
+   * @param action the action to add
+   */
   def addAction(action: Action): Unit
 }

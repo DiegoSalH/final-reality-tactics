@@ -20,14 +20,34 @@ import actions.Target
  */
 class BlackMage(name: String, maxHp: Int, defense: Int, weight: Int, maxMana: Int, initialWeaponSlot: Option[Weapon] = None) extends AbstractMagicUser(name, maxHp, defense, weight, maxMana) {
 
+  /**
+   * Equips the given dagger.
+   *
+   * @param dagger the dagger to equip
+   * @return true after equipping the weapon
+   */
   override def equipDagger(dagger: Dagger): Boolean = {
     setWeapon(dagger)
     true
   }
+
+  /**
+   * Equips the given wand.
+   *
+   * @param wand the wand to equip
+   * @return true after equipping the weapon
+   */
   override def equipWand(wand: Wand): Boolean = {
     setWeapon(wand)
     true
   }
+
+  /**
+   * Equips the given staff.
+   *
+   * @param staff the staff to equip
+   * @return true after equipping the weapon
+   */
   override def equipStaff(staff: Staff): Boolean = {
     setWeapon(staff)
     true
@@ -35,6 +55,17 @@ class BlackMage(name: String, maxHp: Int, defense: Int, weight: Int, maxMana: In
   
   initialWeaponSlot.foreach(equipWeapon)
 
+  /**
+   * Casts Thunder on the given target using the equipped magical weapon.
+   *
+   * A successful spell consumes 20 mana points and removes the active
+   * magic strength bonus, if any.
+   *
+   * @param target the target of the spell
+   * @return true if the spell succeeds, false otherwise
+   * @throws exceptions.InsufficientManaException if there is insufficient mana
+   * @throws exceptions.InvalidWeaponException    if no magical weapon is equipped
+   */
   override def castThunder(target: Target): Boolean = {
 
     validateMana(20, "Thunder")
@@ -58,6 +89,17 @@ class BlackMage(name: String, maxHp: Int, defense: Int, weight: Int, maxMana: In
     }
   }
 
+  /**
+   * Casts Meteorite on the given target using the equipped magical weapon.
+   *
+   * A successful spell consumes 50 mana points and removes the active
+   * magic strength bonus, if any.
+   *
+   * @param target the target of the spell
+   * @return true if the spell succeeds, false otherwise
+   * @throws exceptions.InsufficientManaException if there is insufficient mana
+   * @throws exceptions.InvalidWeaponException    if no magical weapon is equipped
+   */
   override def castMeteorite(target: Target): Boolean = {
 
     validateMana(50, "Meteorite")

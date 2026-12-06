@@ -17,10 +17,23 @@ import items.weapons.{Dagger, Sword, Weapon}
  */
 class Thief(name: String, maxHp: Int, defense: Int, weight: Int, initialWeaponSlot: Option[Weapon] = None) extends AbstractCharacter(name, maxHp, defense, weight) {
 
+  /**
+   * Equips the given dagger.
+   *
+   * @param dagger the dagger to equip
+   * @return true after equipping the weapon
+   */
   override def equipDagger(dagger: Dagger): Boolean = {
     setWeapon(dagger)
     true
   }
+
+  /**
+   * Equips the given sword.
+   *
+   * @param sword the sword to equip
+   * @return true after equipping the weapon
+   */
   override def equipSword(sword: Sword): Boolean = {
     setWeapon(sword)
     true

@@ -17,11 +17,21 @@ import cl.uchile.dcc.exceptions.{InsufficientManaException, InvalidWeaponExcepti
  * @param defense the initial defense points of the character
  * @param weight the weight of the character
  * @param maxMana the max mana points of the character
+ * @param initialWeaponSlot the optional initial weapon parameter
  * */
 abstract class AbstractMagicUser(name: String, maxHp: Int, defense: Int, weight: Int, val maxMana: Int, initialWeaponSlot: Option[Weapon] = None) extends AbstractCharacter(name, maxHp, defense, weight) with MagicUser {
   private var _mana: Int = maxMana
+
+  /** Returns the current mana points of this character. */
   def mana: Int = _mana
 
+  /**
+   * Reduces the current mana points of this character.
+   *
+   * Mana cannot fall below zero. Negative amounts are ignored.
+   *
+   * @param amount the amount of mana to spend
+   */
   override def spendMana(amount: Int): Unit = {
     if (amount >= 0) {
       if(_mana - amount < 0) {
@@ -32,6 +42,13 @@ abstract class AbstractMagicUser(name: String, maxHp: Int, defense: Int, weight:
     }
   }
 
+  /**
+   * Restores mana without exceeding the maximum mana points.
+   *
+   * Negative amounts are ignored.
+   *
+   * @param amount the amount of mana to restore
+   */
   override def restoreMana(amount: Int): Unit = {
     if (amount >= 0) {
       if (_mana + amount > maxMana) {
@@ -42,6 +59,13 @@ abstract class AbstractMagicUser(name: String, maxHp: Int, defense: Int, weight:
     }
   }
 
+  /**
+   * Applies the effect of a mana potion, restoring 30 percent
+   * of the character's maximum mana points.
+   *
+   * @param potion the mana potion
+   * @return true after applying the potion's effect
+   */
   override def consumeManaPotion(potion: ManaPotion): Boolean = {
     restoreMana((maxMana*0.3).toInt)
     true
@@ -52,12 +76,25 @@ abstract class AbstractMagicUser(name: String, maxHp: Int, defense: Int, weight:
   /** Returns whether the next damaging spell is currently strengthened. */
   def magicStrengthActive: Boolean = _magicStrengthActive
 
+  /**
+   * Activates the magic strength bonus for the next successful
+   * damaging spell.
+   *
+   * @param potion the magic strength potion
+   * @return true after activating the bonus
+   */
   override def consumeMagicStrengthPotion(potion: MagicStrengthPotion): Boolean = {
     _magicStrengthActive = true
     true
   }
 
-  /** Returns the magic damage after applying the active strength bonus, if any. */
+  /**
+   * Calculates magical damage after applying the active strength bonus.
+   *
+   * @param baseDamage the original magical damage
+   * @return the magical damage increased by 50 percent if the bonus is active,
+   *         or the original damage otherwise
+   */
   protected def boostedMagicDamage(baseDamage: Int): Int = {
     if (magicStrengthActive) {
       (baseDamage * 1.5).toInt
@@ -74,7 +111,9 @@ abstract class AbstractMagicUser(name: String, maxHp: Int, defense: Int, weight:
   /**
    * Validates that the character has enough mana to cast a spell.
    *
-   * @throws InsufficientManaException if current mana is lower than the spell cost
+   * @param cost the mana cost of the spell
+   * @param spellName the name of the spell
+   * @throws InsufficientManaException if the available mana is insufficient
    */
   protected def validateMana(cost: Int, spellName: String): Unit = {
     if (mana < cost) {

@@ -17,14 +17,34 @@ import items.weapons.{Bow, Sword, Wand, Weapon}
  */
 class Archer(name: String, maxHp: Int, defense: Int, weight: Int, initialWeaponSlot: Option[Weapon] = None) extends AbstractCharacter(name, maxHp, defense, weight) {
 
+  /**
+   * Equips the given sword.
+   *
+   * @param sword the sword to equip
+   * @return true after equipping the weapon
+   */
   override def equipSword(sword: Sword): Boolean = {
     setWeapon(sword)
     true
   }
+
+  /**
+   * Equips the given bow.
+   *
+   * @param bow the bow to equip
+   * @return true after equipping the weapon
+   */
   override def equipBow(bow: Bow): Boolean = {
     setWeapon(bow)
     true
   }
+
+  /**
+   * Equips the given wand.
+   *
+   * @param wand the wand to equip
+   * @return true after equipping the weapon
+   */
   override def equipWand(wand: Wand): Boolean = {
     setWeapon(wand)
     true

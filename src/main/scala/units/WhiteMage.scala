@@ -20,14 +20,34 @@ import actions.Target
  */
 class WhiteMage(name: String, maxHp: Int, defense: Int, weight: Int, maxMana: Int, initialWeaponSlot: Option[Weapon] = None) extends AbstractMagicUser(name, maxHp, defense, weight, maxMana) {
 
+  /**
+   * Equips the given bow.
+   *
+   * @param bow the bow to equip
+   * @return true after equipping the weapon
+   */
   override def equipBow(bow: Bow): Boolean = {
     setWeapon(bow)
     true
   }
+
+  /**
+   * Equips the given wand.
+   *
+   * @param wand the wand to equip
+   * @return true after equipping the weapon
+   */
   override def equipWand(wand: Wand): Boolean = {
     setWeapon(wand)
     true
   }
+
+  /**
+   * Equips the given staff.
+   *
+   * @param staff the staff to equip
+   * @return true after equipping the weapon
+   */
   override def equipStaff(staff: Staff): Boolean = {
     setWeapon(staff)
     true
@@ -36,6 +56,16 @@ class WhiteMage(name: String, maxHp: Int, defense: Int, weight: Int, maxMana: In
   initialWeaponSlot.foreach(equipWeapon)
 
 
+  /**
+   * Casts Heal on the given target using the equipped magical weapon.
+   *
+   * A successful spell consumes 15 mana points.
+   *
+   * @param target the character to heal
+   * @return true if the spell succeeds, false otherwise
+   * @throws exceptions.InsufficientManaException if there is insufficient mana
+   * @throws exceptions.InvalidWeaponException    if no magical weapon is equipped
+   */
   override def castHeal(target: Target): Boolean = {
 
     validateMana(15, "Heal")
@@ -58,6 +88,17 @@ class WhiteMage(name: String, maxHp: Int, defense: Int, weight: Int, maxMana: In
     }
   }
 
+  /**
+   * Casts Purify on the given target using the equipped magical weapon.
+   *
+   * A successful spell consumes 25 mana points and removes the active
+   * magic strength bonus, if any.
+   *
+   * @param target the enemy targeted by the spell
+   * @return true if the spell succeeds, false otherwise
+   * @throws exceptions.InsufficientManaException if there is insufficient mana
+   * @throws exceptions.InvalidWeaponException    if no magical weapon is equipped
+   */
   override def castPurify(target: Target): Boolean = {
 
     validateMana(25, "Purify")
