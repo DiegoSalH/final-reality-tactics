@@ -56,6 +56,14 @@ abstract class AbstractCharacter(name: String, maxHp: Int, defense: Int, weight:
     weapon.receiveEquip(this)
   }
 
+  override def equipInventoryWeapon(weapon: Weapon): Boolean = {
+    if (!_inventory.contains(weapon)) {
+      false
+    } else {
+      weapon.receiveEquip(this)
+    }
+  }
+
   /**
    * Directly assigns a validated weapon to this character.
    *

@@ -13,6 +13,9 @@ import items.weapons.Weapon
  */
 class EquipWeapon(val name: String, val items: List[Weapon]) extends Action {
   override def execute(source: Source, target: Target): Boolean = {
-    target.receiveEquip(source)
+    items.find(weapon => weapon eq target) match {
+      case Some(weapon) => source.equipInventoryWeapon(weapon)
+      case None => false
+    }
   }
 }

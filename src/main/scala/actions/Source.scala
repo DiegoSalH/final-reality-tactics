@@ -1,7 +1,7 @@
 package cl.uchile.dcc
 package actions
 
-import items.weapons.{Bow, Dagger, Staff, Sword, Wand}
+import items.weapons.{Bow, Dagger, Staff, Sword, Wand, Weapon}
 import items.potions.{Potion, FortressPotion, HealingPotion, MagicStrengthPotion, ManaPotion}
 
 import cl.uchile.dcc.exceptions.InvalidWeaponException
@@ -113,4 +113,6 @@ trait Source {
 
   /** Attempts to cast Purify on the given target. */
   def castPurify(target: Target): Boolean = false
+
+  def equipInventoryWeapon(weapon: Weapon): Boolean = false
 }

@@ -36,7 +36,7 @@ class EquipWeaponTest extends FunSuite {
       weight = 10,
       owner = None
     )
-
+    knight.addItem(sword)
     val equip = new EquipWeapon("Equip weapon", List(sword))
     knight.addAction(equip)
 
@@ -162,6 +162,7 @@ class EquipWeaponTest extends FunSuite {
     )
 
     val equip = new EquipWeapon("Equip weapon", List(sword))
+    whiteMage.addItem(sword)
     whiteMage.addAction(equip)
 
     val exception = intercept[InvalidWeaponException] {
@@ -192,5 +193,47 @@ class EquipWeaponTest extends FunSuite {
       whiteMage.equipWeapon(sword)
     }
     assertEquals(whiteMage.weaponSlot, None)
+  }
+
+  test("An equipped weapon remains in the inventory") {
+    val knight = new Knight("Knight", 100, 20, 10)
+    val sword = new Sword("Sword", 30, 10, Some(knight))
+    val equip = new EquipWeapon("Equip Weapon", List(sword))
+    knight.addItem(sword)
+    knight.addAction(equip)
+    assert(knight.doAction(equip, sword))
+    assertEquals(knight.weaponSlot, Some(sword))
+    assert(knight.inventory.contains(sword))
+  }
+
+  test("A character cannot equip a weapon outside its inventory") {
+    val knight = new Knight("Knight", 100, 20, 10)
+    val sword = new Sword("Sword", 30, 10, Some(knight))
+    val equip = new EquipWeapon("Equip Weapon", List(sword))
+    knight.addAction(equip)
+    assert(!knight.doAction(equip, sword))
+    assertEquals(knight.weaponSlot, None)
+  }
+
+  test("A character cannot equip an unavailable weapon") {
+    val knight = new Knight("Knight", 100, 20, 10)
+    val sword = new Sword("Sword", 30, 10, Some(knight))
+    val equip = new EquipWeapon("Equip Weapon", List.empty)
+    knight.addItem(sword)
+    knight.addAction(equip)
+    assert(!knight.doAction(equip, sword))
+    assertEquals(knight.weaponSlot, None)
+  }
+
+  test("A failed equip action preserves the previously equipped weapon") {
+    val knight = new Knight("Knight", 100, 20, 10)
+    val sword = new Sword("Sword", 30, 10, Some(knight))
+    val dagger = new Dagger("Dagger", 15, 5, Some(knight))
+    knight.addItem(sword)
+    knight.equipWeapon(sword)
+    val equip = new EquipWeapon("Equip Weapon", List(dagger))
+    knight.addAction(equip)
+    assert(!knight.doAction(equip, dagger))
+    assertEquals(knight.weaponSlot, Some(sword))
   }
 }
