@@ -1,4 +1,14 @@
-target
-project/target
-.idea
-.bsp
+# Build artifacts
+target/
+project/target/
+project/project/
+
+# IDE settings
+.idea/
+.vscode/
+*.iml
+
+# Scala development tools
+.bsp/
+.bloop/
+.metals/
